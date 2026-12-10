@@ -1,0 +1,52 @@
+[
+  {
+    "id": "DS-0001",
+    "title": "障子堀模型の視点切替",
+    "category": "空間表現",
+    "source": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/2",
+    "observation": "全景・真上・断面・堀底視点。所有者の操作性評価は限定的。",
+    "status": "候補・未審査",
+    "license": "未確認",
+    "evidence": "原票保全未確認"
+  },
+  {
+    "id": "DS-0002",
+    "title": "アニメーションと入力配送の競合",
+    "category": "失敗事例",
+    "source": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/3",
+    "observation": "高さ補間で操作対象が移動。内部原因未確定。",
+    "status": "候補・未審査",
+    "license": "未確認",
+    "evidence": "原票保全未確認"
+  },
+  {
+    "id": "DS-0003",
+    "title": "数式浮世絵の映像演出",
+    "category": "動的表現",
+    "source": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/4",
+    "observation": "静止・微動・自然運動などの比較研究候補。",
+    "status": "候補・未審査",
+    "license": "未確認",
+    "evidence": "原票保全未確認"
+  },
+  {
+    "id": "DS-0004",
+    "title": "グラフの情報伝達比較",
+    "category": "情報設計",
+    "source": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/5",
+    "observation": "同一データの配色・凡例・強調の比較研究候補。",
+    "status": "候補・未審査",
+    "license": "未確認",
+    "evidence": "原票保全未確認"
+  },
+  {
+    "id": "DS-0005",
+    "title": "Gemini Canvasのグラフ編集UI",
+    "category": "操作設計",
+    "source": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/6",
+    "observation": "スライダーと増減ボタン、最大値強調、会話と作業画面の分離。暫定観察。",
+    "status": "候補・未審査",
+    "license": "未確認",
+    "evidence": "原票保全未確認"
+  }
+]
