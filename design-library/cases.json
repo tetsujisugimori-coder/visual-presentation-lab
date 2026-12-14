@@ -48,5 +48,45 @@
     "status": "候補・未審査",
     "license": "未確認",
     "evidence": "原票保全未確認"
+  },
+  {
+    "id": "DS-0006",
+    "title": "ChatGPT ホップ・ガラス化スライダー",
+    "category": "動的表現",
+    "source": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/21",
+    "observation": "所有者報告・録画観察：接触・操作中に拡大と透明化、値の変化に追従し解放後復帰。厳密な時間・内部実装は未確認。",
+    "status": "候補・未審査（Draft採番）",
+    "license": "原製品素材の公開許諾未確認",
+    "evidence": "原画像・原動画2件取得、非公開隔離保全、正式認定HOLD",
+    "component": "スライダー",
+    "effects": [
+      "接触時拡大",
+      "透明化",
+      "追従",
+      "復帰"
+    ],
+    "specimens": [
+      {
+        "kind": "text",
+        "visibility": "public",
+        "href": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/21"
+      },
+      {
+        "kind": "image",
+        "visibility": "restricted",
+        "status": "原画像・非公開"
+      },
+      {
+        "kind": "video",
+        "visibility": "restricted",
+        "status": "原動画・非公開"
+      },
+      {
+        "kind": "interactive",
+        "visibility": "public",
+        "href": "slider-study.html",
+        "status": "独自比較標本"
+      }
+    ]
   }
 ]
