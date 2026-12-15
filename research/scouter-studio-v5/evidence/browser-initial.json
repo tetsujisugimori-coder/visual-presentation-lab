@@ -1,0 +1,463 @@
+{
+  "sha256": "0115808ae95b432ce402c5c7ce6888fc806c92533f737c880254d83d43ae3e59",
+  "passed": 48,
+  "total": 56,
+  "rows": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "setting roundtrip and refusal",
+      "pass": false,
+      "error": "Locator.click: Timeout 2400ms exceeded.\nCall log:\n  - waiting for locator(\"#v5export\")\n    - locator resolved to <button id=\"v5export\">JSONに書き出す</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    5 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "setting roundtrip and refusal",
+      "pass": false,
+      "error": "Locator.click: Timeout 2400ms exceeded.\nCall log:\n  - waiting for locator(\"#v5export\")\n    - locator resolved to <button id=\"v5export\">JSONに書き出す</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    5 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "setting roundtrip and refusal",
+      "pass": false,
+      "error": "Locator.click: Timeout 2400ms exceeded.\nCall log:\n  - waiting for locator(\"#v5export\")\n    - locator resolved to <button id=\"v5export\">JSONに書き出す</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    5 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "setting roundtrip and refusal",
+      "pass": false,
+      "error": "Locator.click: Timeout 2400ms exceeded.\nCall log:\n  - waiting for locator(\"#v5export\")\n    - locator resolved to <button id=\"v5export\">JSONに書き出す</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    5 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "setting roundtrip and refusal",
+      "pass": false,
+      "error": "Locator.click: Timeout 2400ms exceeded.\nCall log:\n  - waiting for locator(\"#v5export\")\n    - locator resolved to <button id=\"v5export\">JSONに書き出す</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    4 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "setting roundtrip and refusal",
+      "pass": false,
+      "error": "Locator.click: Timeout 2400ms exceeded.\nCall log:\n  - waiting for locator(\"#v5export\")\n    - locator resolved to <button id=\"v5export\">JSONに書き出す</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    4 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "setting roundtrip and refusal",
+      "pass": false,
+      "error": "Locator.click: Timeout 2400ms exceeded.\nCall log:\n  - waiting for locator(\"#v5export\")\n    - locator resolved to <button id=\"v5export\">JSONに書き出す</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    4 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "setting roundtrip and refusal",
+      "pass": false,
+      "error": "Locator.click: Timeout 2400ms exceeded.\nCall log:\n  - waiting for locator(\"#v5export\")\n    - locator resolved to <button id=\"v5export\">JSONに書き出す</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    4 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "version": "0.5.0-research",
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "name": "fixed bounds 320x568",
+      "pass": true
+    },
+    {
+      "name": "free bounds 320x568",
+      "pass": true
+    },
+    {
+      "name": "follow bounds 320x568",
+      "pass": true
+    },
+    {
+      "name": "dock bounds 320x568",
+      "pass": true
+    },
+    {
+      "name": "avoid bounds 320x568",
+      "pass": true
+    },
+    {
+      "name": "hybrid bounds 320x568",
+      "pass": true
+    },
+    {
+      "name": "fixed bounds 568x320",
+      "pass": true
+    },
+    {
+      "name": "free bounds 568x320",
+      "pass": true
+    },
+    {
+      "name": "follow bounds 568x320",
+      "pass": true
+    },
+    {
+      "name": "dock bounds 568x320",
+      "pass": true
+    },
+    {
+      "name": "avoid bounds 568x320",
+      "pass": true
+    },
+    {
+      "name": "hybrid bounds 568x320",
+      "pass": true
+    },
+    {
+      "name": "fixed bounds 1280x800",
+      "pass": true
+    },
+    {
+      "name": "free bounds 1280x800",
+      "pass": true
+    },
+    {
+      "name": "follow bounds 1280x800",
+      "pass": true
+    },
+    {
+      "name": "dock bounds 1280x800",
+      "pass": true
+    },
+    {
+      "name": "avoid bounds 1280x800",
+      "pass": true
+    },
+    {
+      "name": "hybrid bounds 1280x800",
+      "pass": true
+    },
+    {
+      "name": "free respects safe manual x/y",
+      "pass": true
+    },
+    {
+      "name": "hybrid uses requested follow policy",
+      "pass": true
+    },
+    {
+      "name": "missing target fallback remains bounded",
+      "pass": true
+    },
+    {
+      "name": "avoid finds unobstructed area",
+      "pass": true
+    },
+    {
+      "name": "follow moves with target",
+      "pass": true
+    },
+    {
+      "name": "nonfinite coordinates cannot escape layout",
+      "pass": true
+    },
+    {
+      "name": "same-priority queue, high interrupt and ordered resume",
+      "pass": true
+    },
+    {
+      "name": "dismissed ID replay blocked and warning text intact",
+      "pass": true
+    },
+    {
+      "name": "wrong scope and wrong target make no changes",
+      "pass": true
+    },
+    {
+      "name": "incomplete result rejected; no false completion",
+      "pass": true
+    },
+    {
+      "name": "warning queue survives valid result and host instances isolate",
+      "pass": true
+    },
+    {
+      "name": "duplicate event IDs and stale sequence rejected",
+      "pass": true
+    },
+    {
+      "name": "cancel cannot be replaced by late result",
+      "pass": true
+    },
+    {
+      "name": "unknown fields settings reject; fixed good remains",
+      "pass": true
+    },
+    {
+      "name": "snapshot mutable view does not affect source",
+      "pass": true
+    },
+    {
+      "name": "duplicate rectangular blockers not double counted",
+      "pass": false,
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 0.12890625\n- 0.2578125\n"
+    }
+  ]
+}

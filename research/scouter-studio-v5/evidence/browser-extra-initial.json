@@ -1,0 +1,65 @@
+{
+  "sha256": "5669dbdfe13cdb1fb3d5375105043d21c00782c929d60ff73bc0dc653c949223",
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.0",
+      "width": 320,
+      "test": "touch primary operation",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.0",
+      "width": 320,
+      "test": "skipped is unscored",
+      "pass": false,
+      "error": "Page.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator(\"#v5evalStart\")\n    - locator resolved to <button id=\"v5evalStart\">計測開始</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    4 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.0",
+      "width": 320,
+      "test": "next answer no rating carried",
+      "pass": false,
+      "error": "Page.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator(\"#v5evalStart\")\n    - locator resolved to <button id=\"v5evalStart\">計測開始</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    4 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.0",
+      "width": 320,
+      "test": "invalid saved playlist retains current",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "width": 320,
+      "test": "touch primary operation",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "width": 320,
+      "test": "skipped is unscored",
+      "pass": false,
+      "error": "Page.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator(\"#v5evalStart\")\n    - locator resolved to <button id=\"v5evalStart\">計測開始</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    3 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n"
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "width": 320,
+      "test": "next answer no rating carried",
+      "pass": false,
+      "error": "Page.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator(\"#v5evalStart\")\n    - locator resolved to <button id=\"v5evalStart\">計測開始</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    3 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n"
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "width": 320,
+      "test": "invalid saved playlist retains current",
+      "pass": true
+    }
+  ]
+}

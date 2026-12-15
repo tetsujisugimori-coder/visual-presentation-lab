@@ -1,0 +1,8 @@
+<details id="v5eval"><summary>配置別・読み取り評価票（第5次）</summary>
+<p>先に方式を選び、計測開始後に比較標本から値・単位・根拠を読み取ります。方式の順は参加者間で反転してください。同じ見本の反復には学習効果があります。人による試験は未実施。</p>
+<div class="actions"><button id="v5evalStart">計測開始</button><button id="v5evalStop">中断・記録</button></div>
+<label>数値 <input id="v5evalValue" inputmode="decimal" autocomplete="off"></label><label>単位 <input id="v5evalUnit" autocomplete="off"></label><label>根拠の図番号 <input id="v5evalSource" autocomplete="off"></label>
+<label>読みやすさ（任意） <select id="v5evalRating"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button id="v5evalSubmit">回答を記録</button><button id="v5evalExport">記録をJSONに表示</button>
+<p id="v5evalStatus" role="status">未評価。回答は外部に送信しません。</p><textarea id="v5evalJson" rows="3" aria-label="評価記録JSON" readonly></textarea>
+</details>
