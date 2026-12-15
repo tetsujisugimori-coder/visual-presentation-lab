@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-15T09:56:34.746665+00:00",
+  "sha256": "682aed2802fd57055ab0a396c3f6de5b65a555f4f3efac7206ad73b602ea8d6a",
+  "records": [
+    [
+      "Chromium",
+      "141.0.7390.0",
+      "critical is not hidden by queued action; explicit clear surfaces next",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      "result arrives during warning without dismissing critical or showing art",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      "landscape-size 844×390 no browser viewport overflow",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      "critical is not hidden by queued action; explicit clear surfaces next",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      "result arrives during warning without dismissing critical or showing art",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      "landscape-size 844×390 no browser viewport overflow",
+      "PASS",
+      null
+    ]
+  ]
+}

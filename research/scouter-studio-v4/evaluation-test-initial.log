@@ -1,0 +1,17 @@
+/tmp/vpl4eval/evaluation-dev-test.cjs:14
+ reset(){for(const k of ['value','source','state'])els[k].value=''}
+                                                               ^
+
+TypeError: Cannot set properties of undefined (setting 'value')
+    at E.reset (/tmp/vpl4eval/evaluation-dev-test.cjs:14:64)
+    at $.onclick (evalmachine.<anonymous>:40:13)
+    at start (/tmp/vpl4eval/evaluation-dev-test.cjs:20:29)
+    at Object.<anonymous> (/tmp/vpl4eval/evaluation-dev-test.cjs:25:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+
+Node.js v24.24.0

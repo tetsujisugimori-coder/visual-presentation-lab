@@ -1,0 +1,23 @@
+<div id="v4eval">
+<h3>同じ情報をどう読み取るか</h3>
+<p>合成カード。静かな表示と明朝縦組みを比較します。得点と回答時間は別記録です。</p>
+<label>提示順 <select id="ev-order"><option>順序1</option><option>順序2</option><option>順序3</option><option>順序4</option></select></label>
+<label>比較条件 <select id="ev-mode"><option>複合様式 A/B</option><option>単一要因：見出し方向</option><option>単一要因：見出しの出現を遅らせる</option></select></label>
+<label>入力主体の自己申告 <select id="ev-operator"><option value="unspecified">未申告</option><option value="human">人（自己申告）</option><option value="synthetic">自動・合成対照</option></select></label><button id="ev-start">次の課題</button><button id="ev-skip" disabled>中断して記録</button>
+<article id="ev-card" tabindex="-1" style="display:grid;grid-template-columns:4em 1fr;min-height:9em;gap:1em"><strong id="ev-title">準備</strong><p id="ev-facts">開始後に表示されます</p></article>
+<form id="ev-form" hidden>
+<label>値と単位 <input id="ev-value" required autocomplete="off"></label>
+<label>出典 <input id="ev-source" required autocomplete="off"></label>
+<label>状態 <select id="ev-state" required><option value="">選択</option><option>観測</option><option>推定</option></select></label>
+<button id="ev-submit">回答を記録</button></form>
+<p role="status" id="ev-status">未開始</p>
+<p id="ev-rating" role="status"></p><label>美的魅力 <select id="ev-beauty"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>没入感 <select id="ev-imm"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>認知負荷 <select id="ev-load"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button id="ev-feel" disabled>回答後の感想を記録</button><button id="ev-export">試行JSONを出力</button>
+<textarea id="ev-out" rows="4" readonly aria-label="試行JSON"></textarea>
+<h3>用途別の重要度</h3><p>優先度は仮説です。重大な正確性・安全性の問題は他項目で相殺しません。</p>
+<label>用途 <select id="ev-use"></select></label><label><input type="checkbox" id="ev-defect">重大な欠陥を仮定</label>
+<div id="ev-axes"></div><output id="ev-prior"></output><p><button id="ev-preset-export">優先度JSONを出力</button> <button id="ev-preset-import">優先度JSONを読み込む</button> <button id="ev-preset-reset">この用途を初期値に戻す</button></p><textarea id="ev-preset-json" rows="4" aria-label="用途別評価テンプレートJSON"></textarea><p id="ev-preset-status" role="status"></p>
+</div>
+
