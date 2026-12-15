@@ -1,0 +1,519 @@
+{
+  "sha256": "5669dbdfe13cdb1fb3d5375105043d21c00782c929d60ff73bc0dc653c949223",
+  "passed": 64,
+  "total": 64,
+  "rows": [
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "setting roundtrip and refusal",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "human prototype synthetic records",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "setting roundtrip and refusal",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "motion": "reduce",
+      "test": "human prototype synthetic records",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "setting roundtrip and refusal",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "human prototype synthetic records",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "setting roundtrip and refusal",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "141.0.7390.0",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "human prototype synthetic records",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "setting roundtrip and refusal",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "no-preference",
+      "test": "human prototype synthetic records",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "setting roundtrip and refusal",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 390,
+      "motion": "reduce",
+      "test": "human prototype synthetic records",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "setting roundtrip and refusal",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "no-preference",
+      "test": "human prototype synthetic records",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "six modes / nine rooms",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "focus across dock reparent",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "priority / same-rank / intermission",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "result and event guards",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "responsive safety docking",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "setting roundtrip and refusal",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "timeline roundtrip and failure",
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "width": 1280,
+      "motion": "reduce",
+      "test": "human prototype synthetic records",
+      "pass": true
+    }
+  ]
+}
