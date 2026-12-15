@@ -1,0 +1,14 @@
+✔ Cloned request cannot acquire acceptance (1.125851ms)
+✔ Specific units and coordinate system required (0.160332ms)
+✔ Same ID newer generation rejects old token (0.137257ms)
+✔ Expiration does not produce current result (0.11871ms)
+✔ Viewport-independent quadrant math data numerical oracle (0.846969ms)
+✔ Axis-aligned exact face contact differs from overlap (0.314145ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.434474
