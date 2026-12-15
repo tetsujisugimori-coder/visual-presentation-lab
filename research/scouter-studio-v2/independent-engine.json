@@ -1,0 +1,26 @@
+[
+  [
+    "late same generation",
+    "PASS"
+  ],
+  [
+    "lookalike clone is not authority",
+    "PASS"
+  ],
+  [
+    "wrong unit refused",
+    "PASS"
+  ],
+  [
+    "cancelled cannot complete",
+    "PASS"
+  ],
+  [
+    "expiry",
+    "PASS"
+  ],
+  [
+    "quadratic independent oracle",
+    "PASS"
+  ]
+]

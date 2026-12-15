@@ -1,0 +1,38 @@
+<section id="v2-theater"><h2>共通情報演出窓</h2><p>解析なしで使う表示部品。標本は合成です。「演出終了」は証拠の確認を意味しません。</p>
+<label>表示形式 <select id="tw-place"><option value="panel">固定パネル</option><option value="notice">通常通知</option><option value="float">浮動窓</option><option value="bottom">下部パネル</option><option value="hud">HUD</option><option value="lens">レンズ型</option></select></label>
+<button id="tw-open">開く</button>
+<div id="tw-shell" class="tw-panel" tabindex="-1">
+<button id="tw-fold" aria-expanded="true" aria-controls="tw-card">折り畳む</button> <button id="tw-stop">演出停止</button> <button id="tw-close">閉じる</button>
+<div id="tw-card"><strong id="tw-head">観測値</strong><p id="tw-facts"></p><p id="tw-playstate" role="status">演出停止中</p></div></div>
+<h3>方式比較・テンプレート</h3>
+<label>方式 <select id="tw-style"><option value="A">A：静かな表示</option><option value="B">B：縦組み・明朝</option><option value="C">C：HUD</option><option value="D">D：色面・反転</option></select></label>
+<label>文字サイズ <input id="tw-size" type="range" min="16" max="32" value="20"></label>
+<label>余白 <input id="tw-pad" type="range" min="8" max="28" value="16"></label>
+<label>窓幅 <input id="tw-width" type="range" min="240" max="720" value="480"></label>
+<label>透過度 <input id="tw-alpha" type="range" min="65" max="100" value="100"></label>
+<label>演出時間ms <input id="tw-ms" type="number" min="0" max="1800" value="0"></label>
+<label>浮動位置 <select id="tw-side"><option value="end">右</option><option value="start">左</option></select></label>
+<button id="tw-play">演出を再生</button><button id="tw-export">設定を書き出す</button><button id="tw-import">設定を読み戻す</button><button id="tw-reset">初期設定</button>
+<label>設定JSON <textarea id="tw-json" rows="4" cols="24"></textarea></label><output id="tw-template-status" role="status"></output>
+<h3>読み取り比較（参加者用）</h3>
+<p>時間は標本表示後から最初の回答まで。参加者試験の結果は未取得です。端末・順序・拡大率を揃えて比較してください。</p>
+<label>順序 <select id="tw-order"><option value="0">A-25 → B-52</option><option value="1">B-25 → A-52</option><option value="2">A-52 → B-25</option><option value="3">B-52 → A-25</option></select></label>
+<button id="tw-start">次の課題</button><button id="tw-fault">故障対照：演出終了</button>
+<form id="tw-form"><label>値と単位 <input id="tw-answer"></label><label>根拠の図 <input id="tw-figure"></label>
+<label>状態 <select id="tw-kind"><option value="">選択</option><option>観測</option><option>推定</option><option>合成</option></select></label>
+<label>読みやすさ・没入・印象・適合性（任意） <input id="tw-opinion" maxlength="200"></label>
+<button>採点</button></form>
+<p id="tw-score" role="status"></p><button id="tw-save-results">試験JSON出力</button><label>試験JSON <textarea id="tw-results" readonly rows="4" cols="24"></textarea></label>
+</section>
+<style>
+#v2-theater label{display:inline-flex;flex-wrap:wrap;gap:.3rem;margin:.25rem;max-width:100%;align-items:center}
+#tw-shell{box-sizing:border-box;width:min(100%,var(--tw-width,480px));max-height:42vh;overflow:auto;background:#fff;color:#15283b;border:2px solid #36546a;border-radius:.65rem;padding:8px;z-index:3}
+#tw-shell[hidden],#tw-card[hidden]{display:none}
+#tw-shell.tw-float,#tw-shell.tw-bottom,#tw-shell.tw-hud,#tw-shell.tw-lens{position:fixed;bottom:1rem;right:1rem;width:min(calc(100vw - 2rem),var(--tw-width,480px))}
+#tw-shell.tw-float.tw-start{left:1rem;right:auto}#tw-shell.tw-bottom{left:50%;right:auto;transform:translateX(-50%)}
+#tw-shell.tw-notice{border-inline-start-width:10px}#tw-shell.tw-hud{border-style:dashed}#tw-shell.tw-lens{border-radius:1.8rem}
+#tw-card{padding:var(--tw-pad,16px);font-size:var(--tw-size,20px);background:rgb(233 242 248 / var(--tw-alpha,1));border-radius:.4rem}
+#tw-card[data-style=B]{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;display:flex;gap:1rem;align-items:start;flex-wrap:wrap}
+#tw-card[data-style=B] strong{writing-mode:vertical-rl;min-height:4em}#tw-card[data-style=C]{background:#102e36;color:#acfafa;border:2px dashed currentColor}#tw-card[data-style=D]{background:#701735;color:white}
+#tw-facts{white-space:pre-line}#tw-playstate{font-size:.85rem;margin-block:.2rem}
+</style>
