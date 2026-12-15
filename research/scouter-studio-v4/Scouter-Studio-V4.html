@@ -1,0 +1,1243 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scouter Studio V4</title><style>*{box-sizing:border-box}#v2-theater :is(input,select,textarea){max-width:100%;min-width:0}html{scroll-padding-top:1rem}body{background:#101925;color:#edf3f6;font:16px/1.65 system-ui,sans-serif;margin:0}main{max-width:1040px;margin:auto;padding:20px}header,section{background:#172435;border:1px solid #435671;border-radius:16px;margin:0 0 18px;padding:clamp(14px,3vw,28px);min-width:0}h1,h2,h3{line-height:1.25}h1{font-size:clamp(30px,6vw,50px);margin:.3em 0}a{color:#94f0de}nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}nav a,.tag{border:1px solid #4e6784;padding:5px 10px;border-radius:999px;text-decoration:none}button,input,select,textarea{font:inherit;max-width:100%;padding:6px;border-radius:7px}button{cursor:pointer}label{display:inline-block;margin:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffbf63;outline-offset:2px}code,pre{white-space:pre-wrap;overflow-wrap:anywhere}svg,canvas{display:block;max-width:100%;height:auto;background:#0b1520;border-radius:12px}ul{padding-left:1.3em}.actions{display:flex;gap:.4em;flex-wrap:wrap}.muted{color:#b2c4d4}.score{font-size:1.5rem}textarea{width:100%}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #536881;padding:7px;text-align:left;vertical-align:top}</style><main><header><span class="tag">研究用 / オフライン</span><h1>Scouter Studio <sup>V4</sup></h1><p>同じ情報を違う演出で読む。演出が終わっても、証拠や解析の状態は変わりません。</p><p id="boot" role="status">初期化前。操作できない場合は静的版へ。</p><noscript>JavaScript無効：静的版をお使いください。</noscript><a href="Scouter-Studio-V4-Static.html">静的版を開く（同梱時）</a></header><nav aria-label="第4次の主な入口"><a href="#editor-v4">演出エディター</a><a href="#vpl-art">幕間「閑話休題」</a><a href="#r9">読み取り比較</a></nav><nav aria-label="9工房"><a href="#r1">1 対象捕捉</a><a href="#r2">2 走査演出</a><a href="#r3">3 光学レンズ</a><a href="#r4">4 HUD</a><a href="#r5">5 解析エンジン</a><a href="#r6">6 構造可視化</a><a href="#r7">7 空間スカウター</a><a href="#r8">8 共通技術</a><a href="#r9">9 評価・検証</a></nav><section id="r1"><h2>1｜対象捕捉工房</h2><p>標本の世代を固定して解析します。差替え後の旧応答は失敗対照です。</p><div class="actions"><button id="capture">標本を捕捉</button><button id="swap">同じIDの新世代に差替え</button><button id="lose">対象を消失</button><button id="late">旧応答を受信</button></div><p id="capture-status" role="status">未選択</p></section><section id="r2"><h2>2｜走査演出工房</h2><p>共通演出窓の独立部品。ここだけでも操作できます。内容は合成標本で、演出の再生と解析結果は別です。</p><section id="v2-theater"><h2>共通情報演出窓</h2><p>解析なしで使う表示部品。標本は合成です。「演出終了」は証拠の確認を意味しません。</p>
+<label>表示形式 <select id="tw-place"><option value="panel">固定パネル</option><option value="notice">通常通知</option><option value="float">浮動窓</option><option value="bottom">下部パネル</option><option value="hud">HUD</option><option value="lens">レンズ型</option></select></label>
+<button id="tw-open">開く</button>
+<div id="tw-shell" class="tw-panel" tabindex="-1">
+<button id="tw-fold" aria-expanded="true" aria-controls="tw-card">折り畳む</button> <button id="tw-stop">演出停止</button> <button id="tw-close">閉じる</button>
+<div id="tw-card"><strong id="tw-head">観測値</strong><p id="tw-facts"></p><p id="tw-playstate" role="status">演出停止中</p></div></div>
+<h3>方式比較・テンプレート</h3>
+<label>方式 <select id="tw-style"><option value="A">A：静かな表示</option><option value="B">B：縦組み・明朝</option><option value="C">C：HUD</option><option value="D">D：色面・反転</option></select></label>
+<label>文字サイズ <input id="tw-size" type="range" min="16" max="32" value="20"></label>
+<label>余白 <input id="tw-pad" type="range" min="8" max="28" value="16"></label>
+<label>窓幅 <input id="tw-width" type="range" min="240" max="720" value="480"></label>
+<label>透過度 <input id="tw-alpha" type="range" min="65" max="100" value="100"></label>
+<label>演出時間ms <input id="tw-ms" type="number" min="0" max="1800" value="0"></label>
+<label>浮動位置 <select id="tw-side"><option value="end">右</option><option value="start">左</option></select></label>
+<button id="tw-play">演出を再生</button><button id="tw-export">設定を書き出す</button><button id="tw-import">設定を読み戻す</button><button id="tw-reset">初期設定</button>
+<label>設定JSON <textarea id="tw-json" rows="4" cols="24"></textarea></label><output id="tw-template-status" role="status"></output>
+<div hidden aria-hidden="true"><h3>読み取り比較（参加者用）</h3>
+<p>時間は標本表示後から最初の回答まで。参加者試験の結果は未取得です。端末・順序・拡大率を揃えて比較してください。</p>
+<label>順序 <select id="tw-order"><option value="0">A-25 → B-52</option><option value="1">B-25 → A-52</option><option value="2">A-52 → B-25</option><option value="3">B-52 → A-25</option></select></label>
+<button id="tw-start">次の課題</button><button id="tw-fault">故障対照：演出終了</button>
+<form id="tw-form"><label>値と単位 <input id="tw-answer"></label><label>根拠の図 <input id="tw-figure"></label>
+<label>状態 <select id="tw-kind"><option value="">選択</option><option>観測</option><option>推定</option><option>合成</option></select></label>
+<label>読みやすさ・没入・印象・適合性（任意） <input id="tw-opinion" maxlength="200"></label>
+<button>採点</button></form>
+<p id="tw-score" role="status"></p><button id="tw-save-results">試験JSON出力</button><label>試験JSON <textarea id="tw-results" readonly rows="4" cols="24"></textarea></label>
+</div></section>
+<style>
+#v2-theater label{display:inline-flex;flex-wrap:wrap;gap:.3rem;margin:.25rem;max-width:100%;align-items:center}
+#tw-shell{box-sizing:border-box;width:min(100%,var(--tw-width,480px));max-height:42vh;overflow:auto;background:#fff;color:#15283b;border:2px solid #36546a;border-radius:.65rem;padding:8px;z-index:3}
+#tw-shell[hidden],#tw-card[hidden]{display:none}
+#tw-shell.tw-float,#tw-shell.tw-bottom,#tw-shell.tw-hud,#tw-shell.tw-lens{position:fixed;bottom:1rem;right:1rem;width:min(calc(100vw - 2rem),var(--tw-width,480px))}
+#tw-shell.tw-float.tw-start{left:1rem;right:auto}#tw-shell.tw-bottom{left:50%;right:auto;transform:translateX(-50%)}
+#tw-shell.tw-notice{border-inline-start-width:10px}#tw-shell.tw-hud{border-style:dashed}#tw-shell.tw-lens{border-radius:1.8rem}
+#tw-card{padding:var(--tw-pad,16px);font-size:var(--tw-size,20px);background:rgb(233 242 248 / var(--tw-alpha,1));border-radius:.4rem}
+#tw-card[data-style=B]{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;display:flex;gap:1rem;align-items:start;flex-wrap:wrap}
+#tw-card[data-style=B] strong{writing-mode:vertical-rl;min-height:4em}#tw-card[data-style=C]{background:#102e36;color:#acfafa;border:2px dashed currentColor}#tw-card[data-style=D]{background:#701735;color:white}
+#tw-facts{white-space:pre-line}#tw-playstate{font-size:.85rem;margin-block:.2rem}
+</style>
+</section><section id="editor-v4">
+<h3>情報演出エディター</h3><p>動くのは演出だけ。警告と実処理はこのタイムラインから書き換えられません。</p>
+<aside id="ed-notice" role="alert" hidden></aside><p id="ed-truth" role="status"></p>
+<div class="actions"><button id="ed-start">合成解析を開始</button><button id="ed-partial">部分結果</button><button id="ed-complete">結果を受信</button><button id="ed-swap">対象差替え</button><button id="ed-late">旧結果を受信</button><button id="ed-idle">待機へ（合成）</button><button id="ed-fail">失敗</button><button id="ed-canceljob">処理を取消</button></div>
+<label>割込み時の演出 <select id="ed-policy"><option value="maintain">維持</option><option value="pause">一時停止</option><option value="interrupt">中断・先頭へ</option><option value="rail">固定領域に表示</option></select></label>
+<label>通知の種別 <select id="ed-level"><option value="normal">通常</option><option value="notice">注意</option><option value="warning">警告</option><option value="critical" selected>重大警告</option><option value="action">操作要求</option></select></label>
+<button id="ed-warn">通知を発生</button><button id="ed-unwarn">通知解除</button>
+<div id="ed-preview" aria-label="装飾プレビュー"><b id="ed-motif">◇ 調整用の演出標本</b><p id="ed-effects"></p></div>
+<div class="actions"><button id="ed-play">再生</button><button id="ed-pause">一時停止</button><button id="ed-back">巻戻し</button><button id="ed-fold" aria-expanded="true">装飾を折り畳む</button></div>
+<p id="ed-clock"></p>
+<label>再生位置 <input id="ed-seek" type="range" min="0" max="12" step=".05" value="0"></label>
+<label>速度 <input id="ed-speed" type="number" min=".25" max="3" step=".25"></label>
+<label>部分再生の開始 <input id="ed-from" type="number" min="0" max="12" step=".1" value="0"></label><label>終了 <input id="ed-to" type="number" min="0" max="12" step=".1" value="12"></label>
+<label><input id="ed-loop" type="checkbox">ループ</label><label>時間軸倍率 <select id="ed-magnify"><option>1</option><option>2</option><option>3</option></select></label>
+<label><input type="checkbox" id="ed-reduce">動き軽減</label>
+<details open><summary>演出クリップ：トラック・時間・優先順</summary><div id="ed-grid"></div><button id="ed-add">クリップを追加</button><button id="ed-undo">編集を取消</button><button id="ed-redo">編集を復元</button></details>
+<details><summary>キーフレームと変化曲線</summary><p>右側の点で、その点へ向かう補間を選びます。色は色相、レンズ歪みは格子の傾きで表す説明用プレビューです。</p><label>曲線に表示する属性 <select id="ed-curve-prop"></select></label><svg id="ed-curve" viewBox="0 0 344 106" role="img" aria-label="選択属性の時間変化"><path stroke="#597784" fill="none" d="M12 8V96H332"/><path id="ed-line" stroke="#95ead7" fill="none"/><circle id="ed-dot" r="4" fill="#ffc972"/></svg><p id="ed-coord"></p><div id="ed-keys"></div><button id="ed-keyadd">点を追加</button></details>
+<details><summary>条件分岐：同じ状態では最も高い優先度を採用</summary><p>条件から処理を実行することはできません。同じ状態・同じ優先度は拒否します。循環を作る遷移先は設定できません。</p><div id="ed-rules"></div><button id="ed-ruleadd">条件を追加</button></details>
+<details><summary>テンプレート棚・入出力</summary><label>名前 <input id="ed-name" maxlength="48"></label><label>分類 <input id="ed-group" maxlength="48"></label><label>様式 <select id="ed-style"></select></label><label>配置 <select id="ed-place"></select></label><label>色 <input id="ed-color" type="color"></label><label>余白 <input id="ed-pad" type="number" min="4" max="36"></label><label>透明度 <input id="ed-alpha" type="number" min=".75" max="1" step=".05"></label>
+<p>棚はこのセッション内だけです。保存を続けるにはJSONを書き出してください。登録は現在の編集の別コピーです。</p><label>検索（名前・分類） <input id="ed-filter"></label><select id="ed-shelf" aria-label="保存コピー一覧"></select>
+<div class="actions"><button id="ed-save">複製を登録</button><button id="ed-load">選択をプレビュー</button><button id="ed-delete">選択を棚から外す</button><button id="ed-restore">最後の取り外しを戻す</button><button id="ed-reset">初期設定を複製</button></div>
+<label for="ed-json">タイムラインJSON：現版2、旧版1を移行可能</label><textarea id="ed-json" rows="5"></textarea><button id="ed-export">書き出し</button><button id="ed-import">読み込み</button></details>
+<p id="ed-log" role="status"></p>
+</section>
+<style>
+#editor-v4{border-color:#527d88;scroll-margin:1rem}
+#editor-v4 label{display:inline-block;margin:.3rem}
+#editor-v4 input,#editor-v4 select,#editor-v4 textarea{max-width:100%}
+#editor-v4 input[type=number]{width:5em}
+#editor-v4 details{margin:.7rem 0;border:1px solid #526b82;padding:.7rem;border-radius:.5rem}
+#editor-v4 summary{cursor:pointer}
+#ed-notice{position:sticky;top:.2rem;z-index:5;padding:.65rem;background:#322513;color:#fff4d1;border:2px solid #ffc972;border-radius:.45rem;overflow-wrap:anywhere}
+#ed-truth{border-inline-start:4px solid #95ead7;padding:.4rem .65rem}
+#ed-preview{position:relative;overflow:hidden;isolation:isolate;min-height:7rem;padding:16px;margin:.8rem auto;border:1px solid #82a9bf;border-radius:.7rem;color:#fff;background:#173e58}
+#ed-motif{display:inline-block;transform-origin:center}
+#ed-grid,#ed-keys,#ed-rules{display:grid;gap:.4rem}
+.ed-row{padding:.35rem;border-bottom:1px solid #536775}
+.ed-strip{display:block;overflow:hidden;position:relative;height:.45rem;background:#354f61;margin:.2rem}
+.ed-strip i{display:block;position:absolute;height:100%;background:#84ddc8}
+#ed-curve{width:min(100%,344px);display:block}
+#ed-json{width:100%}
+</style>
+<section id="vpl-art" aria-labelledby="vpl-art-head"><h3 id="vpl-art-head">幕間「閑話休題」</h3><p>待機中だけ上映。情報や警告が着くと、演出より通知を優先します。</p><p id="vpl-art-banner" role="status" aria-atomic="true">待機中</p><div class="actions"><button id="vpl-art-play">幕間を上映</button><button id="vpl-art-pause">一時停止／再開</button><button id="vpl-art-skip">上映を終了</button><button id="vpl-art-demo">上映途中の模擬警告</button><button id="vpl-art-clear">模擬警告を閉じる</button></div>
+<label><input type="checkbox" id="vpl-art-disabled">幕間を無効化</label> <label><input type="checkbox" id="vpl-art-still">静止画で見る</label> <label><input type="checkbox" id="vpl-art-fallback">作品取得失敗の対照</label>
+<div id="vpl-art-card" hidden><h4 id="vpl-art-slate" style="text-align:center;font:700 clamp(2rem,8vw,3.8rem) serif;letter-spacing:.15em">閑話休題</h4><svg id="vpl-art-svg" role="img" aria-label="幕間標本" width="760" height="470" style="width:100%;max-width:760px;height:auto"></svg><p id="vpl-art-src"></p><details><summary>数式スカウター：左の黒い瞳</summary><p id="vpl-art-formula"></p></details></div><p><a href="https://github.com/tetsujisugimori-coder/Math-Art-Lab/blob/21d8eaa93089646f95423b32064454f75c49e103/research/formula-analysis/works.js">Math-Art-Lab 正本（固定版）</a></p></section>
+<section id="timeline-v3"><h3>第3次：演出タイムライン（比較用）</h3><p>時刻は秒。重なった演出は同時に表示します。実処理欄は再生から独立した合成標本です。</p><label>配置 <select id="tl-place"><option>固定</option><option>通知</option><option>浮動</option><option>下部</option><option>HUD</option><option>レンズ</option></select></label><label>様式 <select id="tl-style"><option>静かな表示</option><option>縦組み・明朝</option><option>HUD</option><option>色面</option></select></label><label>色 <input id="tl-color" type="color"></label><label>余白 <input id="tl-pad" type="number" min="4" max="36"></label><label>透明度 <input id="tl-alpha" type="number" min=".5" max="1" step=".1"></label><label>速度 <input id="tl-speed" type="number" min=".25" max="3" step=".25"></label><label><input type="checkbox" id="tl-reduce">動き軽減</label><div class="cue-scale" aria-hidden="true"><span>0秒</span><span>3秒</span><span>6秒</span><span>9秒</span><span>12秒</span></div><div id="tl-rows"></div><div tabindex="0" id="tl-stage" aria-label="演出プレビュー"></div><p id="tl-time"></p><label>再生位置 <input type="range" id="tl-seek" min="0" max="12" value="0" step=".05"></label><div class="actions"><button id="tl-play">再生</button><button id="tl-pause">一時停止</button><button id="tl-back">巻戻し</button><button id="tl-reset">演出初期化</button><button id="tl-hide">演出を折り畳む／表示</button></div><p id="tl-truth" role="status"></p><label>故障対照 <select id="tl-case"><option value="finish">解析未完のまま演出終了</option><option value="stale">差替え後の旧結果</option><option value="fail">演出中に解析失敗</option><option value="absent">演出中に対象消失</option><option value="pause">停止中に処理完了</option><option value="reduce">動き軽減でも根拠表示</option><option value="back">巻戻しで処理を戻さない</option></select></label><button id="tl-fault">故障対照を実行</button><p id="tl-log" role="status"></p><label for="tl-json">演出テンプレート JSON（手元に保存・貼付）</label><textarea id="tl-json" rows="5"></textarea><div class="actions"><button id="tl-export">JSONを書き出す</button><button id="tl-import">JSONを読み込む</button></div><p id="tl-status" role="status"></p></section>
+
+<style>
+#timeline-v3{border-color:#52777d}
+#tl-rows{display:grid;gap:.35em}
+#tl-rows>div{padding:.4em .55em;border-bottom:1px solid #496072}
+#tl-rows strong{display:inline-block;min-width:8em}
+#tl-rows input{width:5em}
+.cue-scale{display:flex;justify-content:space-between;color:#acf0e5}
+.cue-strip{display:block;height:.45rem;margin:.2em 0 .4em;border-radius:6px;position:relative;background:repeating-linear-gradient(90deg,#233f54 0,#233f54 calc(25% - 1px),#719bac calc(25% - 1px),#719bac 25%)}
+.cue-strip i{position:absolute;height:100%;border-radius:6px;background:#89e7ce}
+#tl-stage[data-capture=true]{outline:2px solid #e8bd7f;outline-offset:-6px}
+#tl-stage[data-cut=true]{box-shadow:inset 0 -.45em #f0ca8a!important}
+#tl-stage[data-hud=true]{background-image:repeating-linear-gradient(90deg,transparent 0 28px,#90bfd744 29px 30px)!important;font-variant-numeric:tabular-nums}
+#tl-stage[data-exit=true]{border-radius:0;font-style:italic}
+</style>
+<section id="r3"><h2>3｜光学レンズ工房</h2><p>零歪みが初期値。倍率・歪みは独立。光学の実物再現ではなく、格子のサンプル変換です。</p><label>倍率 <input id="lens-zoom" type="range" min="1" max="3" value="1.5" step=".1"></label><label>歪み <input id="lens-warp" type="range" min="-1" max="1" value="0" step=".1"></label><label><input id="lens-edge" type="checkbox">輪郭強調</label><label><input id="lens-lock" type="checkbox">座標固定</label><canvas id="lens" width="420" height="230" tabindex="0" aria-label="比較用の格子。矢印キーで中心を移動"></canvas><p id="lens-data"></p></section><section id="r4"><h2>4｜HUD工房</h2><p>別ホスト：状態を直接演出窓へ渡します。解析エンジンは使いません。</p><button id="notify">取得待ちの通知を出す</button><p>通知元：合成ホスト。緊急時の平文代替はこの欄にも出ます。</p><p id="urgent" role="status"></p></section><section id="r5"><h2>5｜解析エンジン工房</h2><p>観測・算出・推定・手動を区別します。モードごとの人工知能の実性能は未計測です。</p><label>専門アダプター <select id="domain"><option value="math">数式</option><option value="code">コード</option><option value="ui">UI</option><option value="space">3D</option></select></label><label>方式 <select id="mode"><option value="deterministic">非AI</option><option value="mock">模擬AI</option><option value="mixed">混合</option><option value="manual">手動</option></select></label><label>手動注記 <input id="annotation" maxlength="120"></label><button id="run">解析だけ実行</button><button id="expose">根拠の概要を窓に送る</button><p id="analysis-status" role="status">未解析</p><details open><summary>根拠とデータ</summary><pre id="result"></pre></details></section><section id="r6"><h2>6｜構造可視化工房</h2><h3>二次式と教材コード</h3><label>係数 a <input id="coef" type="range" min="-3" max="3" step=".5" value="1"></label><svg id="graph" viewBox="0 0 420 170" role="img" aria-label="解析点列によるグラフ"></svg><p>表示と解析は同じ点列。教材コードは解析のみで実行しません。</p><pre id="sample-code"></pre><h3>UI標本</h3><button id="real-action">この標本だけで通常操作</button> <output id="counter">0</output><p>「解析だけ実行」はこのボタンを押しません。</p></section><section id="r7"><h2>7｜空間スカウター工房</h2><p>支柱と横材の合成標本。断面と接触は形状情報であり、支持・耐力を保証しません。</p><label>断面高さ mm <input id="section-z" type="range" min="0" max="85" value="60"></label><label>部材 <select id="part"><option value="pillar">柱</option><option value="beam">梁</option></select></label><svg id="space" viewBox="0 0 420 210" role="img" aria-label="合成部材の投影と断面"></svg><p id="section-data"></p></section><section id="r8"><h2>8｜共通技術工房</h2><p>ホスト → 捕捉 → 解析 → 根拠記録 → 窓 → テーマ。表示部品は根拠を変更せず、解析部品はDOM描画を要求しません。UIアダプターだけがホストの要素を観測します。</p><pre>契約 0.2：ID／版／世代／座標系／単位 → 要求 → 結果・鮮度・根拠 → 表示または記録</pre></section><section id="r9"><h2>9｜評価・検証工房</h2><p>読み取り課題と用途別の試行票はこちらです。人による理解速度・記憶・没入は未測定です。単発の本人試験は形成的評価であり、優劣や一般化の根拠にはなりません。</p><div id="v4eval">
+<h3>同じ情報をどう読み取るか</h3>
+<p>合成カード。静かな表示と明朝縦組みを比較します。得点と回答時間は別記録です。</p>
+<label>提示順 <select id="ev-order"><option>順序1</option><option>順序2</option><option>順序3</option><option>順序4</option></select></label>
+<label>比較条件 <select id="ev-mode"><option>複合様式 A/B</option><option>単一要因：見出し方向</option><option>単一要因：見出しの出現を遅らせる</option></select></label>
+<label>入力主体の自己申告 <select id="ev-operator"><option value="unspecified">未申告</option><option value="human">人（自己申告）</option><option value="synthetic">自動・合成対照</option></select></label><button id="ev-start">次の課題</button><button id="ev-skip" disabled>中断して記録</button>
+<article id="ev-card" tabindex="-1" style="display:grid;grid-template-columns:4em 1fr;min-height:9em;gap:1em"><strong id="ev-title">準備</strong><p id="ev-facts">開始後に表示されます</p></article>
+<form id="ev-form" hidden>
+<label>値と単位 <input id="ev-value" required autocomplete="off"></label>
+<label>出典 <input id="ev-source" required autocomplete="off"></label>
+<label>状態 <select id="ev-state" required><option value="">選択</option><option>観測</option><option>推定</option></select></label>
+<button id="ev-submit">回答を記録</button></form>
+<p role="status" id="ev-status">未開始</p>
+<p id="ev-rating" role="status"></p><label>美的魅力 <select id="ev-beauty"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>没入感 <select id="ev-imm"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>認知負荷 <select id="ev-load"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button id="ev-feel" disabled>回答後の感想を記録</button><button id="ev-export">試行JSONを出力</button>
+<textarea id="ev-out" rows="4" readonly aria-label="試行JSON"></textarea>
+<h3>用途別の重要度</h3><p>優先度は仮説です。重大な正確性・安全性の問題は他項目で相殺しません。</p>
+<label>用途 <select id="ev-use"></select></label><label><input type="checkbox" id="ev-defect">重大な欠陥を仮定</label>
+<div id="ev-axes"></div><output id="ev-prior"></output><p><button id="ev-preset-export">優先度JSONを出力</button> <button id="ev-preset-import">優先度JSONを読み込む</button> <button id="ev-preset-reset">この用途を初期値に戻す</button></p><textarea id="ev-preset-json" rows="4" aria-label="用途別評価テンプレートJSON"></textarea><p id="ev-preset-status" role="status"></p>
+</div>
+
+</section></main><script>(function(root){
+"use strict";
+const freeze=v=>{if(v&&typeof v==="object"){for(const x of Object.values(v))freeze(x);Object.freeze(v)}return v};
+const json=v=>JSON.parse(JSON.stringify(v));
+const domains=["math","code","ui","space"], modes=["deterministic","mock","mixed","manual"], provenance=["observed","computed","inferred","manual","unknown"];
+const str=v=>typeof v==="string"&&v.trim().length>0&&v.length<1000;
+const safe=(v,depth=0)=>depth<9&&(v===null||typeof v==="boolean"||typeof v==="string"&&v.length<50000||Number.isFinite(v)||Array.isArray(v)&&v.length<=500&&v.every(x=>safe(x,depth+1))||(Object.getPrototypeOf(v??false)===Object.prototype&&Object.keys(v).every(k=>!["__proto__","prototype","constructor"].includes(k)&&safe(v[k],depth+1))));
+const target=v=>{if(!v||![v.id,v.version,v.units,v.coordinateSystem].every(str)||!Number.isSafeInteger(v.generation)||v.generation<0||!domains.includes(v.domain))throw Error("TARGET_INVALID");return freeze({id:v.id,version:v.version,generation:v.generation,domain:v.domain,units:v.units,coordinateSystem:v.coordinateSystem})};
+function create({clock=Date.now,maxAgeMs=30000}={}){
+ if(!(Number.isFinite(maxAgeMs)&&maxAgeMs>0))throw Error("OPTIONS_INVALID");
+ let selected=null,epoch=0,seq=0,last=null;
+ const active=new Map(),used=new Set();
+ function select(t){selected=target(t);epoch++;active.clear();used.clear();last=null;return selected}
+ function request(mode){if(!selected)throw Error("NO_SELECTION");if(!modes.includes(mode))throw Error("MODE_INVALID");const r=freeze({api:"0.2",id:"request-"+ ++seq,selected,epoch,mode,sequence:seq,issuedAt:clock()});active.clear();last=null;active.set(r.id,r);return r}
+ function check(r){return r?.epoch!==epoch?"STALE_TARGET":used.has(r.id)?"DUPLICATE_REQUEST":r.sequence<seq?"SUPERSEDED_REQUEST":active.get(r.id)!==r?"REQUEST_UNKNOWN":null}
+ function reject(reason){return {ok:false,reason}}
+ function finish(r,status,body){active.delete(r.id);used.add(r.id);last=freeze({ok:true,status,requestId:r.id,selected:r.selected,mode:r.mode,...body});return last}
+ function deliver(r,d){const error=check(r);if(error)return reject(error);if(!d||!str(d.id)||!provenance.includes(d.provenance)||!str(d.evidence)||!Number.isFinite(d.acquiredAt)||!safe(d.data))return reject("RESULT_INVALID");if(used.has("result:"+d.id))return reject("DUPLICATE_RESULT");const now=clock();if(d.acquiredAt<r.issuedAt||d.acquiredAt>now||now-d.acquiredAt>maxAgeMs||now-r.issuedAt>maxAgeMs)return reject("EXPIRED");if(!d.target||Object.keys(r.selected).some(k=>d.target[k]!==r.selected[k]))return reject("RESULT_TARGET_MISMATCH");if(r.mode==="mock"&&d.provenance!=="inferred"||r.mode==="manual"&&d.provenance!=="manual")return reject("PROVENANCE_MISMATCH");if(d.error!=null&&(!Number.isFinite(d.error)||d.error<0))return reject("ERROR_INVALID");used.add("result:"+d.id);return finish(r,"complete",{resultId:d.id,provenance:d.provenance,evidence:d.evidence,acquiredAt:d.acquiredAt,ageMs:now-d.acquiredAt,error:d.error??null,data:json(d.data)})}
+ return {select,request,deliver,cancel(r){const e=check(r);return e?reject(e):finish(r,"cancelled",{})},fail(r,reason){const e=check(r);return e?reject(e):str(reason)?finish(r,"failed",{reason}):reject("ERROR_INVALID")},state:()=>({selected,epoch,last,pending:active.size})};
+}
+function sampleMath({a=1,b=0,c=0,min=-2,max=2,x=1,previousA=a}={}){
+ if(![a,b,c,min,max,x,previousA].every(Number.isFinite)||min>=max||x<min||x>max)throw Error("MATH_DOMAIN");
+ const f=u=>a*u*u+b*u+c;
+ const vertex=a!==0?-b/(2*a):null;
+ const points=Array.from({length:101},(_,i)=>{const u=min+(max-min)*i/100;return [u,f(u)]});
+ const bounds=[min,max,...(vertex!==null&&vertex>min&&vertex<max?[vertex]:[])].map(u=>[u,f(u)]).sort((p,q)=>p[1]-q[1]);
+ const d={equation:"a·x²+b·x+c",a,b,c,min,max,x,y:f(x),slope:2*a*x+b,delta:f(x)-(previousA*x*x+b*x+c),range:{min:bounds[0],max:bounds.at(-1)},points};
+ if(!safe(d))throw Error("MATH_OVERFLOW");return d;
+}
+function code(source){
+ if(typeof source!=="string"||source.length>4000)throw Error("CODE_INPUT");
+ const lines=source.split(/\r?\n/);
+ const out={facts:[],links:[],warnings:[]};
+ const tok="[A-Za-z_][A-Za-z_0-9]*";
+ for(let i=0;i<lines.length;i++){
+ const l=lines[i];if(!l.trim())continue;
+ const m=l.match(new RegExp("^\\s*(?:(const) ("+tok+") = ([0-9]+);|(function) ("+tok+")\\(("+tok+")\\) \\{ return ("+tok+")(?: \\+ ("+tok+"|[0-9]+))?; \\}|("+tok+")\\(("+tok+")\\);)\\s*$"));
+ const line=i+1;
+ if(!m){out.warnings.push({line,reason:"教材文法の範囲外"});continue}
+ const fact=m[1]?{kind:"constant",name:m[2],literal:m[3]}:m[4]?{kind:"function",name:m[5],parameter:m[6],refs:[m[7],m[8]].filter(x=>x&&new RegExp("^"+tok+"$").test(x)&&x!==m[6])}:{kind:"call",name:m[9],refs:[m[9],m[10]]};
+ out.facts.push({...fact,line,column:l.indexOf(fact.name,m[1]?l.indexOf("const")+5:m[4]?l.indexOf("function")+8:0)+1});for(const ref of fact.refs??[])out.links.push({fromLine:line,ref,kind:"lexical candidate"});
+ }
+ return out;
+}
+function ui(el){
+ if(!el?.getBoundingClientRect||!el.ownerDocument)throw Error("UI_ELEMENT");
+ const d=el.ownerDocument,view=d.defaultView,r=el.getBoundingClientRect(),s=view.getComputedStyle(el),x=r.left+r.width/2,y=r.top+r.height/2,hit=d.elementFromPoint(x,y);
+ return {declared:{tag:el.tagName,role:el.getAttribute("role"),disabled:el.hasAttribute("disabled"),ariaDisabled:el.getAttribute("aria-disabled"),hierarchy:Array.from((function*(n){while(n){yield n.tagName;n=n.parentElement}})(el))},observed:{x:r.left,y:r.top,width:r.width,height:r.height,display:s.display,opacity:Number(s.opacity),visibility:s.visibility,pointerEvents:s.pointerEvents,centerHit:el.contains(hit),disabled:el.matches(":disabled"),withinViewport:x>=0&&x<view.innerWidth&&y>=0&&y<view.innerHeight},limitation:"中心のヒット検査。視認や全入力経路の保証ではない"};
+}
+function space(parts,plane=0){
+ if(!Array.isArray(parts)||parts.length>40||!Number.isFinite(plane))throw Error("SPACE_INPUT");
+ const ids=new Set();const boxes=parts.map(p=>{if(!p||!str(p.id)||ids.has(p.id)||![p.origin,p.size].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite))||p.size.some(n=>n<=0))throw Error("SPACE_PART");ids.add(p.id);const end=p.origin.map((x,i)=>x+p.size[i]);if(!end.every(Number.isFinite))throw Error("SPACE_OVERFLOW");return {...p,end}});
+ const links=[];for(const [i,a] of boxes.entries())for(const b of boxes.slice(i+1)){const shared=a.origin.map((n,k)=>Math.min(a.end[k],b.end[k])-Math.max(n,b.origin[k]));if(shared.every(x=>x>=0))links.push({a:a.id,b:b.id,type:shared.includes(0)?"contact":"overlap",extent:shared})}
+ return {boxes,links,section:boxes.filter(p=>p.origin[2]<=plane&&plane<=p.end[2]).map(p=>({id:p.id,origin:p.origin.slice(0,2),size:p.size.slice(0,2)})),plane,limitation:"軸平行の合成部材。接触は接合・耐力の保証ではない"};
+}
+const api={target,create,adapters:{math:sampleMath,code,ui,space},sampleMath};
+if(typeof module==="object"&&module.exports)module.exports=api;else root.VPLAnalyze=api;
+})(globalThis);
+
+function setupWindow(root=document) {
+  const by=k=>root.querySelector('#tw-'+k), one=(k,f)=>by(k).addEventListener('click',f);
+  if(!by('shell') || by('shell').dataset.ready)return;
+  by('shell').dataset.ready='1';
+  const shell=by('shell'),card=by('card'),fields=['place','style','size','pad','width','alpha','ms','side'];
+  const initial=Object.freeze({version:1,place:'panel',style:'A',size:20,pad:16,width:480,alpha:100,ms:0,side:'end'});
+  const enums={place:['panel','notice','float','bottom','hud','lens'],style:['A','B','C','D'],side:['start','end']};
+  const bounds={size:[16,32],pad:[8,28],width:[240,720],alpha:[65,100],ms:[0,1800]};
+  const allowed=x=>x&&Object.getPrototypeOf(x)===Object.prototype&&x.version===1&&Object.keys(x).length===9&&fields.every(k=>enums[k]?enums[k].includes(x[k]):Number.isInteger(x[k])&&x[k]>=bounds[k][0]&&x[k]<=bounds[k][1]);
+  const get=()=>Object.fromEntries([['version',1],...fields.map(k=>[k,enums[k]?by(k).value:Number(by(k).value)])]);
+  let config=initial,anim=null, trial=null,step=0,opener=null; const records=[];
+  function draw(){shell.className='tw-'+config.place+(config.side==='start'?' tw-start':'');card.dataset.style=config.style;['size','pad','width','alpha'].forEach(k=>shell.style.setProperty('--tw-'+k,config[k]/(k==='alpha'?100:1)+(k==='alpha'?'':'px')));}
+  function load(x){config=Object.freeze({...x});fields.forEach(k=>by(k).value=x[k]);draw();}
+  function stop(label='演出停止中'){if(anim){anim.cancel();anim=null;} by('playstate').textContent=label;}
+  function show(trigger){if(trigger)opener=trigger; shell.hidden=false;card.hidden=false;by('fold').setAttribute('aria-expanded','true');}
+  function stamp(packet){by('head').textContent=packet.title;by('facts').textContent=packet.text;}
+  function cancelTrial(){if(trial){trial=null;by('score').textContent='表示条件が変わったので課題を取り消しました。';}}
+  const sample=(v,fault=false)=>({title:fault?'参考値':'観測値',text:`${v} mm\n状態：${fault?'合成':'観測'}\n根拠：図${v===25?'A':'B'}-2\n処理状態：${fault?'確認前':'表示済み'}（架空の標本）`});
+  one('open',()=>{show(by('open'));shell.focus();});
+  function close(){cancelTrial();stop();shell.hidden=true;(opener||by('open')).focus();}
+  one('close',close);shell.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
+  one('fold',()=>{cancelTrial();card.hidden=!card.hidden;by('fold').setAttribute('aria-expanded',String(!card.hidden));});
+  one('stop',()=>stop());
+  one('play',()=>{cancelTrial();show(by('play'));stop(); if(!config.ms||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!card.animate){stop('演出省略（情報は表示済み）');return;}
+    by('playstate').textContent='演出再生中';const a=card.animate([{transform:'translateY(4px)'},{transform:'translateY(0px)'}],config.ms);anim=a;
+    a.onfinish=()=>{if(anim===a){anim=null;by('playstate').textContent='演出終了（証拠判定とは別）';}};});
+  for(const k of fields)by(k).addEventListener('change',()=>{cancelTrial();const x=get();if(allowed(x)){stop();load(x);by('template-status').textContent='編集案を反映';}else{load(config);by('template-status').textContent='設定範囲を確認してください';}});
+  one('reset',()=>{cancelTrial();stop();load(initial);});one('export',()=>{by('json').value=JSON.stringify(config,null,2);});
+  one('import',()=>{try{const raw=by('json').value;if(raw.length>2048)throw Error();const x=JSON.parse(raw);if(!allowed(x))throw Error();cancelTrial();stop();load(x);by('template-status').textContent='復元済み。固定テンプレートは変更していません。';}catch{by('template-status').textContent='不正な設定を拒否。現在の表示を維持しました。';}});
+  by('order').addEventListener('change',()=>{step=0;cancelTrial();});
+  function ready(fault){
+    const order=Number(by('order').value), pairing=[['A','B'],['B','A'],['A','B'],['B','A']][order], idx=step%2;
+    const v=fault?25:((order<2)===(idx===0)?25:52);
+    const style=fault?'D':pairing[idx]; if(!fault)step++;
+    stop(fault?'演出終了（証拠判定とは別）':'演出なし（強度0）');load({...initial,style});show();stamp(sample(v,fault));
+    by('form').reset();const state={v,style,fault,order,index:idx+1,start:null,clicks:0};trial=state;
+    by('score').textContent='表示された値・単位、根拠、状態を入力してください。';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(trial===state)state.start=performance.now();}));
+  }
+  one('start',()=>ready(false));one('fault',()=>ready(true));
+  by('form').addEventListener('click',()=>{if(trial)trial.clicks++;});
+  by('form').addEventListener('submit',e=>{e.preventDefault();if(!trial||trial.start===null){by('score').textContent='先に課題を表示してください。';return;}
+    const {v,style,fault,order,index,start,clicks}=trial;trial=null;
+    const input=by('answer').value.normalize('NFKC').trim().replace(/\s/g,'').toLowerCase();
+    const checks={valueAndUnit:input===v+'mm',figure:by('figure').value.normalize('NFKC').trim().toUpperCase().replace(/^図/,'')===(v===25?'A-2':'B-2'),state:by('kind').value===(fault?'合成':'観測')};
+    const correct=Object.values(checks).every(Boolean);const elapsedMs=Math.round(performance.now()-start);
+    records.push({style,fault,order,index,checks,correct,elapsedMs,formClicks:clicks,opinion:by('opinion').value,viewport:[innerWidth,innerHeight],template:config});
+    by('score').textContent=`${correct?'正答':'誤答'}：値と単位 ${checks.valueAndUnit?'○':'×'}／根拠 ${checks.figure?'○':'×'}／状態 ${checks.state?'○':'×'}、${elapsedMs} ms`;
+  });
+  one('save-results',()=>{by('results').value=JSON.stringify({version:1,timeBasis:'double-rAF; approximate visible opportunity',participants:'local self-report; not authenticated',records},null,2);});
+  load(initial);stamp({title:'演出見本（採点対象外）',text:'41 mm｜根拠：合成図 C-3｜標本'});return Object.freeze({show,close,present(packet){cancelTrial();if(!packet||typeof packet.title!=='string'||typeof packet.text!=='string')throw new TypeError('display packet');stamp(packet);}});
+}
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), A=VPLAnalyze, E=A.create(), W=setupWindow();
+let generation=0,serial=0,previous,previousA=1,projection=false;
+const sample='const offset = 2;\nfunction shift(x) { return x + offset; }\nshift(offset);';
+$('sample-code').textContent=sample;
+const parts=[{id:'pillar',origin:[0,0,0],size:[30,30,65]},{id:'beam',origin:[0,0,65],size:[120,30,19]}];
+const top=document.createElementNS('http://www.w3.org/2000/svg','svg');
+function shape(tag,att){const n=document.createElementNS(top.namespaceURI,tag);for(const [k,v] of Object.entries(att))n.setAttribute(k,v);return n}
+function math(draw=true){const a=Number($('coef').value), d=A.adapters.math({a,b:1,c:0,x:1,previousA});if(draw)$('graph').replaceChildren(shape('path',{d:'M0 85H420 M210 0V170',stroke:'#466079'}),shape('polyline',{points:d.points.map(([x,y])=>[210+95*x,85-5*y].join(',')).join(' '),fill:'none',stroke:'#7cebdc','stroke-width':3}));return d}
+function space(draw=true){const d=A.adapters.space(parts,Number($('section-z').value));if(!draw)return d;const f=([x,y,z])=>[54+x*1.6+y*.82,169+y*.35-z*1.4], poly=(pts,fill)=>shape('polygon',{points:pts.map(f).map(x=>x.join(',')).join(' '),fill,stroke:'#99bdcd'});const svg=$('space');svg.replaceChildren();for(const b of d.boxes){const [x,y,z]=b.origin,[X,Y,Z]=b.end;const hi=b.id===$('part').value;svg.append(poly([[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],hi?'#008b86':'#314f6c'),poly([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],hi?'#04736a':'#223c53'),poly([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],hi?'#2ba797':'#456680'))}for(const b of d.section){const [x,y]=b.origin,[w,h]=b.size,z=d.plane;svg.append(poly([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],'#fdb86590'))}$('section-data').textContent='断面 '+d.plane+' mm｜'+(d.section.map(x=>x.id).join('、')||'なし')+'｜部材間接触 '+d.links.length;return d}
+function spec(){const d=$('domain').value;return {id:'sample-'+d,version:'V4',generation,domain:d,units:d==='space'?'mm':d==='ui'?'CSS px':'unitless',coordinateSystem:d==='space'?'XYZ':d==='ui'?'viewport':'sample'}}
+function reset(msg){if(projection){W.present({title:'解析結果は無効',text:'対象・条件が変わりました。再捕捉して解析してください。'});projection=false;}$('result').textContent='';$('analysis-status').textContent=msg}
+function capture(){const t=E.select(spec());$('capture-status').textContent=t.id+'／世代 '+t.generation;reset('新規捕捉：結果なし');return t}
+function packet(r,data,provenance,evidence){return {id:'result-'+ ++serial,target:r.selected,provenance,evidence,acquiredAt:Date.now(),data,error:null}}
+$('capture').onclick=capture;
+$('swap').onclick=()=>{generation++;capture();$('capture-status').textContent+='（差替え済み）'};
+$('lose').onclick=()=>{generation++;E.select({...spec(),id:'absent'});$('capture-status').textContent='対象消失';reset('対象を再捕捉してください')};
+$('late').onclick=()=>{if(!previous){$('capture-status').textContent='先に解析してください';return}const r=E.deliver(previous,packet(previous,{},'unknown','遅着の合成故障対照'));$('capture-status').textContent='旧応答：'+(r.ok?'受領':r.reason)};
+$('domain').onchange=()=>{generation++;capture()};
+$('run').onclick=()=>{try{
+ let t=E.state().selected;if(!t)t=capture();if(t.id==='absent'){reset('対象消失：再捕捉が必要');return}
+ const mode=$('mode').value,r=E.request(mode);previous=r;const d=r.selected.domain;
+ const data=d==='math'?math():d==='code'?A.adapters.code(sample):d==='ui'?A.adapters.ui($('real-action')):space();
+ const base=d==='ui'?'observed':'computed';
+ const out=E.deliver(r,packet(r,mode==='mock'?{note:'模擬の見立て。実AI未接続'}:mode==='manual'?{note:$('annotation').value||'未記入'}:mode==='mixed'?{measured:data,interpretation:'模擬解説（推定・確認未了）'}:data,mode==='manual'?'manual':mode==='mock'?'inferred':base,mode==='mock'?'固定の模擬応答':mode==='manual'?'利用者の合成注記':'この画面の隔離標本'));
+ $('analysis-status').textContent=out.ok?'解析完了（'+out.provenance+'）':out.reason;$('result').textContent=JSON.stringify(out,(_,v)=>Array.isArray(v)&&v.length===101?'101点（図に使用）':v,2);
+ }catch(e){$('analysis-status').textContent=e.message}};
+$('expose').onclick=()=>{const r=E.state().last;if(!r||r.status!=='complete'){$('analysis-status').textContent='完了した解析結果がありません';return}projection=true;W.present({title:'解析結果の根拠',text:r.selected.id+' 世代 '+r.selected.generation+' ／ '+r.provenance+' ／ '+r.evidence});};
+$('notify').onclick=()=>{projection=false;const t='合成ホスト：取得待ち。結果は未取得です。';$('urgent').textContent=t;W.present({title:'処理状態',text:t})};
+let clicks=0;$('real-action').onclick=()=>{$('counter').textContent=String(++clicks)};
+$('coef').oninput=()=>{math();previousA=Number($('coef').value);generation++;E.select({...spec(),id:'absent'});reset('標本変更：再捕捉が必要')};$('section-z').oninput=()=>{space();generation++;E.select({...spec(),id:'absent'});reset('断面変更：再捕捉が必要')};$('part').onchange=()=>space();
+const c=$('lens'),ctx=c.getContext('2d');let center=[210,115];
+function lens(){const z=+$('lens-zoom').value,w=+$('lens-warp').value,[a,b]=center,S=80;ctx.clearRect(0,0,420,230);const transform=(x,y)=>{const dx=x-a,dy=y-b,F=z*(1+w*.65*Math.min(1,(dx*dx+dy*dy)/(S*S)));return[a+dx*F,b+dy*F]};function grid(step,fn){ctx.beginPath();for(let x=-20;x<=440;x+=step){for(let y=-20;y<=250;y+=3){const [P,Q]=fn(x,y);(y===-20?ctx.moveTo:ctx.lineTo).call(ctx,P,Q)}}for(let y=-20;y<=250;y+=step){for(let x=-20;x<=440;x+=3){const [P,Q]=fn(x,y);(x===-20?ctx.moveTo:ctx.lineTo).call(ctx,P,Q)}}ctx.stroke()}ctx.strokeStyle='#43566d';grid(20,(x,y)=>[x,y]);ctx.save();ctx.beginPath();ctx.arc(a,b,S,0,Math.PI*2);ctx.clip();ctx.fillStyle='#121f33';ctx.fillRect(0,0,420,230);ctx.strokeStyle='#83e0d7';grid(20,transform);ctx.restore();ctx.beginPath();ctx.arc(a,b,S,0,Math.PI*2);ctx.lineWidth=$('lens-edge').checked?4:1;ctx.stroke();ctx.lineWidth=1;$('lens-data').textContent='標本座標 '+a.toFixed(0)+', '+b.toFixed(0)+'｜倍率 '+z+'｜歪み '+w}
+function move(x,y){if($('lens-lock').checked)return;center=[Math.max(0,Math.min(420,x)),Math.max(0,Math.min(230,y))];lens()}
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();move((e.clientX-r.left)*420/r.width,(e.clientY-r.top)*230/r.height)});
+c.onkeydown=e=>{const v={ArrowUp:[0,-10],ArrowDown:[0,10],ArrowLeft:[-10,0],ArrowRight:[10,0]}[e.key];if(v){e.preventDefault();move(center[0]+v[0],center[1]+v[1])}};
+for(const id of ['lens-zoom','lens-warp','lens-edge','lens-lock'])$(id).oninput=lens;
+math();space();lens();$('boot').textContent='操作可能｜第4次・オフライン標本・実AI未接続';
+})();
+
+function setupTimeline(){
+'use strict';
+const $=id=>document.getElementById('tl-'+id);
+if(!$('stage'))return;
+const kinds=['対象捕捉','走査','文字・数値','拡大・縮小','色変化','フェード','図形・HUD','強調表示','場面転換','表示終了'], styles=['静かな表示','縦組み・明朝','HUD','色面'], places=['固定','通知','浮動','下部','HUD','レンズ'];
+const clone=structuredClone, initial=()=>({version:1,style:styles[0],place:places[0],color:'#1a5360',pad:16,alpha:1,speed:1,reduce:false,cues:kinds.map((kind,i)=>({kind,start:i,end:i+2}))});
+function keys(o,k){return o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join()===k.split(',').sort().join()}
+const range=(n,a,b)=>Number.isFinite(n)&&a<=n&&n<=b;
+function valid(x){return keys(x,'version,style,place,color,pad,alpha,speed,reduce,cues')&&x.version===1&&styles.includes(x.style)&&places.includes(x.place)&&typeof x.color==='string'&&/^#[a-f0-9]{6}$/i.test(x.color)&&range(x.pad,4,36)&&range(x.alpha,.5,1)&&range(x.speed,.25,3)&&typeof x.reduce==='boolean'&&Array.isArray(x.cues)&&x.cues.length===kinds.length&&new Set(x.cues.map(c=>c?.kind)).size===kinds.length&&x.cues.every(c=>keys(c,'kind,start,end')&&kinds.includes(c.kind)&&range(c.start,0,12)&&range(c.end,0,12)&&c.start<c.end)}
+let tpl=initial(), t=0, playing=false, raf=0, last=0, folded=false, serial=0;
+const fact=Object.freeze({value:41,unit:'mm',source:'合成図 C-3'});let truth={generation:1,state:'解析中',exists:true,packet:null};
+function job(){return Object.freeze({generation:truth.generation,request:++serial})}
+function receive(r){if(!truth.exists||r.generation!==truth.generation||r.request!==serial||truth.state!=='解析中')return false;truth={...truth,state:'解析終了',packet:fact};return true}
+function truthView(){const p=truth.packet;$('truth').textContent='合成実処理｜世代 '+truth.generation+'｜'+truth.state+'｜'+(p?p.value+' '+p.unit+'｜根拠 '+p.source:'値・単位・根拠は未取得')+'｜検証済みではない・正式受入なし'}
+function paint(){const s=$('stage'),reduced=tpl.reduce||matchMedia('(prefers-reduced-motion: reduce)').matches, active=tpl.cues.filter(c=>c.start<=t&&t<c.end).map(c=>c.kind);s.style.cssText='margin:8px auto;max-width:100%;overflow-wrap:anywhere;border:1px solid #8294ad;min-height:3em';s.style.backgroundColor=tpl.color;s.style.padding=tpl.pad+'px';s.style.opacity=tpl.alpha;s.style.borderRadius=tpl.place==='レンズ'?'45%':'8px';s.style.width=tpl.place==='通知'?'min(100%,20rem)':tpl.place==='浮動'?'min(100%,26rem)':'100%';s.style.marginRight=tpl.place==='浮動'?'0':'auto';s.style.color='#fff';s.style.fontFamily=tpl.style===styles[1]?'serif':'inherit';s.style.letterSpacing=tpl.style===styles[2]?'.14em':'normal';s.style.boxShadow=tpl.style===styles[3]?'inset 5px 0 #fdb865':'none';s.hidden=folded;for(const [key,cue] of Object.entries({capture:'対象捕捉',cut:'場面転換',hud:'図形・HUD',exit:'表示終了'}))s.dataset[key]=String(!reduced&&active.includes(cue));s.textContent=reduced?'演出省略（実処理欄は常に表示）':active.length?active.join(' ／ '):'現在の演出なし';if(!reduced){if(active.includes('走査'))s.style.borderStyle='dashed';if(active.includes('色変化'))s.style.filter='hue-rotate(30deg)';if(active.includes('フェード'))s.style.opacity=Math.max(.5,tpl.alpha*.75);if(active.includes('拡大・縮小'))s.style.fontSize='1.15em';if(active.includes('強調表示'))s.style.fontWeight='bold';if(active.includes('文字・数値')&&truth.packet)s.textContent+=' ｜ '+fact.value+' '+fact.unit} $('seek').value=t;$('time').textContent='演出のみ｜'+t.toFixed(2)+' 秒｜'+(playing?'再生中':t===12?'演出終了':'停止');truthView()}
+function pause(){playing=false;cancelAnimationFrame(raf);paint()}
+function play(){if(playing)return;if(t>=12)t=0;playing=true;last=performance.now();function tick(now){t=Math.min(12,t+(now-last)/1000*tpl.speed);last=now;if(t>=12)playing=false;paint();if(playing)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick);paint()}
+function drawBars(){tpl.cues.forEach((c,i)=>{const q=$('rows').children[i]?.querySelector('.cue-strip i');if(q){q.style.left=c.start/12*100+'%';q.style.width=(c.end-c.start)/12*100+'%'}})}
+function edit(patch){const next={...tpl,...patch};if(!valid(next)){$('status').textContent='拒否：範囲または順序が無効です';return false}tpl=next;drawBars();$('status').textContent='演出設定のみ更新';paint();return true}
+function form(){for(const k of ['style','place','color','pad','alpha','speed','reduce']){const e=$(k);if(k==='reduce')e.checked=tpl[k];else e.value=tpl[k];e.onchange=()=>{const v=k==='reduce'?e.checked:['pad','alpha','speed'].includes(k)?e.valueAsNumber:e.value;if(!edit({[k]:v})){if(k==='reduce')e.checked=tpl[k];else e.value=tpl[k]}}}
+$('rows').replaceChildren(...tpl.cues.map((c,i)=>{const line=document.createElement('div');const title=document.createElement('strong');title.textContent=c.kind+' ';line.append(title);for(const key of ['start','end']){const label=document.createElement('label');label.textContent=key==='start'?'開始 ':'終了 ';const e=document.createElement('input');e.type='number';e.min='0';e.max='12';e.step='.1';e.value=c[key];e.onchange=()=>{const cues=clone(tpl.cues);cues[i][key]=e.valueAsNumber;if(!edit({cues}))e.value=tpl.cues[i][key]};label.append(e);line.append(label)}if(i>0){const b=document.createElement('button');b.textContent='一つ上';b.setAttribute('aria-label',c.kind+'を一つ上に');b.onclick=()=>{const cues=clone(tpl.cues);[cues[i-1],cues[i]]=[cues[i],cues[i-1]];if(edit({cues}))form()};line.append(b)}const strip=document.createElement('span');strip.className='cue-strip';strip.setAttribute('aria-hidden','true');strip.append(document.createElement('i'));line.append(strip);return line}));drawBars()}
+$('play').onclick=play;$('pause').onclick=pause;$('back').onclick=()=>{t=0;pause()};$('seek').oninput=()=>{t=Number($('seek').value);pause()};$('hide').onclick=()=>{folded=!folded;paint()};$('reset').onclick=()=>{tpl=initial();folded=false;t=0;pause();form()};$('export').onclick=()=>{$('json').value=JSON.stringify(tpl,null,2);$('status').textContent='現在の設定の複製を出力'};$('import').onclick=()=>{try{const raw=$('json').value;if(raw.length>12000)throw Error();const x=JSON.parse(raw);if(!valid(x))throw Error();tpl=clone(x);form();paint();$('status').textContent='読み込み成功｜処理状態は不変'}catch{$('status').textContent='拒否｜従来設定を保持'}};
+$('fault').onclick=()=>{const c=$('case').value;pause();truth={generation:truth.generation+1,state:'解析中',exists:true,packet:null};const token=job();let pass=false;if(c==='finish'){t=12;pass=truth.state==='解析中'}else if(c==='stale'){truth={...truth,generation:truth.generation+1};pass=!receive(token)&&truth.packet===null}else if(c==='fail'){t=4;truth={...truth,state:'失敗'};pass=!receive(token)}else if(c==='absent'){t=4;truth={...truth,exists:false,state:'対象消失'};pass=!receive(token)}else if(c==='pause'){t=3;pass=receive(token)&&!playing&&t===3}else if(c==='reduce'){receive(token);edit({reduce:true});form();pass=truth.packet===fact}else if(c==='back'){receive(token);t=0;pass=truth.state==='解析終了'&&truth.packet===fact}$('log').textContent='合成対照 '+c+'：'+(pass?'PASS':'FAIL');paint()};
+form();paint();return {template:()=>clone(tpl),snapshot:()=>clone({truth,t,playing}),valid};
+}
+
+function setupEvaluation(root=document){
+const $=k=>root.querySelector('#ev-'+k);if(!$('start'))return;
+const axes=['視認性','理解速度','理解精度','記憶定着','注意誘導','没入感','印象形成','操作負担','信頼性','表現適合性'];
+const weights={'業務アプリ':[5,4,5,2,4,1,1,5,5,4],'教材・学習':[5,3,5,5,4,3,3,3,5,5],'映画的・物語的演出':[3,1,3,3,4,5,5,2,4,5],'ゲーム':[4,4,4,3,5,5,4,4,4,5],'デバッグ':[5,5,5,2,4,1,1,5,5,4],'建築・3D構造解析':[5,3,5,3,4,2,2,4,5,5],'状態通知・警告':[5,5,5,2,5,1,2,4,5,5]};
+const deck=[{id:'A',value:'27',source:'図D-4',state:'観測'},{id:'B',value:'54',source:'図E-5',state:'推定'}];
+const orders=[[[0,false],[1,true]],[[0,true],[1,false]],[[1,false],[0,true]],[[1,true],[0,false]]];
+const dimensions=['beauty','imm','load'];
+const modes=['composite','heading-direction','heading-timing'];
+let active=null, rows=[], index=0, session=null, ratingId=null;
+const card=$('card');
+const visible=()=>{const r=card.getBoundingClientRect();return document.visibilityState==='visible'&&r.top>=-1&&r.left>=-1&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1};
+const blank=()=>{$('facts').textContent='開始後に表示されます';$('title').textContent='準備';$('title').style.writingMode='horizontal-tb';$('title').style.opacity='1';card.style.background='transparent';card.style.fontFamily='inherit';$('form').hidden=true;$('form').reset();};
+function bindRating(trialId){
+  ratingId=trialId;
+  for(const k of dimensions){$(k).value='';$(k).disabled=!trialId;}
+  $('feel').disabled=!trialId;
+  $('rating').textContent=trialId ? trialId+' の感想（任意）。次の課題を始めると未記録項目は未回答のままです。':'採点済みの課題がありません。';
+}
+function finish(outcome,score=null){
+  if(!active)return;
+  const a=active;active=null;
+  const submitted=outcome==='submitted';
+  rows.push({trialId:a.trialId,item:a.fact.id,variant:a.alt?'B':'A',outcome,accuracy:score,elapsedMs:submitted&&a.start!==null?Math.round(performance.now()-a.start):null,clicks:a.clicks,invalidAttempts:a.invalidAttempts,subjective:null,ratingStatus:submitted?'not-recorded':'not-applicable'});
+  $('status').textContent=submitted?'正答 '+Object.values(score).filter(Boolean).length+'/3':outcome==='skipped'?'中断を記録しました':'提示条件を失ったため無効として記録しました';
+  blank();$('skip').disabled=true;$('start').disabled=index>=2;bindRating(submitted?a.trialId:null);
+}
+$('start').onclick=()=>{
+  if(active||index>=2)return;
+  if(!session){session={order:$('order').selectedIndex+1,mode:modes[$('mode').selectedIndex]||modes[0],motionReduced:matchMedia('(prefers-reduced-motion: reduce)').matches,operatorDeclaration:$('operator').value,startedAt:new Date().toISOString()};$('order').disabled=true;$('mode').disabled=true;$('operator').disabled=true}
+  const [n,v]=orders[session.order-1][index++],fact=deck[n];
+  active={fact,alt:v,trialId:'課題 '+index,start:null,clicks:0,invalidAttempts:0};const current=active;
+  $('status').textContent='提示の準備中';$('start').disabled=true;$('skip').disabled=false;bindRating(null);
+  const comp=session.mode==='composite', direction=session.mode==='heading-direction';
+  $('title').textContent='測定カード';$('title').style.writingMode=(comp||direction)&&v?'vertical-rl':'horizontal-tb';
+  card.style.fontFamily=comp&&v?'serif':'inherit';
+  card.style.background=comp&&v?'#50313c':'transparent';
+  const timed=session.mode==='heading-timing'&&v&&!session.motionReduced;
+  $('title').style.opacity=timed?'0':'1';
+  $('facts').textContent=fact.value+' mm ／ '+fact.source+' ／ '+fact.state;
+  $('form').reset();$('form').hidden=false;$('submit').disabled=true;
+  card.scrollIntoView({block:'start',behavior:'instant'});card.focus({preventScroll:true});
+  const deadline=performance.now()+1250;let frames=0;
+  function waitForCard(now){if(active!==current)return;
+    if(document.visibilityState!=='visible'){finish('hidden-before-ready');return}
+    if(now>deadline){finish('readiness-timeout');return}
+    frames=visible()?frames+1:0;
+    if(frames>=2){current.start=performance.now();$('submit').disabled=false;$('status').textContent='回答受付中';if(timed)setTimeout(()=>{if(active===current)$('title').style.opacity='1'},450)}
+    else requestAnimationFrame(waitForCard)
+  }
+  requestAnimationFrame(waitForCard);
+};
+$('skip').onclick=()=>finish('skipped');
+$('form').addEventListener('click',()=>{if(active)active.clicks++});
+$('form').addEventListener('invalid',()=>{if(active)active.invalidAttempts++},true);
+$('form').onsubmit=e=>{e.preventDefault();if(active?.start==null)return;
+  if(document.visibilityState!=='visible'){finish('hidden');return}
+  const a=active.fact;
+  const value=$('value').value.normalize('NFKC').trim().toLowerCase().replace(/\s/g,''), source=$('source').value.normalize('NFKC').trim();
+  if(!value||!source||!$('state').value){active.invalidAttempts++;$('status').textContent='空欄は採点しません。記入するか中断してください。';return}
+  finish('submitted',{valueUnit:value===a.value+'mm',source:source===a.source,state:$('state').value===a.state});
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')finish('hidden')});
+$('feel').onclick=()=>{
+  if(!ratingId||active)return;
+  const row=rows.find(r=>r.trialId===ratingId&&r.outcome==='submitted');
+  if(!row)return;
+  row.subjective=Object.fromEntries(dimensions.map(k=>[k,$(k).value?Number($(k).value):null]));
+  row.ratingStatus=Object.values(row.subjective).some(v=>v!==null)?'recorded':'declined';
+  $('rating').textContent=ratingId+'：'+(row.ratingStatus==='recorded'?'感想を記録しました。空欄は未回答です。':'すべて未回答と記録しました。');
+};
+$('export').onclick=()=>{$('out').value=JSON.stringify({version:4,session,viewportAtExport:[innerWidth,innerHeight],source:'合成カード。入力主体は自己申告のみ。回答時間は提示確認後の読取・探索・入力を含む。',pairSubmitted:rows.filter(r=>r.outcome==='submitted').length===2,pairRated:rows.filter(r=>r.ratingStatus==='recorded').length===2,records:rows},null,2)};
+bindRating(null);
+for(const name of Object.keys(weights))$('use').add(new Option(name,name));
+const edits=new Map();
+const readWeights=()=>[...$('axes').querySelectorAll('input')].map(x=>Number(x.value));
+function rank(){
+  const vals=readWeights().map((n,i)=>[axes[i],n]).sort((a,b)=>b[1]-a[1]);
+  $('prior').textContent=($('defect').checked?'HOLD：重大欠陥。相殺不可。':'仮の優先順：')+vals.map(([x,y])=>x+' '+y).join('／');
+}
+function preset(){
+  const key=$('use').value, ws=edits.get(key)||weights[key];
+  $('axes').replaceChildren();ws.forEach((w,i)=>{
+    const l=document.createElement('label'),n=document.createElement('input');
+    n.type='range';n.min='0';n.max='5';n.step='1';n.value=w;n.oninput=()=>{edits.set(key,readWeights());rank()};
+    l.append(axes[i]+' ',n);$('axes').append(l)
+  });rank()
+}
+$('use').onchange=preset;$('defect').onchange=rank;preset();
+$('preset-export').onclick=()=>{$('preset-json').value=JSON.stringify({schema:'vpl-evaluation-preset',version:1,purpose:$('use').value,weights:readWeights()},null,2);$('preset-status').textContent='現在の優先度を出力しました。コピーして保存できます。'};
+$('preset-import').onclick=()=>{
+  try{
+    const raw=$('preset-json').value;if(raw.length>4096)throw new Error('size');
+    const d=JSON.parse(raw);
+    if(!d||Object.keys(d).sort().join('|')!=='purpose|schema|version|weights'||d.schema!=='vpl-evaluation-preset'||d.version!==1||!Object.hasOwn(weights,d.purpose)||!Array.isArray(d.weights)||d.weights.length!==axes.length||!d.weights.every(x=>Number.isInteger(x)&&x>=0&&x<=5))throw new Error('schema');
+    edits.set(d.purpose,[...d.weights]);$('use').value=d.purpose;preset();$('preset-status').textContent='仮の優先度を読み込みました。固定原本は変更していません。';
+  }catch{$('preset-status').textContent='読込みを拒否しました。元の優先度を維持します。'}
+};
+$('preset-reset').onclick=()=>{edits.delete($('use').value);preset();$('preset-status').textContent='この用途の固定初期値に戻しました。'};
+}
+
+setupTimeline();setupEvaluation();
+/* Scouter 0.4. Time positions are presentation only. */
+const VplEditor=(()=>{
+const tracks=['capture','scan','text','zoom','color','fade','hud','emphasis','cut','exit'];
+const states=['idle','captured','start','running','partial','complete','warning','failed','cancelled','new'];
+const levels=['normal','notice','warning','critical','action'];
+const eases={linear:t=>t,in:t=>t*t,out:t=>1-(1-t)**2,inout:t=>t<.5?2*t*t:1-2*(1-t)**2};
+const places=['固定','通知','浮動','下部','HUD','レンズ'],styles=['静かな表示','縦組み・明朝','HUD','色面'];
+const bases={x:[-24,24,0],scale:[.7,1.4,1],rotate:[-25,25,0],opacity:[.45,1,1],hue:[0,360,0],emphasis:[0,1,0],lens:[1,2,1],distortion:[0,.4,0],text:[0,1,1]};
+const exact=(x,ks)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).sort().join(',')===ks.split(',').sort().join(',');
+const num=(v,a,b)=>Number.isFinite(v)&&a<=v&&v<=b, label=s=>typeof s==='string'&&s.length>0&&s.length<=48&&!/[<>{}\u0000-\u001f]/u.test(s);
+const key=k=>Object.hasOwn(bases,k);
+const ease=k=>Object.hasOwn(eases,k);
+const defaults=()=>({version:2,name:'標準タイムライン',group:'実験',style:styles[0],place:places[0],color:'#173e58',pad:16,alpha:1,speed:1,reduce:false,
+ clips:tracks.map((track,i)=>({id:'c'+i,track,layer:i,start:i,end:i+2})),
+ keys:[{property:'scale',at:0,value:1,ease:'linear'},{property:'scale',at:5,value:1.2,ease:'inout'},{property:'scale',at:12,value:1,ease:'out'}],
+ rules:[{state:'running',track:'scan',priority:1},{state:'complete',track:'text',priority:10},{state:'warning',track:'emphasis',priority:10}]});
+function valid(t){
+ return exact(t,'version,name,group,style,place,color,pad,alpha,speed,reduce,clips,keys,rules')&&t.version===2&&label(t.name)&&label(t.group)&&styles.includes(t.style)&&places.includes(t.place)&&typeof t.color==='string'&&/^#[0-9a-f]{6}$/i.test(t.color)&&num(t.pad,4,36)&&num(t.alpha,.75,1)&&num(t.speed,.25,3)&&typeof t.reduce==='boolean'&&
+ Array.isArray(t.clips)&&t.clips.length<=32&&new Set(t.clips.map(c=>c?.id)).size===t.clips.length&&t.clips.every(c=>exact(c,'id,track,layer,start,end')&&typeof c.id==='string'&&/^c[0-9]{1,6}$/.test(c.id)&&tracks.includes(c.track)&&Number.isInteger(c.layer)&&num(c.layer,0,20)&&num(c.start,0,12)&&num(c.end,0,12)&&c.start<c.end)&&
+ Array.isArray(t.keys)&&t.keys.length<=48&&new Set(t.keys.map(k=>k?.property+':'+k?.at)).size===t.keys.length&&t.keys.every(k=>exact(k,'property,at,value,ease')&&key(k.property)&&num(k.at,0,12)&&num(k.value,...bases[k.property].slice(0,2))&&ease(k.ease))&&
+ Array.isArray(t.rules)&&t.rules.length<=24&&new Set(t.rules.map(r=>r?.state+':'+r?.priority)).size===t.rules.length&&t.rules.every(r=>exact(r,'state,track,priority')&&states.includes(r.state)&&tracks.includes(r.track)&&Number.isInteger(r.priority)&&num(r.priority,0,20));
+}
+function parse(raw){
+ if(typeof raw!=='string'||raw.length>24000) throw Error('JSON の上限を超えています');
+ let x=JSON.parse(raw);
+ if(exact(x,'version,style,place,color,pad,alpha,speed,reduce,cues')&&x.version===1&&Array.isArray(x.cues)&&x.cues.length===10&&new Set(x.cues.map(c=>c?.kind)).size===10){
+  const names=['対象捕捉','走査','文字・数値','拡大・縮小','色変化','フェード','図形・HUD','強調表示','場面転換','表示終了'];
+  if(!x.cues.every(c=>exact(c,'kind,start,end')&&names.includes(c.kind)))throw Error('旧版に未知の演出があります');
+  const {cues,...settings}=x;
+  x={...defaults(),...settings,version:2,name:'第3次からの複製',alpha:Math.max(.75,settings.alpha),clips:cues.map((c,i)=>({id:'c'+i,track:tracks[names.indexOf(c.kind)],layer:i,start:c.start,end:c.end}))};
+  if(!num(settings.alpha,.5,1))throw Error('旧版の透明度が不正です');
+ }
+ if(!valid(x)) throw Error('未知の項目・参照・優先順位の重複・範囲不正があります');
+ return x;
+}
+function at(keys,prop,t){
+ const list=keys.filter(k=>k.property===prop).sort((a,b)=>a.at-b.at);
+ if(!list.length)return bases[prop][2];
+ if(t<=list[0].at)return list[0].value;
+ const b=list.find(k=>k.at>=t);if(!b)return list.at(-1).value;
+ const a=list[list.indexOf(b)-1];return a.value+(b.value-a.value)*eases[b.ease]((t-a.at)/(b.at-a.at));
+}
+function frame(tpl,t,state){
+ const rule=tpl.rules.filter(r=>r.state===state).sort((a,b)=>b.priority-a.priority)[0]??null;
+ return {rule,active:tpl.clips.filter(c=>c.start<=t&&t<c.end).sort((a,b)=>b.layer-a.layer),values:Object.fromEntries(Object.keys(bases).map(k=>[k,at(tpl.keys,k,t)]))};
+}
+function processor(now=()=>Date.now()){
+ let state='idle',target=Object.freeze({id:'sample-3',version:'1',generation:1}),job=null,packet=null,serial=0;const done=new Set();
+ return Object.freeze({
+ snapshot:()=>({state,target,job,packet}),
+ resetTarget(){target=Object.freeze({...target,generation:target.generation+1});job=packet=null;state='captured'},
+ begin(){job=Object.freeze({...target,request:++serial,issued:now()});packet=null;state='start';return job},
+ idle(){job=packet=null;state='idle'},
+ running(){if(state==='start')state='running'},
+ stop(reason){if(['failed','cancelled'].includes(reason)&&job){state=reason;job=null;packet=null}},
+ accept(r){
+  if(!r||!job||!['start','running','partial'].includes(state)||r.id!==job.id||r.version!==job.version||r.generation!==job.generation||r.request!==job.request||
+   typeof r.result!=='string'||!/^r[0-9]{1,8}$/.test(r.result)||done.has(r.result)||!num(r.observed,job.issued,now())||now()-r.observed>20000||
+   !num(r.value,-100000,100000)||r.unit!=='mm'||r.coordinates!=='local-XY'||r.source!=='合成図 C-3'||!['partial','complete'].includes(r.state))return false;
+  done.add(r.result);if(done.size>100)done.delete(done.values().next().value);
+  state=r.state;packet=Object.freeze({id:r.id,version:r.version,generation:r.generation,request:r.request,result:r.result,observed:r.observed,value:r.value,unit:r.unit,coordinates:r.coordinates,source:r.source});return true
+ }
+ });
+}
+function warning(level,mode){
+ if(!levels.includes(level)||!['maintain','pause','interrupt','rail'].includes(mode))throw Error('未知の警告条件');
+ return levels.indexOf(level)<2?'none':mode==='interrupt'?'interrupt':mode==='pause'?'pause':'continue';
+}
+return Object.freeze({tracks:Object.freeze(tracks),styles:Object.freeze(styles),places:Object.freeze(places),states:Object.freeze(states),levels:Object.freeze(levels),bases:Object.freeze(Object.fromEntries(Object.entries(bases).map(([k,v])=>[k,Object.freeze(v)]))),eases:Object.freeze(eases),defaults,valid,parse,at,frame,processor,warning});
+})();
+if(typeof module!=='undefined')module.exports=VplEditor;
+
+/* Math-Art-Lab PR #83 @21d8eaa93089646f95423b32064454f75c49e103, formula-analysis: cat only; module wrapper changed. */
+const pinnedMathArt=(()=>{
+// Geometry adapted from research/ukiyoe/animals.mjs. The source artwork remains untouched.
+const sourceRevision = '1af9119e99b922e88c2446a33aec7a39721b4628';
+const sourcePath = `https://github.com/tetsujisugimori-coder/Math-Art-Lab/blob/${sourceRevision}/research/ukiyoe/animals.mjs`;
+const geometryPath = `https://github.com/tetsujisugimori-coder/Math-Art-Lab/blob/${sourceRevision}/research/ukiyoe/geometry.mjs`;
+const viewBox = [0, 0, 760, 470];
+const TAU = 2 * Math.PI;
+const repeat = (count, make) => Array.from({ length: count }, (_, index) => make(index));
+const add = (...terms) => ['+', ...terms];
+const sub = (a, b) => ['-', a, b];
+const mul = (...factors) => ['*', ...factors];
+const div = (a, b) => ['/', a, b];
+const sin = (value) => ['sin', value];
+const cos = (value) => ['cos', value];
+const smooth = (value) => ['smooth', value];
+
+function style(fill, stroke = 'none', width = 1) {
+  return { fill, stroke, width, opacity: 1 };
+}
+
+function ink(start, rows, fill, stroke, width, closed = true) {
+  let previous = start;
+  const segments = rows.map(([x1, y1, x2, y2, x3, y3]) => {
+    const end = [x3, y3];
+    const segment = [previous, [x1, y1], [x2, y2], end];
+    previous = end;
+    return segment;
+  });
+  return { kind: 'bezier', domain: [0, 1], elements: [{ geometry: { kind: 'bezier', segments, samples: 16 }, style: style(fill, stroke, width), closed }] };
+}
+
+const brush = (start, rows, color, width = 2) => ink(start, rows, 'none', color, width, false);
+
+function oval(cx, cy, rx, ry, fill, stroke, width, angle = 0, drivers = {}) {
+  const params = { angle, ...drivers.params };
+  const coordinates = { cx, cy, rx, ry };
+  for (const [name, value] of Object.entries(coordinates)) {
+    if (typeof value === 'number') {
+      params[name] = value;
+      coordinates[name] = name;
+    }
+  }
+  return {
+    ...drivers, kind: 'ellipse', params, domain: [0, TAU],
+    paramLimits: { angle: [-Math.PI, Math.PI, .01], rx: [.1, 400, .1], ry: [.1, 400, .1], ...drivers.paramLimits },
+    elements: [{ geometry: { kind: 'ellipse', center: [coordinates.cx, coordinates.cy], radii: [coordinates.rx, coordinates.ry], angle: 'angle', samples: 48 }, style: style(fill, stroke, width), closed: true }],
+  };
+}
+
+function line(start, end, color, width) {
+  return { kind: 'polyline', domain: [0, 1], elements: [{ geometry: { kind: 'polyline', points: [start, end] }, style: style('none', color, width) }] };
+}
+
+function paper(color) {
+  return {
+    kind: 'manual', domain: [0, 1], source: `${geometryPath}#L107-L109`,
+    provenance: '元の地色。4頂点の手動指定と線分補間。',
+    elements: [{ geometry: { kind: 'polyline', points: [[0, 0], [760, 0], [760, 470], [0, 470]] }, style: style(color), closed: true }],
+  };
+}
+
+function references(value, name) {
+  if (Array.isArray(value)) return value.some((entry) => references(entry, name));
+  if (value && typeof value === 'object') return Object.values(value).some((entry) => references(entry, name));
+  return value === name;
+}
+
+function part(id, groupId, name, lines, shapes, options = {}) {
+  return { id, groupId, name, source: `${sourcePath}#L${lines[0]}-L${lines[1]}`, shapes, ...options };
+}
+
+function artwork({ parts, ...metadata }) {
+  const formulas = parts.flatMap((layer) => layer.shapes.map((shape, index) => {
+    const id = `${metadata.id}-${layer.id}-${String(index + 1).padStart(2, '0')}`;
+    const editable = Object.fromEntries(Object.entries(layer.params ?? {}).filter(([key]) =>
+      [shape.elements, shape.parameterExpressions, shape.visibleExpression, layer.parentExpressions].some((data) => references(data, key))));
+    const params = { ...shape.params, ...editable };
+    const motion = [...(shape.motion ?? []), ...(layer.parentExpressions ? ['parent'] : [])];
+    const limits = { ...layer.paramLimits, ...shape.paramLimits };
+    const paramLimits = Object.fromEntries(Object.entries(limits).filter(([key]) => Object.hasOwn(params, key)));
+    const provenance = shape.provenance ?? layer.provenance ?? '元作品の制御点と描画順から構造化。';
+    return {
+      schemaVersion: 1, artworkId: metadata.id, id, formulaId: id,
+      name: shape.name ?? (layer.shapes.length === 1 ? layer.name : `${layer.name} ${index + 1}`),
+      groupId: layer.groupId, partId: layer.id, part: layer.name, kind: shape.kind,
+      domain: shape.domain, motion, params, paramLimits, parentExpressions: layer.parentExpressions,
+      source: shape.source ?? layer.source, provenance, units: '作品座標・下向きが正',
+      parameterExpressions: shape.parameterExpressions,
+      visibleExpression: shape.visibleExpression,
+      elements: shape.elements.map((element, offset) => ({ ...element, id: `${id}-${offset + 1}` })),
+    };
+  }));
+  return { schemaVersion: 1, viewBox, source: sourcePath, ...metadata, formulas };
+}
+
+const sumi = '#352c27';
+const russet = '#af7652';
+const light = '#d8ac80';
+const cream = '#ead2a9';
+const cycle = mul(2, 'pi');
+const eyesOpening = sub(1, mul(.94, 'blink', ['^', ['max', 0, cos(mul(cycle, sub('phase', .37)))], 46]));
+const tailParameters = { dx: mul(22, 'swing', sin(mul(cycle, 'phase'))), dy: mul(8, 'swing', sin(add(mul(cycle, 'phase'), .4))) };
+
+function catTail(shape) {
+  return { ...shape, motion: ['time'], parameterExpressions: tailParameters };
+}
+
+function catEye(cx, cy, rx, ry, fill, stroke, width, angle) {
+  return oval(cx, cy, rx, mul('baseRy', 'opening'), fill, stroke, width, angle, {
+    params: { baseRy: ry }, motion: ['time'], parameterExpressions: { opening: eyesOpening },
+    paramLimits: { baseRy: [.1, 30, .1] },
+  });
+}
+
+const cat = artwork({
+  id: 'cat', title: '弧を描く猫', subtitle: 'UKI-02 · 北斎漫画 二編「ねこ」より', duration: 4.8, loop: true,
+  description: '背を丸めた猫がこちらを向く。目の開きと尾の制御点を周期的に動かす。',
+  groups: [{ id: 'setting', name: '地面' }, { id: 'body', name: '背・尾・脚' }, { id: 'face', name: '顔' }],
+  keyframes: [{ time: 0, label: '開始' }, { time: 1.2, label: '尾の振れ' }, { time: .37 * 4.8, label: 'まばたきの頂点' }, { time: 4.8, label: '周期末' }],
+  parts: [
+    part('paper', 'setting', '地色', [18, 18], [paper('#ebdaba')]),
+    part('ground', 'setting', '足元の影と草', [19, 25], [
+      oval(400, 393, 211, 16, '#dfc7a2'), oval(376, 390, 152, 6, '#ceb093'),
+      ...repeat(13, (i) => {
+        const x = i < 7 ? 83 + i * 7 : 637 + (i - 7) * 9;
+        return brush([x, 398 + i % 4 * 3], [[x - 3, 376, x + 1, 366 - i % 3 * 8, x - 9 + i % 5 * 5, 359 - i % 3 * 9]], '#a49b75', 1.65);
+      }),
+    ]),
+    part('farLegs', 'body', '奥側の前脚と後脚', [26, 32], [
+      ink([345, 264], [[360, 288, 349, 338, 361, 362], [371, 374, 368, 389, 347, 386],
+        [325, 388, 315, 381, 322, 366], [336, 346, 321, 305, 316, 278]], '#b89471', sumi, 3),
+      ink([493, 246], [[505, 277, 503, 307, 525, 335], [529, 344, 504, 361, 509, 379],
+        [509, 393, 476, 391, 467, 383], [468, 365, 488, 344, 481, 334],
+        [459, 311, 462, 277, 470, 247]], '#b89471', sumi, 3),
+    ]),
+    part('tail', 'body', '曲がる尾', [33, 42], [
+      catTail(ink([508, 234], [[553, 223, 577, 177, 566, 136], [561, 104, add(533, mul('dx', .6)), add(75, 'dy'), add(540, 'dx'), add(56, 'dy')],
+        [add(546, 'dx'), add(41, 'dy'), add(560, 'dx'), add(47, 'dy'), add(556, 'dx'), add(57, 'dy')],
+        [add(547, 'dx'), add(64, 'dy'), 577, 90, 585, 131], [601, 186, 574, 242, 520, 257]], '#794945', sumi, 3.3)),
+      catTail(brush([add(545, 'dx'), add(59, 'dy')], [[add(534, mul('dx', .7)), add(88, 'dy'), 574, 112, 574, 144], [580, 179, 554, 219, 523, 231]], '#b98261', 4)),
+    ], { params: { swing: 1 }, paramLimits: { swing: [0, 1.7, .01] } }),
+    part('body', 'body', '弧を描く背と胸', [43, 53], [
+      ink([252, 249], [[257, 213, 287, 208, 335, sub(167, 'arch')], [376, sub(123, 'arch'), 424, sub(110, 'arch'), 469, sub(138, 'arch')],
+        [513, 158, 546, 207, 539, 249], [536, 283, 514, 307, 491, 326], [483, 333, 483, 361, 481, 373],
+        [490, 382, 480, 394, 464, 395], [444, 394, 435, 387, 440, 372], [441, 347, 443, 329, 431, 296],
+        [389, 311, 357, 296, 332, 280], [327, 309, 317, 348, 311, 370], [323, 380, 309, 395, 288, 394],
+        [264, 392, 262, 383, 270, 371], [278, 339, 267, 310, 257, 287], [247, 274, 249, 260, 252, 249]], light, sumi, 3.4),
+      ink([329, sub(173, mul('arch', .9))], [[383, sub(123, 'arch'), 428, sub(116, 'arch'), 468, sub(139, 'arch')],
+        [483, 159, 485, 187, 471, 214], [446, 222, 425, 210, 389, 231], [350, 255, 343, 210, 329, sub(173, mul('arch', .9))]], russet),
+      ink([488, sub(153, mul('arch', .5))], [[530, 176, 548, 219, 534, 254], [521, 283, 498, 295, 480, 299],
+        [513, 264, 481, 244, 494, 218], [503, 197, 499, 172, 488, sub(153, mul('arch', .5))]], '#70514a'),
+    ], { params: { arch: 0 }, paramLimits: { arch: [-22, 23, 1] } }),
+    part('coat', 'body', '毛並みと白い脚先', [54, 69], [
+      ink([270, 358], [[287, 363, 290, 358, 313, 356], [311, 363, 310, 366, 311, 370],
+        [323, 380, 309, 392, 288, 392], [265, 391, 263, 383, 271, 371], [273, 367, 271, 362, 270, 358]], cream),
+      ink([441, 360], [[450, 358, 464, 360, 480, 355], [480, 366, 479, 370, 481, 373],
+        [490, 382, 478, 392, 465, 393], [443, 392, 435, 387, 441, 374]], cream),
+      ...repeat(26, (i) => {
+        const x = 347 + i * 6;
+        const y = sub(158 + 28 * (1 - Math.sin(i * .12)) + i * 11 % 39, mul('arch', .8));
+        return brush([x, y], [[x + 3, add(y, 4), x + 9, add(y, 6), x + 12, add(y, 17)]],
+          ['#8a5b48', '#bf8860', '#d3a376'][i % 3], 1.2);
+      }),
+      ...repeat(8, (i) => {
+        const x = (i < 4 ? 280 : 450) + i % 4 * 7;
+        return brush([x, 380], [[x - 1, 384, x - 4, 387, x - 2, 390]], '#8d6c55', 1.2);
+      }),
+    ], { params: { arch: 0 }, paramLimits: { arch: [-22, 23, 1] } }),
+    part('head', 'face', '耳・額・頬の輪郭', [70, 79], [
+      ink([243, 223], [[224, 203, 211, 169, 218, 157], [229, 158, 249, 175, 264, 189],
+        [285, 178, 302, 183, 320, 187], [335, 171, 353, 158, 363, 159], [371, 181, 358, 200, 351, 222],
+        [363, 245, 354, 268, 332, 282], [313, 303, 276, 305, 254, 283], [231, 278, 225, 253, 243, 223]], '#d5a578', sumi, 3.6),
+      ink([222, 166], [[235, 174, 248, 190, 250, 209], [240, 204, 230, 194, 222, 166]], '#a66158'),
+      ink([355, 169], [[343, 178, 334, 190, 332, 209], [343, 202, 352, 186, 355, 169]], '#a66158'),
+      ink([243, 226], [[260, 209, 283, 212, 291, 238], [301, 213, 329, 211, 346, 234],
+        [361, 260, 336, 288, 312, 292], [273, 305, 233, 274, 239, 248]], '#ecd1a6'),
+      ...repeat(5, (i) => brush([271 + i * 9, 188], [[274 + i * 8, 196, 283 + i * 5, 199, 289 + i * 3, 215]], '#805347', 2.5)),
+    ]),
+    part('eyes', 'face', '目のまばたき', [80, 87], [265, 322].flatMap((x, i) => [
+      catEye(x, 232 + i * 2, 16, 7.4, '#b7a959', sumi, 2.1, i ? .18 : -.17),
+      catEye(x + 1, 232 + i * 2, 2.6, 6.6, '#362e24'),
+      catEye(x + 3, 230.9 + i * 2, 1.4, 1.2, '#f4e6c3'),
+    ]), { params: { blink: 1 }, paramLimits: { blink: [0, 1, .01] } }),
+    part('muzzle', 'face', '鼻・口・左右のひげ', [88, 94], [
+      ink([285, 250], [[289, 248, 302, 248, 306, 252], [303, 260, 296, 264, 294, 264], [289, 260, 284, 255, 285, 250]], '#82514a', sumi, 1.2),
+      brush([272, 267], [[283, 274, 293, 268, 294, 262], [295, 269, 305, 275, 317, 268]], sumi, 2.2),
+      ...[-1, 1].flatMap((sign) => repeat(5, (i) => brush([296 + sign * (20 + i % 2 * 3), 249 + i * 4],
+        [[296 + sign * 43, 245 + i * 6, 296 + sign * 61, 239 + i * 9, 296 + sign * (82 + i * 4), 238 + i * 10]],
+        '#655647', 1.25 + (i % 2) * .28))),
+    ]),
+  ],
+});
+const EPSILON = 1e-8;
+const identity = Object.freeze([1, 0, 0, 1, 0, 0]);
+const labels = {
+  expression: '関数形式・式', coefficients: '入力係数', domain: '定義域', time: '時間変数・実効値',
+  local: '局所変換', parent: '親部位の変換', visibility: '表示状態', camera: 'カメラ', style: '色彩・描画効果',
+};
+const kinds = {
+  bezier: '三次ベジェ', ellipse: '媒介変数・楕円', explicit: '明示関数', parametric: '媒介変数',
+  polyline: '折れ線・手動座標', manual: '手動座標・地色',
+};
+
+const sum = (values) => values.reduce((a, b) => a + b, 0);
+const product = (values) => values.reduce((a, b) => a * b, 1);
+const operations = {
+  '+': sum, '*': product, '-': ([a, b]) => b === undefined ? -a : a - b,
+  '/': ([a, b]) => a / b, '^': ([a, b]) => a ** b,
+  sin: ([a]) => Math.sin(a), cos: ([a]) => Math.cos(a),
+  min: (v) => Math.min(...v), max: (v) => Math.max(...v),
+  smooth: ([a]) => { const u = Math.min(1, Math.max(0, a)); return u * u * (3 - 2 * u); },
+};
+
+function evaluate(expression, variables) {
+  if (typeof expression === 'number') return expression;
+  if (typeof expression === 'string') return variables[expression];
+  const [operator, ...operands] = expression;
+  return operations[operator](operands.map((operand) => evaluate(operand, variables)));
+}
+
+function latex(expression, independent = 'u') {
+  if (!Array.isArray(expression)) return typeof expression === 'number'
+    ? String(+expression.toPrecision(11)) : '\\mathrm{' + (expression === 'u' ? independent : expression).replaceAll('_', '\\_') + '}';
+  const [operator, ...args] = expression;
+  const terms = args.map((argument) => latex(argument, independent));
+  if (operator === '^') return '\\left(' + terms[0] + '\\right)^{' + terms[1] + '}';
+  if (operator === '/') return '\\frac{' + terms[0] + '}{' + terms[1] + '}';
+  if (operator === '-' && terms.length === 1) return '-\\left(' + terms[0] + '\\right)';
+  if (['+', '-', '*'].includes(operator)) return '\\left(' + terms.join(operator === '*' ? ' \\cdot ' : operator) + '\\right)';
+  return '\\operatorname{' + operator + '}\\left(' + terms.join(', ') + '\\right)';
+}
+
+function applyMatrix([x, y], [a, b, c, d, e, f]) {
+  return [a * x + c * y + e, b * x + d * y + f];
+}
+
+function bezierPoint(points, u) {
+  const v = 1 - u;
+  return [0, 1].map((i) => v ** 3 * points[0][i] + 3 * v ** 2 * u * points[1][i]
+    + 3 * v * u ** 2 * points[2][i] + u ** 3 * points[3][i]);
+}
+
+function samples(fn, [min, max], count) {
+  return Array.from({length: count + 1}, (_, index) => fn(min + (max - min) * index / count));
+}
+
+function segmentSamples(segments, domain, count, pointAt) {
+  const points = [];
+  for (let index = 0; index < segments.length; index++) {
+    const lo = Math.max(0, domain[0] * segments.length - index);
+    const hi = Math.min(1, domain[1] * segments.length - index);
+    if (hi > lo) {
+      const next = samples((u) => pointAt(segments[index], u), [lo, hi], count);
+      points.push(...(points.length ? next.slice(1) : next));
+    }
+  }
+  return points;
+}
+
+function geometryPoints(geometry, domain, variables) {
+  const point = (coordinates) => coordinates.map((item) => evaluate(item, variables));
+  switch (geometry.kind) {
+    case 'bezier': {
+      const segments = (geometry.segments ?? [geometry.points]).map((segment) => segment.map(point));
+      return segmentSamples(segments, domain, geometry.samples ?? 16, bezierPoint);
+    }
+    case 'ellipse': {
+      const center = point(geometry.center);
+      const [rx, ry] = point(geometry.radii);
+      const angle = evaluate(geometry.angle ?? 0, variables);
+      return samples((u) => applyMatrix([rx * Math.cos(u), ry * Math.sin(u)],
+        [Math.cos(angle), Math.sin(angle), -Math.sin(angle), Math.cos(angle), ...center]), domain, geometry.samples ?? 48);
+    }
+    case 'manual':
+    case 'polyline': {
+      const points = geometry.points.map(point);
+      return segmentSamples(points.slice(1).map((end, i) => [points[i], end]), domain, 1,
+        ([a, b], u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);
+    }
+    case 'explicit':
+    case 'parametric':
+      return samples((u) => {
+        const scope = {...variables, u, x: u};
+        return [geometry.kind === 'explicit' ? u : evaluate(geometry.x, scope), evaluate(geometry.y, scope)];
+      }, domain, geometry.samples ?? 56);
+    default:
+      throw new TypeError('描画形式を確認してください。');
+  }
+}
+
+function evaluateFormula(formula, t, work, edit = {}, includePoints = true) {
+  const params = {...formula.params, ...edit.params};
+  const variables = {...params, t, phase: t / work.duration, pi: Math.PI};
+  const effective = {};
+  for (const [key, expression] of Object.entries(formula.parameterExpressions ?? {})) {
+    effective[key] = variables[key] = evaluate(expression, variables);
+  }
+  const frame = formula.frame?.(t, params) ?? {};
+  Object.assign(effective, frame.params);
+  Object.assign(variables, frame.params);
+  const local = frame.local ?? formula.localExpressions?.map((item) => evaluate(item, variables)) ?? identity;
+  const parent = frame.parent ?? formula.parentExpressions?.map((item) => evaluate(item, variables)) ?? identity;
+  const originalVisibility = frame.visible ?? (formula.visibleExpression === undefined || Boolean(evaluate(formula.visibleExpression, variables)));
+  const visible = edit.hidden === undefined ? originalVisibility : !edit.hidden;
+  const domain = edit.domain ?? frame.domain ?? formula.domain;
+  const fullDomain = domain.every((n, i) => n === formula.domain[i]);
+  const elements = formula.elements.map((element) => {
+    const geometry = edit.expression === undefined ? element.geometry : {...element.geometry, y: edit.expression};
+    const style = {...element.style, ...frame.style, ...edit.style};
+    const common = {id: element.id, geometry, style, closed: Boolean(element.closed && fullDomain)};
+    if (!includePoints) return common;
+    const rawPoints = geometryPoints(geometry, domain, variables);
+    const points = rawPoints.map((point) => applyMatrix(applyMatrix(point, local), parent));
+    if (points.some((point) => point.some((value) => !Number.isFinite(value) || Math.abs(value) > 10000))) {
+      throw new RangeError('描画範囲内の有限値を指定してください。');
+    }
+    return {...common, rawPoints, points};
+  });
+  return {id: formula.id, t, domain, params, effective, local, parent, elements, visible};
+}
+
+function expressionLatex(geometry) {
+  switch (geometry.kind) {
+    case 'bezier': return 'B_j(u)=(1-u)^3P_{j,0}+3(1-u)^2uP_{j,1}+3(1-u)u^2P_{j,2}+u^3P_{j,3},\\quad 0\\le u\\le1';
+    case 'ellipse': return 'P(u)=C+R_{\\theta}(r_x\\cos u,\\,r_y\\sin u),\\quad C=' + vectorLatex(geometry.center)
+      + ',\\quad (r_x,r_y)=' + vectorLatex(geometry.radii) + ',\\quad \\theta=' + latex(geometry.angle ?? 0);
+    case 'explicit': return 'y=' + latex(geometry.y, 'x');
+    case 'parametric': return 'x(u)=' + latex(geometry.x) + ',\\qquad y(u)=' + latex(geometry.y);
+    case 'polyline': return 'P_j(u)=(1-u)P_j+uP_{j+1}';
+    default: return '';
+  }
+}
+
+const vectorLatex = (point) => '\\left(' + point.map((coordinate) => latex(coordinate)).join(',') + '\\right)';
+
+function geometryValues(geometry) {
+  if (geometry.kind === 'bezier') return (geometry.segments ?? [geometry.points]).map((segment, i) =>
+    'B' + (i + 1) + '　' + segment.map(vectorLatex).join(', '));
+  if (geometry.points) return [geometry.points.map(vectorLatex).join(', ')];
+  return [];
+}
+
+function equal(a, b) {
+  if (a === b) return true;
+  if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) <= EPSILON * Math.max(1, Math.abs(a), Math.abs(b));
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const keys = Object.keys(a);
+    return keys.length === Object.keys(b).length && keys.every((key) => Object.hasOwn(b, key) && equal(a[key], b[key]));
+  }
+  return false;
+}
+
+function compare(a, b) {
+  const fields = {
+    expression: [a.elements.map(({geometry}) => geometry), b.elements.map(({geometry}) => geometry)],
+    coefficients: [a.params, b.params], domain: [a.domain, b.domain], time: [a.effective, b.effective],
+    local: [a.local, b.local], parent: [a.parent, b.parent], visibility: [a.visible, b.visible],
+    style: [a.elements.map(({style}) => style), b.elements.map(({style}) => style)],
+  };
+  return Object.entries(fields).filter(([key, [before, after]]) => !equal(before, after) && (key !== 'time' || a.t !== b.t))
+    .map(([key, [before, after]]) => ({key, before, after}));
+}
+
+const plain = (value) => value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
+const editableOps = new Map([['+', [2, 4]], ['-', [1, 2]], ['*', [2, 4]], ['sin', [1, 1]], ['cos', [1, 1]]]);
+
+function validateExpression(expression, variables, budget, depth = 0) {
+  if (--budget.nodes < 0 || depth > 8) throw new RangeError('数式は64ノード・深さ8までです。');
+  if (typeof expression === 'number' && Number.isFinite(expression) && Math.abs(expression) <= 10000) return;
+  if (typeof expression === 'string' && variables.includes(expression)) return;
+  if (Array.isArray(expression) && editableOps.has(expression[0])) {
+    const [min, max] = editableOps.get(expression[0]);
+    if (expression.length - 1 >= min && expression.length - 1 <= max) {
+      for (const term of expression.slice(1)) validateExpression(term, variables, budget, depth + 1);
+      return;
+    }
+  }
+  throw new TypeError('数式の数値・変数・演算子を確認してください。');
+}
+
+function validateEdit(formula, candidate, work) {
+  if (!plain(candidate) || Object.keys(candidate).some((key) => !['params', 'domain', 'expression', 'hidden'].includes(key))) {
+    throw new TypeError('未対応の編集項目があります。');
+  }
+  const edit = {};
+  if (Object.hasOwn(candidate, 'params')) {
+    if (!plain(candidate.params)) throw new TypeError('係数はオブジェクトで指定してください。');
+    edit.params = {};
+    for (const [key, value] of Object.entries(candidate.params)) {
+      const [min, max] = formula.paramLimits?.[key] ?? (key === 'cx' ? [-760, 1520] : [-470, 940]);
+      if (!Object.hasOwn(formula.params ?? {}, key) || !Number.isFinite(value) || value < min || value > max) {
+        throw new RangeError('係数の範囲を確認してください。');
+      }
+      edit.params[key] = value;
+    }
+  }
+  if (Object.hasOwn(candidate, 'domain')) {
+    const domain = candidate.domain;
+    if (!Array.isArray(domain) || domain.length !== 2 || !domain.every(Number.isFinite)
+      || domain[0] >= domain[1] || domain[0] < formula.domain[0] || domain[1] > formula.domain[1]) {
+      throw new RangeError('元の範囲内で、終点を始点より大きくしてください。');
+    }
+    edit.domain = [...domain];
+  }
+  if (Object.hasOwn(candidate, 'expression')) {
+    if (formula.elements.length !== 1 || formula.elements[0].geometry.kind !== 'explicit'
+      || formula.motion.length !== 0) throw new TypeError('静的な明示関数の右辺を編集できます。');
+    validateExpression(candidate.expression, ['x', 'u', 'pi', ...Object.keys(formula.params ?? {})], {nodes: 64});
+    edit.expression = structuredClone(candidate.expression);
+  }
+  if (Object.hasOwn(candidate, 'hidden')) {
+    if (typeof candidate.hidden !== 'boolean') throw new TypeError('表示設定を確認してください。');
+    edit.hidden = candidate.hidden;
+  }
+  for (const time of [0, work.duration * .37, work.duration / 2, work.duration]) {
+    evaluateFormula(formula, time, work, edit);
+  }
+  return edit;
+}
+
+function validateSettings(payload, work) {
+  if (!plain(payload) || Object.keys(payload).length !== 3 || payload.schemaVersion !== 1 || payload.artworkId !== work.id
+    || !plain(payload.edits) || Object.keys(payload.edits).length > work.formulas.length) {
+    throw new TypeError('この作品の設定JSON v1を指定してください。');
+  }
+  const formulas = new Map(work.formulas.map((formula) => [formula.id, formula]));
+  return Object.fromEntries(Object.entries(payload.edits).map(([id, edit]) => {
+    if (!formulas.has(id)) throw new TypeError('作品に存在しない数式IDです。');
+    return [id, validateEdit(formulas.get(id), edit, work)];
+  }));
+}
+
+
+
+const namespace = 'http://www.w3.org/2000/svg';
+const colors = ['#577267', '#925d41', '#4e687c', '#6e743f', '#7f5e79'];
+const number = (n) => +n.toFixed(6);
+function svg(tag, attributes = {}) {
+  const item = document.createElementNS(namespace, tag);
+  applyAttributes(item, attributes);
+  return item;
+}
+
+function applyAttributes(item, attributes) {
+  for (const [key, value] of Object.entries(attributes)) {
+    const text = String(value);
+    if (item.getAttribute(key) !== text) item.setAttribute(key, text);
+  }
+}
+
+function pathData(points, closed) {
+  return points.length ? 'M' + points.map(([x, y]) => number(x) + ' ' + number(y)).join('L') + (closed ? 'Z' : '') : '';
+}
+
+function drawGrid(grid, [x, y, w, h]) {
+  const target = w / 9;
+  const base = 10 ** Math.floor(Math.log10(target));
+  const step = base * (target / base >= 5 ? 5 : target / base >= 2 ? 2 : 1);
+  const edge = w / 65;
+  const content = [];
+  for (const axis of [0, 1]) {
+    const [start, extent] = axis === 0 ? [x, w] : [y, h];
+    for (let line = Math.ceil(start / step) * step; line <= start + extent; line += step) {
+      const zero = Math.abs(line) < step / 100;
+      content.push(svg('path', {d: axis === 0 ? 'M' + line + ' ' + y + 'v' + h : 'M' + x + ' ' + line + 'h' + w,
+        stroke: zero ? '#6d796e' : '#dcded1', 'stroke-width': zero ? 1.2 : .65, 'vector-effect': 'non-scaling-stroke'}));
+      const text = svg('text', {x: axis === 0 ? line + edge * .2 : x + edge * .2,
+        y: axis === 0 ? y + h - edge * .45 : line - edge * .4,
+        'font-size': edge, fill: '#555f56'});
+      text.textContent = number(line);
+      content.push(text);
+    }
+  }
+  grid.replaceChildren(...content);
+}
+
+const distance = (p, a, b) => {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const length = dx * dx + dy * dy;
+  const u = length ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / length)) : 0;
+  return (p[0] - a[0] - u * dx) ** 2 + (p[1] - a[1] - u * dy) ** 2;
+};
+
+function createStage(stage, onSelect) {
+  const grid = svg('g', {'aria-hidden': 'true', 'pointer-events': 'none'});
+  const drawing = svg('g', {'aria-hidden': 'true'});
+  const overlays = svg('g', {'aria-hidden': 'true', 'pointer-events': 'none'});
+  stage.append(grid, drawing, overlays);
+  let nodes = new Map();
+  let cache = new Map();
+  let selectionKey = '';
+  let viewKey = '';
+  let visible = [];
+
+  function reset(work) {
+    nodes = new Map();
+    cache = new Map();
+    visible = [];
+    selectionKey = '';
+    const paths = [];
+    for (const formula of work.formulas) {
+      const elements = formula.elements.map((element) => svg('path', {'data-element': element.id, 'data-formula': formula.id,
+        'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
+      nodes.set(formula.id, elements);
+      paths.push(...elements);
+    }
+    drawing.replaceChildren(...paths);
+  }
+
+  function render(work, {t, edits, graph, raw, selection, pins, solo, overlay, count, unit, view, dim, forceAll = false}) {
+    const key = JSON.stringify([view, graph]);
+    if (key !== viewKey) {
+      stage.setAttribute('viewBox', view.join(' '));
+      stage.dataset.graph = graph;
+      if (graph) drawGrid(grid, view);
+      else grid.replaceChildren();
+      viewKey = key;
+    }
+    const parts = [...new Set(work.formulas.map((item) => item.partId))].slice(0, count);
+    const includedParts = new Set(parts);
+    const active = overlay ? new Set([selection, ...pins]) : new Set([selection]);
+    const appearance = JSON.stringify([graph, raw, [...active], solo, count, unit, dim]);
+    const appearanceChanged = appearance !== selectionKey;
+    selectionKey = appearance;
+    visible = [];
+    const highlighted = [];
+    work.formulas.forEach((formula, index) => {
+      const old = cache.get(formula.id);
+      const moment = formula.motion.length ? t : 0;
+      const updated = forceAll || !old || old.time !== moment || old.edit !== edits[formula.id];
+      const frame = updated ? evaluateFormula(formula, t, work, edits[formula.id]) : old.frame;
+      if (updated) cache.set(formula.id, {frame, time: moment, edit: edits[formula.id]});
+      const on = (unit === 'group' ? includedParts.has(formula.partId) : index < count)
+        && (frame.visible || (graph && active.has(formula.id) && !edits[formula.id]?.hidden))
+        && (!graph || formula.kind !== 'manual') && (!solo || active.has(formula.id));
+      const selected = dim && active.has(formula.id);
+      frame.elements.forEach((element, i) => {
+        const node = nodes.get(formula.id)[i];
+        if (updated || appearanceChanged) {
+          node.style.display = on ? '' : 'none';
+          if (on) {
+            const points = raw ? element.rawPoints : element.points;
+            const style = element.style;
+            applyAttributes(node, {
+              d: pathData(points, element.closed), fill: graph ? 'none' : style.fill,
+              stroke: graph ? colors[index % colors.length] : style.stroke,
+              'stroke-width': graph ? 1.55 : style.width, opacity: selection && dim && !selected ? .49 : style.opacity,
+            });
+          }
+        }
+        if (on) {
+          const points = raw ? element.rawPoints : element.points;
+          if (formula.kind !== 'manual') visible.push({formula, node, element, points});
+          if (selected) highlighted.push(svg('path', {d: node.getAttribute('d'), fill: 'none', stroke: '#9a3d26',
+            'stroke-width': 2.2, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round'}));
+        }
+      });
+    });
+    overlays.replaceChildren(...highlighted);
+  }
+
+  stage.addEventListener('click', (event) => {
+    const matrix = stage.getScreenCTM();
+    if (!matrix) return;
+    const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const position = [p.x, p.y];
+    const radius = 8 / Math.max(.001, Math.hypot(matrix.a, matrix.b));
+    const hits = new Map();
+    for (const {formula, node, element, points} of visible) {
+      if (!points.length) continue;
+      const near = points.some((current, i) => {
+        if (i === 0 && !element.closed) return false;
+        return distance(position, points[i ? i - 1 : points.length - 1], current) <= (radius + Number(node.getAttribute('stroke-width')) / 2) ** 2;
+      });
+      const inside = node.getAttribute('fill') !== 'none' && (node.isPointInFill?.(p) ?? node === event.target);
+      if (inside || near) hits.set(formula.id, (hits.get(formula.id) ?? 0) + 1);
+    }
+    onSelect([...hits.keys()].reverse());
+  });
+  return {reset, render};
+}
+
+
+return Object.freeze({cat,evaluateFormula,createStage});})();
+
+function setupIntermission(){
+ const $=k=>document.getElementById('vpl-art-'+k),card=$('card'),svg=$('svg'),slate=$('slate'),banner=$('banner'),source=$('src'),formula=$('formula');
+ if(!card)return;
+ const mq=matchMedia('(prefers-reduced-motion: reduce)');
+ let host={state:'idle',priority:0},local=false,playing=false,paused=false,raf=0,last=0,t=0,probe=false,draw,describe,sampled=-1;
+ const say=s=>{if(banner.textContent!==s)banner.textContent=s};
+ function fallback(){
+  svg.replaceChildren();svg.setAttribute('viewBox','0 0 760 470');svg.setAttribute('aria-label','合成標本：リサージュ曲線');
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill','none');p.setAttribute('stroke','#79d6df');p.setAttribute('stroke-width','4');svg.append(p);
+  source.textContent='作品取得・描画失敗の代替：合成曲線。Math-Art作品ではありません。';
+  draw=x=>p.setAttribute('d',Array.from({length:181},(_,i)=>{const u=i*Math.PI/90;return (i?'L':'M')+(380+250*Math.cos(3*u+x))+' '+(235+170*Math.sin(2*u))}).join(''));
+  describe=()=>{formula.textContent='合成曲線 x=380+250 cos(3u+t), y=235+170 sin(2u)。元作品の瞳は未取得。'}
+ }
+ function art(){
+  const {cat,evaluateFormula,createStage}=pinnedMathArt,eye=cat.formulas.find(f=>f.id==='cat-eyes-02');svg.replaceChildren();const stage=createStage(svg,()=>{});
+  stage.reset(cat);svg.setAttribute('aria-label','弧を描く猫');
+  source.textContent='弧を描く猫・UKI-02 / Math-Art #83固定 21d8eaa / 固定数式からSVG再描画 / 4.8秒周期';
+  draw=x=>stage.render(cat,{t:x,edits:{},graph:false,raw:false,selection:'',pins:new Set(),solo:false,overlay:false,count:cat.formulas.length,unit:'formula',view:cat.viewBox,dim:false});
+  describe=x=>{const e=evaluateFormula(eye,x,cat).elements[0],p=e.points[12];formula.textContent='cat-eyes-02 / '+e.id+' · '+x.toFixed(3)+' s · 標本 #12 ('+p[0].toFixed(3)+', '+p[1].toFixed(3)+') SVG 座標'};
+ }
+ const hostIdle=()=>['waiting','idle'].includes(host.state)&&host.priority<=1;
+ const idle=()=>hostIdle()&&!local&&!$('disabled').checked;
+ const still=()=>mq.matches||$('still').checked;
+ function render(x){if(sampled===x)return;sampled=x;try{draw(x);describe(x)}catch{fallback();draw(x);describe(x)}}
+ function stop(){playing=paused=probe=false;cancelAnimationFrame(raf);card.hidden=true;slate.hidden=false;svg.style.display='none'}
+ function tick(now){
+  if(!playing||paused)return;
+  if(!idle()){stop();return}
+  if(!last)last=now;
+  const d=now-last;if(d>=1000/24){t+=d/1000;last=now}
+  if(probe&&t>=2.376){
+   stop();local=true;say('⚠ 重大警告（合成）：受領対象が変更されました。完了ではありません。');
+   document.dispatchEvent(new CustomEvent('vpl-art-notice'));return;
+  }
+  slate.hidden=!still()&&t>=.6;svg.style.display=still()||t>=.6?'block':'none';
+  if(d>=1000/24&&(still()||t>=.6))render(still()?0:Math.max(0,t-.6)%4.8);
+  if(t>=5.4){stop();say('上映終了。処理状態とは別です。');return}
+  raf=requestAnimationFrame(tick)
+ }
+ function start(demo=false){
+  if(!idle()){if(hostIdle()&&!local)say('幕間は無効です。');return}
+  stop();sampled=-1;try{$('fallback').checked?fallback():art()}catch{fallback()}
+  card.hidden=false;render(0);say('待機中：幕間'+(still()?'（静止画）':''));
+  if(still())svg.style.display='block';
+  playing=true;probe=demo;t=last=0;
+  if(!still()||demo)raf=requestAnimationFrame(tick)
+ }
+ $('play').onclick=()=>start();$('demo').onclick=()=>start(true);
+ $('skip').onclick=()=>{if(playing){stop();say('上映を終了。処理状態とは別です。')}};
+ $('pause').onclick=()=>{if(!playing||(still()&&!probe))return;paused=!paused;cancelAnimationFrame(raf);if(paused)say('幕間を一時停止。処理状態とは別です。');else{say('待機中：幕間を再開');last=0;raf=requestAnimationFrame(tick)}};
+ $('clear').onclick=()=>{if(local){local=false;document.dispatchEvent(new CustomEvent('vpl-art-clear'));if(hostIdle())say('模擬警告終了。上映は手動で再開できます。')}};
+ $('disabled').onchange=()=>{if($('disabled').checked&&playing){stop();say('幕間を無効化しました。処理状態とは別です。')}};
+ const motion=()=>{if(playing){cancelAnimationFrame(raf);last=0;if(still()){slate.hidden=false;svg.style.display='block';render(0)}if(!paused&&(!still()||probe))raf=requestAnimationFrame(tick)}};
+ $('still').onchange=motion;mq.addEventListener('change',motion);
+ document.addEventListener('vpl-signal',e=>{const d=e.detail;if(!d||typeof d.state!=='string'||!Number.isInteger(d.priority)||d.priority<0||d.priority>4)return;host=d;if(!hostIdle()){stop();say((d.priority>=2?'⚠ 警告：':'情報：')+String(d.message||d.state))}else{local=false;if(!playing)say('待機中：幕間上映が利用できます。')}});
+}
+
+function setupEditorV4(){
+'use strict';
+const E=VplEditor,$=key=>document.getElementById('ed-'+key),copy=structuredClone;
+if(!$('preview'))return;
+const names=['対象捕捉','走査','文字・数値','拡大','色変化','フェード','HUD','強調','場面転換','表示終了'];
+const sn=['待機','捕捉','開始','解析中','部分結果','解析終了','警告','失敗','取消','新情報'];
+const ln=['通常','注意','警告','重大警告','操作要求'];
+const tx=(e,s)=>{if(e.textContent!==s)e.textContent=s}, named=(items,k,ls)=>ls[items.indexOf(k)]??k;
+const truth=E.processor();let tpl=E.defaults(),undo=[],redo=[],shelf=[],removed=null, shelfId=0,clipCount=10;
+let t=0,last=0,raf=0,playing=false,fold=false,notice=null,notices=[],previousJob=null,resultId=0;
+const rank=x=>({normal:0,notice:1,warning:2,action:3,critical:4})[x];
+const sysMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function log(s){tx($('log'),s)}
+function bounds(){const a=$('from').valueAsNumber,b=$('to').valueAsNumber;return Number.isFinite(a)&&Number.isFinite(b)&&0<=a&&a<b&&b<=12?[a,b]:null}
+function paint(){
+ const s=truth.snapshot(),p=s.packet,show=$('preview'),motif=$('motif'),state=notice&&E.levels.indexOf(notice.level)>=2?'warning':s.state;
+ const frame=E.frame(tpl,t,state),reduced=tpl.reduce||sysMotion.matches;
+ tx($('truth'),'合成実処理｜'+named(E.states,s.state,sn)+'｜対象 '+s.target.id+' / 版 '+s.target.version+' / 世代 '+s.target.generation+(p?'｜'+p.value+' '+p.unit+'｜根拠 '+p.source+'｜座標 '+p.coordinates+'｜要求 '+p.request+'・結果 '+p.result:'｜値・単位・根拠は未取得')+'｜検証済み・正式受入とは別');
+ if(notice){$('notice').hidden=false;tx($('notice'),(E.levels.indexOf(notice.level)>=2?'⚠ ':'ℹ ')+named(E.levels,notice.level,ln)+'：'+notice.text)}else{$('notice').hidden=true;tx($('notice'),'')}
+ show.hidden=fold;
+ $('fold').setAttribute('aria-expanded',String(!fold));
+ show.style.backgroundColor=tpl.color;const rgb=[1,3,5].map(i=>parseInt(tpl.color.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);const L=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];show.style.color=L>.179?'#000':'#fff';
+ show.style.padding=tpl.pad+'px';show.style.opacity=tpl.alpha;
+ show.style.borderRadius=tpl.place==='レンズ'?'45%':'.7rem';show.style.width=tpl.place==='通知'?'min(100%,21rem)':tpl.place==='浮動'||tpl.place==='HUD'?'min(100%,27rem)':'100%';show.style.marginRight=tpl.place==='浮動'||tpl.place==='HUD'?'0':'auto';
+ motif.style.fontFamily=tpl.style==='縦組み・明朝'?'serif':'inherit';
+ motif.style.writingMode=tpl.style==='縦組み・明朝'?'vertical-rl':'horizontal-tb';
+ motif.style.letterSpacing=tpl.style==='HUD'?'.17em':'normal';show.style.boxShadow=tpl.style==='色面'?'inset 5px 0 #f0a95e':'none';
+ const v=frame.values;motif.style.transform=reduced?'none':'translateX('+v.x+'px) scale('+v.scale*v.lens+') rotate('+v.rotate+'deg) skewX('+v.distortion*15+'deg)';
+ motif.style.opacity=String(reduced?1:v.opacity*v.text);motif.style.filter=reduced?'none':'hue-rotate('+v.hue+'deg)';motif.style.textDecoration=!reduced&&v.emphasis>.5?'underline':'none';
+ const main=frame.rule??frame.active[0];show.style.borderStyle=!reduced&&main?.track==='scan'?'dashed':'solid';show.style.backgroundImage=!reduced&&main?.track==='hud'?'repeating-linear-gradient(90deg,transparent 0 29px,#afdbfa45 30px)':'none';
+ tx($('effects'),reduced?'動き省略：値・根拠・警告は別欄に表示':(frame.rule?'条件 → '+named(E.tracks,frame.rule.track,names)+' ／ ':'')+(frame.active.map(c=>named(E.tracks,c.track,names)).join('・')||'演出なし'));
+ $('seek').value=t;tx($('clock'),t.toFixed(2)+' 秒｜'+(playing?'演出再生中':t>=12?'演出終了':'停止')+' （実処理とは別）');graph();
+}
+function graph(){
+ const k=$('curve-prop').value||'scale',[lo,hi]=E.bases[k];const X=x=>12+320*x/12,Y=v=>96-88*(v-lo)/(hi-lo);const ys=x=>Y(E.at(tpl.keys,k,x));
+ const d=Array.from({length:49},(_,i)=>(i?'L':'M')+X(i/4).toFixed(1)+' '+ys(i/4).toFixed(1)).join(' ');
+ if($('line').getAttribute('d')!==d)$('line').setAttribute('d',d);$('dot').setAttribute('cx',X(t));$('dot').setAttribute('cy',ys(t));tx($('coord'),k+' = '+E.at(tpl.keys,k,t).toFixed(3)+' ／ '+t.toFixed(2)+' 秒');
+}
+function pause(){playing=false;cancelAnimationFrame(raf);paint()}
+function play(){
+ if(playing)return;
+ if(notice&&E.levels.indexOf(notice.level)>=2&&['pause','interrupt'].includes($('policy').value)){log('通知解除後に再生できます');return}
+ if(sysMotion.matches||tpl.reduce){log('動き軽減：自動再生を省略。位置の手動確認は可能です');return}
+ const b=bounds();if(!b){log('開始と終了の範囲を確認してください');return}if(t<b[0]||t>=b[1])t=b[0];
+ playing=true;last=performance.now();function tick(now){const d=Math.max(0,now-last)*tpl.speed/1000;last=now;t+=d;if(t>=b[1]){if($('loop').checked)t=b[0]+(t-b[0])%(b[1]-b[0]);else{t=b[1];playing=false}}paint();if(playing)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick);paint();
+}
+function edit(next,redraw=false){
+ if(!E.valid(next)){log('拒否：不正な時間・項目・優先度。現在の設定を保持');return false}
+ undo.push(tpl);if(undo.length>40)undo.shift();redo=[];tpl=next;log('演出設定だけを更新');
+ if(redraw)form();else strips();
+ if(tpl.reduce&&playing)pause();else paint();return true
+}
+function option(e,items,ls=items){e.replaceChildren(...items.map((s,i)=>new Option(ls[i],s)))}
+function itemField(holder,field,values,ls,val,change,min,max,step='1'){
+ const l=document.createElement('label');l.textContent=field+' ';let e;
+ if(values){e=document.createElement('select');option(e,values,ls)}else{e=document.createElement('input');e.type='number';e.min=min;e.max=max;e.step=step}e.value=val;e.onchange=()=>change(values?e.value:e.valueAsNumber,e);l.append(e);holder.append(l)
+}
+function button(s,action){const b=document.createElement('button');b.textContent=s;b.onclick=action;return b}
+function strip(row,c){const i=row.querySelector('i');if(!i)return;const z=Number($('magnify').value);i.style.left=c.start/12*100*z+'%';i.style.width=(c.end-c.start)/12*100*z+'%'}
+function strips(){[...$('grid').children].forEach((r,i)=>{if(tpl.clips[i])strip(r,tpl.clips[i])})}
+function form(){
+ const scalar=['speed','style','place','color','pad','alpha','reduce','name','group'];
+ for(const k of scalar){const e=$(k);if(k==='reduce')e.checked=tpl[k];else e.value=tpl[k];
+ e.onchange=()=>{const v=k==='reduce'?e.checked:['speed','pad','alpha'].includes(k)?e.valueAsNumber:e.value;if(!edit({...tpl,[k]:v})){if(k==='reduce')e.checked=tpl[k];else e.value=tpl[k]}}}
+ const make=(dest,arr,def)=>{$(dest).replaceChildren(...tpl[arr].map((data,i)=>{
+  const row=document.createElement('div');row.className='ed-row';
+  const heading=document.createElement('b');heading.textContent=(arr==='clips'?data.id:'項目 '+(i+1));row.append(heading);
+  const change=(k,v,e)=>{const next=copy(tpl);next[arr][i][k]=v;if(!edit(next,false))e.value=tpl[arr][i][k];else if(k==='property'){const position=Array.from(row.querySelectorAll('input,select')).indexOf(e);form();$(dest).children[i]?.querySelectorAll('input,select')[position]?.focus()}};
+  for(const [k,l,choices,labels,min,max,step] of def(data))itemField(row,l,choices,labels,data[k],(v,e)=>change(k,v,e),min,max,step);
+  if(arr==='clips'){
+   row.append(button('複製',()=>{const next=copy(tpl);next.clips.push({...tpl.clips[i],id:newClipId()});if(edit(next,true))$('grid').lastElementChild?.querySelector('select')?.focus()}));
+   const bar=document.createElement('span');bar.className='ed-strip';bar.setAttribute('aria-hidden','true');bar.append(document.createElement('i'));row.append(bar);strip(row,data)
+  }
+  row.append(button('削除',()=>{const next=copy(tpl);next[arr].splice(i,1);if(edit(next,true))($(dest).children[i]?.querySelector('select,input')??$(dest).parentNode.querySelector('summary')).focus()}));
+  return row;
+ }))};
+ make('grid','clips',()=>[['track','トラック',E.tracks,names],['start','開始',null,null,0,12,'.05'],['end','終了',null,null,0,12,'.05'],['layer','優先',null,null,0,20]]);
+ make('keys','keys',k=>[['property','属性',Object.keys(E.bases)],['at','時刻',null,null,0,12,'.05'],['value','値',null,null,...E.bases[k.property].slice(0,2),'.05'],['ease','補間',Object.keys(E.eases),['直線','加速','減速','加減速']]]);
+ make('rules','rules',()=>[['state','状態',E.states,sn],['track','演出',E.tracks,names],['priority','優先',null,null,0,20]]);
+}
+function newClipId(){let id;do{id='c'+clipCount++}while(tpl.clips.some(c=>c.id===id));return id}
+function signal(state,priority='normal',message){const locked=notice&&E.levels.indexOf(notice.level)>=2;if(locked){state='warning';priority=notice.level;message=notice.text}document.dispatchEvent(new CustomEvent('vpl-signal',{detail:{state,priority:E.levels.indexOf(priority),message}}))}
+function job(){if(truth.snapshot().job)previousJob=truth.snapshot().job;truth.begin();truth.running();signal('running');paint()}
+function result(state){
+ const j=truth.snapshot().job;const ok=j&&truth.accept({...j,result:'r'+ ++resultId,observed:Date.now(),state,unit:'mm',coordinates:'local-XY',source:'合成図 C-3',value:state==='partial'?19:41});
+ log(ok?'合成結果を受理':'受理できる要求がありません');
+ if(ok)signal(state);paint()
+}
+function alarm(level,text,origin='editor'){
+ if(notice&&rank(notice.level)>rank(level)){if(rank(level)>=2&&notices.length<10)notices.push({level,text,origin});log('既存の優先通知を保持しました');return}
+ if(notice&&rank(notice.level)>=2&&notice.level!==level&&notices.length<10)notices.push(notice);
+ notice={level,text,origin};const how=E.warning(level,$('policy').value);if(how==='interrupt'){t=0;pause()}else if(how==='pause')pause();
+ signal(E.levels.indexOf(level)>=2?'warning':truth.snapshot().state,level,text);paint()
+}
+$('start').onclick=job;$('partial').onclick=()=>result('partial');$('complete').onclick=()=>result('complete');
+$('swap').onclick=()=>{previousJob=truth.snapshot().job??previousJob;truth.resetTarget();signal('captured');paint()};
+$('late').onclick=()=>{if(!previousJob){log('先に解析開始と差替え、または連続要求を操作してください');return}
+ const ok=truth.accept({...previousJob,result:'r'+ ++resultId,observed:Date.now(),state:'complete',value:99,unit:'mm',coordinates:'local-XY',source:'合成図 C-3'});log(ok?'FAIL：旧結果が通過':'旧結果を拒否');paint()};
+$('fail').onclick=()=>{truth.stop('failed');alarm('warning','解析失敗。結果は確定していません。')};
+$('canceljob').onclick=()=>{truth.stop('cancelled');signal('cancelled');paint()};
+$('warn').onclick=()=>alarm($('level').value,'合成通知：対象の確認が必要です。');
+$('unwarn').onclick=()=>{notice=null;notices.sort((a,b)=>rank(b.level)-rank(a.level));const next=notices.shift();if(next)alarm(next.level,next.text,next.origin);else{signal(truth.snapshot().state);paint()}};
+$('play').onclick=play;$('pause').onclick=pause;$('back').onclick=()=>{t=bounds()?.[0]??0;pause()};$('seek').oninput=()=>{t=Number($('seek').value);pause()};$('fold').onclick=()=>{fold=!fold;paint()};$('magnify').onchange=strips;
+sysMotion.addEventListener('change',()=>sysMotion.matches?pause():paint());
+$('add').onclick=()=>edit({...tpl,clips:[...tpl.clips,{id:newClipId(),track:'text',layer:0,start:0,end:1}]},true);
+$('keyadd').onclick=()=>{const property=$('curve-prop').value;const at=Array.from({length:25},(_,i)=>i/2).find(x=>!tpl.keys.some(k=>k.property===property&&k.at===x));if(at===undefined){log('この属性は追加できません');return}edit({...tpl,keys:[...tpl.keys,{property,at,value:E.at(tpl.keys,property,at),ease:'linear'}]},true)};
+$('ruleadd').onclick=()=>{const state=E.states.find(s=>!tpl.rules.some(r=>r.state===s&&r.priority===0));if(state===undefined){log('既存条件を選んで編集してください');return}edit({...tpl,rules:[...tpl.rules,{state,track:'hud',priority:0}]},true)};
+$('undo').onclick=()=>{if(undo.length){redo.push(tpl);tpl=undo.pop();form();pause();log('演出編集を取消')}};
+$('redo').onclick=()=>{if(redo.length){undo.push(tpl);tpl=redo.pop();form();pause();log('演出編集を復元')}};
+$('export').onclick=()=>{$('json').value=JSON.stringify(tpl,null,2);log('現在の設定をJSONへ複製')};
+$('import').onclick=()=>{try{const imported=E.parse($('json').value);edit(imported,true);log('読み込み成功。処理状態は不変')}catch(e){log('読み込み拒否：'+e.message+'。現在の設定を保持')}};
+function shelfView(){let f=$('filter').value.trim().toLowerCase();const rows=shelf.filter(x=>(x.tpl.name+' '+x.tpl.group).toLowerCase().includes(f));option($('shelf'),rows.map(x=>String(x.id)),rows.map(x=>x.tpl.name+'｜'+x.tpl.group+'｜v2 / #'+x.id))}
+$('save').onclick=()=>{if(shelf.length>=30){log('棚の上限：30件');return}shelf.push({id:++shelfId,tpl:copy(tpl)});shelfView();log('固定版とは別のコピーを登録')};
+$('load').onclick=()=>{const x=shelf.find(x=>String(x.id)===$('shelf').value);if(x)edit(copy(x.tpl),true)};
+$('delete').onclick=()=>{const i=shelf.findIndex(x=>String(x.id)===$('shelf').value);if(i>=0){removed=shelf.splice(i,1)[0];shelfView();log('棚から取り外し。編集中の設定は不変')}};
+$('restore').onclick=()=>{if(removed&&shelf.length<30){shelf.push(removed);removed=null;shelfView();log('取り外した版を復元')}};
+$('filter').oninput=shelfView;$('reset').onclick=()=>edit(E.defaults(),true);
+document.addEventListener('vpl-art-notice',()=>alarm('critical','幕間の合成警告：受領対象が変わりました。','art'));
+document.addEventListener('vpl-art-clear',()=>{if(notice?.origin==='art')$('unwarn').click()});
+$('idle').onclick=()=>{if(notice){log('先に通知を解除してください');return}truth.idle();signal('idle');paint()};
+option($('style'),E.styles);option($('place'),E.places);option($('curve-prop'),Object.keys(E.bases));$('curve-prop').value='scale';$('curve-prop').onchange=graph;
+form();paint();
+}
+
+setupIntermission();setupEditorV4();</script></html>

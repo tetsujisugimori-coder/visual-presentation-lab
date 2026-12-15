@@ -1,0 +1,207 @@
+{
+  "at": "2026-12-15T09:53:43.035622+00:00",
+  "file": "eval-only.html",
+  "sha256": "d87a09a0c9f822e6686ff662bc9406f04fcf9635847b440af51ed5edca89689e",
+  "results": [
+    [
+      "Chromium",
+      390,
+      "neutral before task; no answer in text or form",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "rating belongs to completed item only; incorrect unit is recorded separately",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "skip is not submitted; no made-up accuracy or timing",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "injected document hiding invalidates and clears task",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "unusable whitespace answer cannot enter denominator",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "ten non-aggregating weights roundtrip; invalid settings preserve edited copy; HOLD",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "neutral before task; no answer in text or form",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "rating belongs to completed item only; incorrect unit is recorded separately",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "skip is not submitted; no made-up accuracy or timing",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "injected document hiding invalidates and clears task",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "unusable whitespace answer cannot enter denominator",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "ten non-aggregating weights roundtrip; invalid settings preserve edited copy; HOLD",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "neutral before task; no answer in text or form",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "rating belongs to completed item only; incorrect unit is recorded separately",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "skip is not submitted; no made-up accuracy or timing",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "injected document hiding invalidates and clears task",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "unusable whitespace answer cannot enter denominator",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "ten non-aggregating weights roundtrip; invalid settings preserve edited copy; HOLD",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "neutral before task; no answer in text or form",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "rating belongs to completed item only; incorrect unit is recorded separately",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "skip is not submitted; no made-up accuracy or timing",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "injected document hiding invalidates and clears task",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "unusable whitespace answer cannot enter denominator",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "ten non-aggregating weights roundtrip; invalid settings preserve edited copy; HOLD",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ]
+  ],
+  "browsers": {
+    "Chromium": "141.0.7390.0",
+    "WPE": "26.5"
+  }
+}

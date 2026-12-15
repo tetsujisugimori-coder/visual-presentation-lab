@@ -1,0 +1,56 @@
+{
+  "node": "v24.24.0",
+  "sha256": "88b2727a6593cdf18a9e610082dba5d7765c02cf386a865a4cdcb96ff2311e7f",
+  "utc": "2026-12-15T09:53:16.962Z",
+  "results": [
+    {
+      "name": "live V3 template migrates without changing cue intervals",
+      "result": "PASS"
+    },
+    {
+      "name": "valid V3 edge padding 36 and alpha 0.5 are importable",
+      "result": "FAIL",
+      "error": "未知の項目・参照・優先順位の重複・範囲不正があります"
+    },
+    {
+      "name": "new template strict closed shape rejects injected script and unknown references",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate competing priorities rejected, distinct priorities deterministic",
+      "result": "PASS"
+    },
+    {
+      "name": "easing midpoint and reverse seek pure",
+      "result": "PASS"
+    },
+    {
+      "name": "duration, bad enum and duplicate keyframe timestamp refused",
+      "result": "PASS"
+    },
+    {
+      "name": "packet before target replacement cannot alter new target",
+      "result": "PASS"
+    },
+    {
+      "name": "same-generation newer request supersedes old and prevents false result",
+      "result": "PASS"
+    },
+    {
+      "name": "partial then final enforce unique result IDs and evidence units",
+      "result": "PASS"
+    },
+    {
+      "name": "cancelled, future/expired, wrong coordinate results denied",
+      "result": "PASS"
+    },
+    {
+      "name": "render choices leave state/packet unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "four warning layouts, bound policy levels",
+      "result": "PASS"
+    }
+  ]
+}

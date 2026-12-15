@@ -1,0 +1,375 @@
+{
+  "at": "2026-12-15T09:54:41.746273+00:00",
+  "file": "editor-only.html",
+  "sha256": "945a2fc3a0904b82832e903e2af03e07e7521e92803f81c82ccebc03c5c4d860",
+  "results": [
+    [
+      "Chromium",
+      390,
+      "end does not imply process completion; rewind cannot rewrite actual result",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "unchanged live region has zero mutations, state change exactly one",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "old generation and superseded same-generation late reports stay out",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice is not overwritten by a later normal notice",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "competing template priorities rejected transactionally",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "clip edit is independently undone and redone",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "copy shelf preserves a separately restorable revision",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "OS reduced motion suppresses playback but keeps critical notice",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice independent of folded display: maintain",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice independent of folded display: pause",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice independent of folded display: interrupt",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice independent of folded display: rail",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "end does not imply process completion; rewind cannot rewrite actual result",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "unchanged live region has zero mutations, state change exactly one",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "old generation and superseded same-generation late reports stay out",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice is not overwritten by a later normal notice",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "competing template priorities rejected transactionally",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "clip edit is independently undone and redone",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "copy shelf preserves a separately restorable revision",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "OS reduced motion suppresses playback but keeps critical notice",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice independent of folded display: maintain",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice independent of folded display: pause",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice independent of folded display: interrupt",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice independent of folded display: rail",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "end does not imply process completion; rewind cannot rewrite actual result",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "unchanged live region has zero mutations, state change exactly one",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "old generation and superseded same-generation late reports stay out",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice is not overwritten by a later normal notice",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "competing template priorities rejected transactionally",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "clip edit is independently undone and redone",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "copy shelf preserves a separately restorable revision",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "OS reduced motion suppresses playback but keeps critical notice",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice independent of folded display: maintain",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice independent of folded display: pause",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice independent of folded display: interrupt",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice independent of folded display: rail",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "end does not imply process completion; rewind cannot rewrite actual result",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "unchanged live region has zero mutations, state change exactly one",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "old generation and superseded same-generation late reports stay out",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice is not overwritten by a later normal notice",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "competing template priorities rejected transactionally",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "clip edit is independently undone and redone",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "copy shelf preserves a separately restorable revision",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "OS reduced motion suppresses playback but keeps critical notice",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice independent of folded display: maintain",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice independent of folded display: pause",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice independent of folded display: interrupt",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice independent of folded display: rail",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ]
+  ],
+  "browsers": {
+    "Chromium": "141.0.7390.0",
+    "WPE": "26.5"
+  }
+}

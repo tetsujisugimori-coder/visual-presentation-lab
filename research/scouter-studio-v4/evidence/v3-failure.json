@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-15T09:52:44.828023+00:00",
+  "file": "Scouter-Studio-V3.html",
+  "trials": [
+    {
+      "engine": "Chromium",
+      "version": "141.0.7390.0",
+      "width": 390,
+      "ratingRows": [
+        {
+          "item": "A",
+          "style": "A",
+          "outcome": "submitted",
+          "accuracy": {
+            "valueUnit": true,
+            "source": true,
+            "state": true
+          },
+          "elapsedMs": 88,
+          "clicks": 1,
+          "subjective": {
+            "beauty": 5,
+            "imm": 4,
+            "load": 1
+          }
+        },
+        {
+          "item": "B",
+          "style": "B",
+          "outcome": "submitted",
+          "accuracy": {
+            "valueUnit": true,
+            "source": true,
+            "state": true
+          },
+          "elapsedMs": 55,
+          "clicks": 1,
+          "subjective": {
+            "beauty": 5,
+            "imm": 4,
+            "load": 1
+          }
+        }
+      ],
+      "unchangedTruth": true,
+      "truthDomMutations": 17
+    },
+    {
+      "engine": "WPE",
+      "version": "26.5",
+      "width": 390,
+      "ratingRows": [
+        {
+          "item": "A",
+          "style": "A",
+          "outcome": "submitted",
+          "accuracy": {
+            "valueUnit": true,
+            "source": true,
+            "state": true
+          },
+          "elapsedMs": 148,
+          "clicks": 1,
+          "subjective": {
+            "beauty": 5,
+            "imm": 4,
+            "load": 1
+          }
+        },
+        {
+          "item": "B",
+          "style": "B",
+          "outcome": "submitted",
+          "accuracy": {
+            "valueUnit": true,
+            "source": true,
+            "state": true
+          },
+          "elapsedMs": 53,
+          "clicks": 1,
+          "subjective": {
+            "beauty": 5,
+            "imm": 4,
+            "load": 1
+          }
+        }
+      ],
+      "unchangedTruth": true,
+      "truthDomMutations": 7
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<section id="editor-v4">
+<h3>情報演出エディター</h3><p>動くのは演出だけ。警告と実処理はこのタイムラインから書き換えられません。</p>
+<aside id="ed-notice" role="alert" hidden></aside><p id="ed-truth" role="status"></p>
+<div class="actions"><button id="ed-start">合成解析を開始</button><button id="ed-partial">部分結果</button><button id="ed-complete">結果を受信</button><button id="ed-swap">対象差替え</button><button id="ed-late">旧結果を受信</button><button id="ed-idle">待機へ（合成）</button><button id="ed-fail">失敗</button><button id="ed-canceljob">処理を取消</button></div>
+<label>割込み時の演出 <select id="ed-policy"><option value="maintain">維持</option><option value="pause">一時停止</option><option value="interrupt">中断・先頭へ</option><option value="rail">固定領域に表示</option></select></label>
+<label>通知の種別 <select id="ed-level"><option value="normal">通常</option><option value="notice">注意</option><option value="warning">警告</option><option value="critical" selected>重大警告</option><option value="action">操作要求</option></select></label>
+<button id="ed-warn">通知を発生</button><button id="ed-unwarn">通知解除</button>
+<div id="ed-preview" aria-label="装飾プレビュー"><b id="ed-motif">◇ 調整用の演出標本</b><p id="ed-effects"></p></div>
+<div class="actions"><button id="ed-play">再生</button><button id="ed-pause">一時停止</button><button id="ed-back">巻戻し</button><button id="ed-fold" aria-expanded="true">装飾を折り畳む</button></div>
+<p id="ed-clock"></p>
+<label>再生位置 <input id="ed-seek" type="range" min="0" max="12" step=".05" value="0"></label>
+<label>速度 <input id="ed-speed" type="number" min=".25" max="3" step=".25"></label>
+<label>部分再生の開始 <input id="ed-from" type="number" min="0" max="12" step=".1" value="0"></label><label>終了 <input id="ed-to" type="number" min="0" max="12" step=".1" value="12"></label>
+<label><input id="ed-loop" type="checkbox">ループ</label><label>時間軸倍率 <select id="ed-magnify"><option>1</option><option>2</option><option>3</option></select></label>
+<label><input type="checkbox" id="ed-reduce">動き軽減</label>
+<details open><summary>演出クリップ：トラック・時間・優先順</summary><div id="ed-grid"></div><button id="ed-add">クリップを追加</button><button id="ed-undo">編集を取消</button><button id="ed-redo">編集を復元</button></details>
+<details><summary>キーフレームと変化曲線</summary><p>右側の点で、その点へ向かう補間を選びます。色は色相、レンズ歪みは格子の傾きで表す説明用プレビューです。</p><label>曲線に表示する属性 <select id="ed-curve-prop"></select></label><svg id="ed-curve" viewBox="0 0 344 106" role="img" aria-label="選択属性の時間変化"><path stroke="#597784" fill="none" d="M12 8V96H332"/><path id="ed-line" stroke="#95ead7" fill="none"/><circle id="ed-dot" r="4" fill="#ffc972"/></svg><p id="ed-coord"></p><div id="ed-keys"></div><button id="ed-keyadd">点を追加</button></details>
+<details><summary>条件分岐：同じ状態では最も高い優先度を採用</summary><p>条件から処理を実行することはできません。同じ状態・同じ優先度は拒否します。循環を作る遷移先は設定できません。</p><div id="ed-rules"></div><button id="ed-ruleadd">条件を追加</button></details>
+<details><summary>テンプレート棚・入出力</summary><label>名前 <input id="ed-name" maxlength="48"></label><label>分類 <input id="ed-group" maxlength="48"></label><label>様式 <select id="ed-style"></select></label><label>配置 <select id="ed-place"></select></label><label>色 <input id="ed-color" type="color"></label><label>余白 <input id="ed-pad" type="number" min="4" max="36"></label><label>透明度 <input id="ed-alpha" type="number" min=".75" max="1" step=".05"></label>
+<p>棚はこのセッション内だけです。保存を続けるにはJSONを書き出してください。登録は現在の編集の別コピーです。</p><label>検索（名前・分類） <input id="ed-filter"></label><select id="ed-shelf" aria-label="保存コピー一覧"></select>
+<div class="actions"><button id="ed-save">複製を登録</button><button id="ed-load">選択をプレビュー</button><button id="ed-delete">選択を棚から外す</button><button id="ed-restore">最後の取り外しを戻す</button><button id="ed-reset">初期設定を複製</button></div>
+<label for="ed-json">タイムラインJSON：現版2、旧版1を移行可能</label><textarea id="ed-json" rows="5"></textarea><button id="ed-export">書き出し</button><button id="ed-import">読み込み</button></details>
+<p id="ed-log" role="status"></p>
+</section>
+<style>
+#editor-v4{border-color:#527d88;scroll-margin:1rem}
+#editor-v4 label{display:inline-block;margin:.3rem}
+#editor-v4 input,#editor-v4 select,#editor-v4 textarea{max-width:100%}
+#editor-v4 input[type=number]{width:5em}
+#editor-v4 details{margin:.7rem 0;border:1px solid #526b82;padding:.7rem;border-radius:.5rem}
+#editor-v4 summary{cursor:pointer}
+#ed-notice{position:sticky;top:.2rem;z-index:5;padding:.65rem;background:#322513;color:#fff4d1;border:2px solid #ffc972;border-radius:.45rem;overflow-wrap:anywhere}
+#ed-truth{border-inline-start:4px solid #95ead7;padding:.4rem .65rem}
+#ed-preview{position:relative;overflow:hidden;isolation:isolate;min-height:7rem;padding:16px;margin:.8rem auto;border:1px solid #82a9bf;border-radius:.7rem;color:#fff;background:#173e58}
+#ed-motif{display:inline-block;transform-origin:center}
+#ed-grid,#ed-keys,#ed-rules{display:grid;gap:.4rem}
+.ed-row{padding:.35rem;border-bottom:1px solid #536775}
+.ed-strip{display:block;overflow:hidden;position:relative;height:.45rem;background:#354f61;margin:.2rem}
+.ed-strip i{display:block;position:absolute;height:100%;background:#84ddc8}
+#ed-curve{width:min(100%,344px);display:block}
+#ed-json{width:100%}
+</style>
