@@ -1,0 +1,162 @@
+{
+  "version": "0.6.0-research",
+  "node": "v24.24.0",
+  "pass": 10,
+  "total": 10,
+  "results": [
+    {
+      "name": "P2-01 older priority + wrong scope",
+      "pass": true,
+      "expected": [
+        "c1,q1",
+        "c1,q1",
+        "q1"
+      ],
+      "actual": [
+        "c1,q1",
+        "c1,q1",
+        "q1"
+      ]
+    },
+    {
+      "name": "P2-02 unresolved warning survives reset",
+      "pass": true,
+      "expected": {
+        "targetId": "audit-A",
+        "generation": 7,
+        "processId": "p1",
+        "seq": -1,
+        "state": "idle",
+        "integrityFault": null,
+        "result": null,
+        "partial": null,
+        "warnings": [
+          {
+            "id": "c1",
+            "level": "critical",
+            "text": "c1",
+            "eventId": "c1",
+            "sourceSeq": 2,
+            "seq": 0
+          }
+        ],
+        "activeWarning": {
+          "id": "c1",
+          "level": "critical",
+          "text": "c1",
+          "eventId": "c1",
+          "sourceSeq": 2,
+          "seq": 0
+        }
+      },
+      "actual": {
+        "targetId": "audit-A",
+        "generation": 7,
+        "processId": "p1",
+        "seq": -1,
+        "state": "idle",
+        "integrityFault": null,
+        "result": null,
+        "partial": null,
+        "warnings": [
+          {
+            "id": "c1",
+            "level": "critical",
+            "text": "c1",
+            "eventId": "c1",
+            "sourceSeq": 2,
+            "seq": 0
+          }
+        ],
+        "activeWarning": {
+          "id": "c1",
+          "level": "critical",
+          "text": "c1",
+          "eventId": "c1",
+          "sourceSeq": 2,
+          "seq": 0
+        }
+      }
+    },
+    {
+      "name": "P2-03 repeated scope preserves duplicate window",
+      "pass": true,
+      "expected": [
+        false,
+        "running"
+      ],
+      "actual": [
+        false,
+        "running"
+      ]
+    },
+    {
+      "name": "newer scope accepted; old scope event rejected",
+      "pass": true,
+      "expected": [
+        8,
+        false,
+        true
+      ],
+      "actual": [
+        8,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "stale generation rejected after newer scope",
+      "pass": true,
+      "expected": [
+        8,
+        false
+      ],
+      "actual": [
+        8,
+        false
+      ]
+    },
+    {
+      "name": "same-level late arrivals FIFO; copies not live",
+      "pass": true,
+      "expected": [
+        "first,late",
+        "late"
+      ],
+      "actual": [
+        "first,late",
+        "late"
+      ]
+    },
+    {
+      "name": "first warning retires ID even after explicit removal",
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "P3-02 lock explicit dock (direct/hybrid)",
+      "pass": true,
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "P3-02 locked fallback follows safety (target absent)",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "P3-02 locked fallback follows safety (full blocker)",
+      "pass": true,
+      "expected": true,
+      "actual": true
+    }
+  ]
+}
