@@ -1,0 +1,7 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scouter Studio V6｜静的確認版</title><style>html{color-scheme:dark}body{background:#101b26;color:#e8f4fa;font:1rem/1.7 system-ui;margin:0}main{max-width:50rem;margin:auto;padding:1.2rem}section{padding:.7rem 1rem;margin:1rem 0;border:1px solid #4d6b80;border-radius:.75rem}h1,h2{line-height:1.3}a{color:#9deadd}code{overflow-wrap:anywhere}</style><main>
+<p>Visual Presentation Lab ／ CC〜CR</p><h1>Scouter Studio V6</h1><p>JavaScriptなしで読める確認版。研究試作です。正式受入を示すものではありません。</p>
+<section><h2>1. 警告を先に読む</h2><p>警告①、同順位②、重大警告を重ねると、「重大 → ① → ②」の順に確認します。SDKは最優先以外の解除と、警告が残る間のリセットを拒否します。重大警告も含め、表示・処理・正式受入は別です。再起動をまたぐ保持は未実証です。</p></section>
+<section><h2>2. 小窓の置き方を比べる</h2><p>固定・自由移動・対象追従・下部ドッキング・自動回避・複合の6方式。操作版で「ドッキング」→「位置を固定」を試すと、小窓が主画面に戻らないことを確認できます。狭い画面では下部と浮動を比較してください。人による優劣の実測はまだありません。</p></section>
+<section><h2>3. 薄明の吊橋</h2><p>固定したMath-Art作品の主索。中央 x=380 の y は A（0秒）179.914、B（5秒）222.006。差は42.092、単位は作品座標（下向きが正）。実作品から計算した値で、物理測定でもライブ同期でもありません。</p><p><a href="https://github.com/tetsujisugimori-coder/Math-Art-Lab/pull/88">Math-Art 第4次の出典</a></p></section>
+<section><h2>4. 操作版へ</h2><p><code>Scouter-Studio-V6.html</code> をSafariなどのブラウザーで開いてください。チャット内プレビューで操作が反応しない場合は静的版を利用してください。Windowsは別フォルダーにZIPを展開し <code>START-SCOUTER.cmd</code> を実行します。</p><p>最初の順番：配置と警告 → 幕間上映 → 重大警告 → 解除 → 手動再開 → Math-Art A/B。</p></section>
+<section><h2>試験の区分</h2><p>クラウドのNodeとブラウザー試験は物理iPhone・VoiceOver・人による評価の代わりではありません。正式CI、EAM正式受領、長期保全、正式受入は保留です。</p></section></main></html>

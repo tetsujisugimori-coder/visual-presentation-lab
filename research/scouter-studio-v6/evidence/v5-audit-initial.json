@@ -1,0 +1,138 @@
+{
+  "version": "0.5.0-research",
+  "node": "v24.24.0",
+  "pass": 3,
+  "total": 10,
+  "results": [
+    {
+      "name": "P2-01 older priority + wrong scope",
+      "pass": false,
+      "expected": [
+        "c1,q1",
+        "c1,q1",
+        "q1"
+      ],
+      "actual": [
+        "c1",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "P2-02 unresolved warning survives reset",
+      "pass": false,
+      "expected": {
+        "targetId": "audit-A",
+        "generation": 7,
+        "processId": "p1",
+        "seq": -1,
+        "state": "idle",
+        "result": null,
+        "partial": null,
+        "warnings": [
+          {
+            "id": "c1",
+            "level": "critical",
+            "text": "c1",
+            "seq": 0
+          }
+        ],
+        "activeWarning": {
+          "id": "c1",
+          "level": "critical",
+          "text": "c1",
+          "seq": 0
+        }
+      },
+      "actual": {
+        "targetId": "audit-A",
+        "generation": 8,
+        "processId": "p2",
+        "seq": -1,
+        "state": "idle",
+        "result": null,
+        "partial": null,
+        "warnings": [],
+        "activeWarning": null
+      }
+    },
+    {
+      "name": "P2-03 repeated scope preserves duplicate window",
+      "pass": false,
+      "expected": [
+        false,
+        "running"
+      ],
+      "actual": [
+        true,
+        "running"
+      ]
+    },
+    {
+      "name": "newer scope accepted; old scope event rejected",
+      "pass": true,
+      "expected": [
+        8,
+        false,
+        true
+      ],
+      "actual": [
+        8,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "stale generation rejected after newer scope",
+      "pass": false,
+      "expected": [
+        8,
+        false
+      ],
+      "actual": [
+        7,
+        true
+      ]
+    },
+    {
+      "name": "same-level late arrivals FIFO; copies not live",
+      "pass": true,
+      "expected": [
+        "first,late",
+        "late"
+      ],
+      "actual": [
+        "first,late",
+        "late"
+      ]
+    },
+    {
+      "name": "first warning retires ID even after explicit removal",
+      "pass": true,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "P3-02 lock explicit dock (direct/hybrid)",
+      "pass": false,
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "P3-02 locked fallback follows safety (target absent)",
+      "pass": false,
+      "expected": true
+    },
+    {
+      "name": "P3-02 locked fallback follows safety (full blocker)",
+      "pass": false,
+      "expected": true
+    }
+  ]
+}
