@@ -1,0 +1,352 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scouter Studio | VPL</title><style>:root{color-scheme:dark;--field:#101820;--panel:#171f29;--bg:#0b1018;--line:#334358;--text:#f6f6ef;--muted:#b9cad8;--mint:#a2e7cb;--accent:#ffc47a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,-apple-system,sans-serif}header,main,nav,footer{max-width:1100px;margin:auto;padding:1.25rem clamp(.8rem,4vw,2rem)}header{padding-top:2.4rem;background:radial-gradient(ellipse at 86% 30%,#223b41 0%,transparent 58%)}h1{font-size:clamp(3.4rem,11vw,8rem);line-height:.81em;letter-spacing:-.07em;margin:.35em 0 .23em;word-break:break-word}h2{font-size:clamp(1.35rem,3.8vw,2.2rem);line-height:1.2;margin:.12em 0}.eyebrow,.heading small,.mono,.signal{font-family:ui-monospace,monospace;letter-spacing:.04em}.eyebrow span{margin-inline-start:.7rem;color:var(--mint)}.dot{color:var(--accent)}.intro{font-size:clamp(1.2rem,4vw,1.75rem);margin:0}.deck{max-width:50rem}.muted,footer,.heading small{color:var(--muted)}nav{display:flex;gap:.4rem;flex-wrap:wrap;padding-top:.5rem;padding-bottom:.75rem}nav a{font-size:.86rem;background:var(--panel);padding:.35em .65em;border:1px solid var(--line);border-radius:50px;text-decoration:none}
+main{display:grid;gap:.85rem;padding-top:.3rem}.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}section{min-width:0;border:1px solid var(--line);background:var(--panel);padding:clamp(.85rem,3vw,1.35rem);border-radius:1rem;scroll-margin-top:1rem}p{margin:.6em 0}.heading{border-bottom:1px solid var(--line);padding-bottom:.5rem}a{color:var(--mint)}button,select,textarea,input{font:inherit;color:var(--text);background:var(--field);border:1px solid #61748a;border-radius:.5rem;min-height:2.6rem;padding:.35em .6em}button,select{cursor:pointer}button.primary{background:var(--mint);color:#11201b;border-color:var(--mint);font-weight:700}button:disabled{opacity:.48;cursor:default}label,select,textarea{display:block;max-width:100%}label[hidden],[hidden]{display:none!important}textarea{width:100%}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.6rem}.buttons{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}.signal{background:#101f22;color:var(--mint);padding:.4em .6em;border-radius:.4em;border-left:3px solid #77ba9d}.stage{position:relative;overflow:hidden;border:1px solid #485c71;background:repeating-linear-gradient(0deg,transparent 0 21px,#253240 22px 23px),#101821;border-radius:.6rem;min-height:180px}.stage-target{position:relative;z-index:1;margin:.5rem}.tracked{position:absolute;pointer-events:none;z-index:3;border:2px dashed var(--accent);border-radius:5px;box-shadow:0 0 10px #ffae6b55}.stage.pan .stage-target{margin-left:1.9rem}.cover{position:absolute;inset:20% 10% 15%;z-index:4;background:#693e21e8;display:grid;place-items:center;color:white;pointer-events:auto}.fact{border-bottom:1px solid var(--line);padding:.4em 0;overflow-wrap:anywhere}.fact small{display:block;color:var(--muted)}.fact strong{margin-right:.35em}.badge{font-size:.74rem;background:#283545;border-radius:10px;padding:.15em .5em;display:inline-block}.badge[data-kind=inferred],.warn{color:var(--accent)}svg{display:block;max-width:100%;height:auto}pre{max-width:100%;overflow:auto;border:1px solid var(--line);padding:.5em;border-radius:.5em;font-size:.9em}.contract dd{margin:0 0 .55em;color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}footer{font-size:.9rem}summary{cursor:pointer}img{max-width:100%;display:block;height:auto}figcaption{color:var(--muted)}@media(max-width:720px){.dual{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+.vpt [hidden]{display:none!important}.vpt{min-width:0;overflow-wrap:anywhere}.vpt-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.6em}.vpt-controls label{display:flex;flex-direction:column;gap:.22rem;font-size:.9rem}.vpt-controls input,.vpt-controls select{min-width:0;width:100%;font:inherit}.vpt-controls input[type=checkbox]{align-self:start;width:auto}.vpt-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}.vpt-stage{position:relative}.vpt-window{color:#f3faef;background:#172a22;border:1px solid #688678;border-radius:.9rem;padding:.8rem;max-width:100%;width:38rem;box-shadow:0 5px 18px #0003;isolation:isolate}.vpt-window[data-width=small]{width:20rem}.vpt-window[data-width=wide]{width:100%}.vpt-window[data-border=square]{border-radius:0}.vpt-window[data-palette=paper]{color:#182721;background:#f1efdf}.vpt-window[data-palette=plum]{color:#fff1ec;background:#402f47}.vpt-window[data-placement=notice]{box-shadow:none;border:0;border-left:4px solid #6b9e80;width:100%;border-radius:0}.vpt-window[data-placement=notice] svg{display:none}.vpt-window[data-placement=float],.vpt-window[data-placement=bottom]{position:fixed;z-index:20;width:min(30rem,calc(100vw - 1.25rem));max-height:52vh;overflow:auto;bottom:.55rem;right:.6rem}.vpt-window[data-placement=float]{bottom:auto;top:min(16vh,7rem)}.vpt-window[data-width=small]:is([data-placement=float],[data-placement=bottom]){width:min(20rem,calc(100vw - 1.25rem))}.vpt-window[data-width=wide]:is([data-placement=float],[data-placement=bottom]){width:min(38rem,calc(100vw - 1.25rem))}.vpt-window[data-placement=bottom]{right:50%;transform:translateX(50%)}.vpt-title{display:flex;justify-content:space-between;gap:.4rem}.vpt-title button{touch-action:none}.vpt-title button:disabled{opacity:.72}.vpt-screen{margin:.65rem 0 0;padding:1rem;border:1px solid currentColor;overflow:hidden}.vpt-screen>[data-k=headline]{display:block;font-size:clamp(1.5rem,5.5vw,3.5rem);line-height:1.15}.vpt-screen[data-preset=column]{font-family:"Yu Mincho","Hiragino Mincho ProN",serif}.vpt-screen[data-preset=column]>[data-k=headline]{writing-mode:vertical-rl;height:min(13.5rem,32vh);margin-inline-start:auto}.vpt-screen[data-preset=frame]{background:repeating-linear-gradient(0deg,transparent 0 16px,#ffffff19 16px 17px);border-style:dashed}.vpt-screen[data-preset=blocks]>[data-k=headline]{background:#efbe78;color:#222;margin:.45rem 0;padding:.4rem}.vpt-screen svg{width:100%;max-height:4.5rem}.vpt-kicker{font-size:.7rem;letter-spacing:.08em}.vpt canvas{display:block;width:100%;max-width:600px;height:auto;border:1px solid #9caaa0;border-radius:.4rem}.vpt button:focus-visible,.vpt input:focus-visible,.vpt select:focus-visible{outline:3px solid #c37a3a;outline-offset:2px}
+
+.vpt,.vpt * {box-sizing:border-box}
+</style></head><body><noscript><p>操作にはJavaScriptが必要です。静的版 <strong>Scouter-Studio-Static.html</strong> を開いてください。</p></noscript><header id="top"><div class="eyebrow">VISUAL PRESENTATION LAB <span>RESEARCH 01</span></div><h1>Scouter<br>Studio<span class="dot">.</span></h1><p class="intro">目の前のかたちから、背後の構造へ。</p><p class="deck">対象の世代と根拠を追う解析工房。文字・走査・光学レンズは、解析を助ける表示であり、判定を変えません。</p><p class="signal" id="init"><i></i> JavaScript 初期化待ち。操作できない場合は静的版を開いてください。</p></header>
+<nav id="rooms" aria-label="9工房">
+<a href="#room1">01 捕捉</a><a href="#room2">02 走査</a><a href="#room3">03 レンズ</a><a href="#room4">04 HUD</a><a href="#room5">05 解析</a><a href="#room6">06 構造</a><a href="#room7">07 空間</a><a href="#room8">08 共通契約</a><a href="#room9">09 検証</a></nav>
+<main>
+<div class="dual">
+<section id="room1"><div class="heading"><small>01 / ACQUISITION</small><h2>対象を捕まえる</h2></div>
+<p>4分野の自作標本です。対象を変えたままでは旧結果を使いません。通常の操作は対象を捕まえただけでは発火しません。</p>
+<div class="fields"><label>分野<select id="domain" aria-label="分野"><option value="math">数式</option><option value="code">コード</option><option value="ui">UI</option><option value="space">3D・空間</option></select></label><label>対象<select id="target" aria-label="対象"></select></label></div>
+<div class="buttons"><button id="capture" class="primary">捕捉・固定</button><button id="release">解除</button><button id="helper">調べるだけ</button></div>
+<p id="capture-status" class="mono" aria-live="polite">対象未固定</p>
+<div id="stage" class="stage" aria-label="合成の対象表示"><div class="stage-target" id="visual"></div><div class="tracked" id="tracked" hidden aria-hidden="true"></div></div><p id="stage-meta" class="mono"></p></section>
+
+<section id="room5"><div class="heading"><small>05 / ANALYSIS</small><h2>4つの解析方式</h2></div>
+<p>実AIなし、外部送信なし。同じ対象で「取得できた情報」と「解釈」を見比べます。</p>
+<label>方式<select id="mode"><option value="nonAI">非AI｜確定情報を取得</option><option value="ai">模擬AI｜合成の解説</option><option value="hybrid">混合｜確定情報＋模擬AI</option><option value="manual">手動｜記録・注釈</option></select></label>
+<label id="manualfield" hidden>手動メモ<textarea id="manual" maxlength="240" placeholder="標本を見て気づいたこと"></textarea></label>
+<div class="buttons"><button class="primary" id="run" disabled>解析する</button></div>
+<p id="status" class="signal" aria-live="polite">未実行</p><div id="facts"><p class="muted">固定してから解析してください。結果に根拠と種類が付きます。</p></div></section>
+</div>
+<section id="room2"><div class="heading"><small>02 / SCAN</small><h2>走査演出工房</h2></div><p>走査線・視覚状態のサンプルを下の共通演出窓で操作します。実際の解析状態は解析欄。見せ方用のカウントや動きで「処理済み」にはしません。</p><a href="#room4">演出窓へ</a></section>
+<section id="room3"><div class="heading"><small>03 / OPTICS</small><h2>光学レンズ工房</h2></div><p>レンズの倍率と歪みを個別に比較します。読む目的なら、まず歪みゼロで文字と形を追ってみてください。表示標本の調整で原データは変わりません。</p><a href="#room4">レンズ設定を開く</a></section>
+<section id="room4"><div class="heading"><small>04 / THEATER &amp; HUD</small><h2>共通情報演出窓</h2></div><p>通知、固定、フローティング、下部パネルを切り替えます。演出と操作結果は別の状態です。</p><div id="theater"></div></section>
+<div class="dual">
+<section id="room6"><div class="heading"><small>06 / STRUCTURE</small><h2>構造をたどる</h2></div><div id="structure"></div><p>数式の線は解析と同じ評価関数。コードは合成標本の構文・行位置のみを取得し、実行経路の推定と混ぜません。</p><a href="#room1">対象一覧へ</a></section>
+<section id="room7"><div class="heading"><small>07 / SPACE</small><h2>空間を読む</h2></div><label>空間のビュー <select id="space-view"><option value="iso">等角投影</option><option value="plan">平面</option><option value="section">断面</option></select></label><div id="space-scene"></div><p>同一の3D座標を投影して、位置と部材を比べます。概念標本であり、構造の安全性・CAD採用は未検証。</p></section>
+</div>
+<section id="room8"><div class="heading"><small>08 / COMMON ENGINE</small><h2>共通技術工房</h2></div>
+<p>捕捉と演出を分離した試行版。少なくとも異なる2分野で、同じ要求・応答の仕組みを使います。正式SDKではありません。</p>
+<dl class="contract"><dt>対象の同一性</dt><dd>ID・世代・要求ID、座標系と単位を保持。</dd><dt>結果</dt><dd>観測、推定、手動、未取得・不明を混ぜない。根拠を表示。</dd><dt>取消と遅着</dt><dd>特定の要求と現在の対象に結びつかない結果は現在表示に採用しない。</dd></dl>
+<div class="buttons"><button id="download" disabled>現在の結果をJSONで保存</button></div></section>
+<section id="room9"><div class="heading"><small>09 / VERIFICATION</small><h2>故障を起こして調べる</h2></div>
+<p>対象や結果を入れ替えても、古い表示が現在の解析結果にならないかを確認する合成試験です。</p>
+<div class="fields"><label>故障対照<select id="fault"><option value="revise">同じIDのまま世代交換</option><option value="vanish">対象消失</option><option value="delay">古い要求の結果が遅着</option><option value="pan">対象の画面位置を移動</option><option value="scroll">スクロール後の再測定</option><option value="overlap">別要素が上に重なる</option></select></label></div>
+<div class="buttons"><button id="apply-fault">対照を実行</button><button id="reset">標本を元に戻す</button></div>
+<p id="fault-state" role="status">未実行</p><details><summary>評価方法を表示</summary><p>同一性、解析整合、再現性は自動検査と故障対照。可読性、理解、認知負荷は観察指標で、実ユーザー比較は未実施。模擬AIの性能、実AI費用、製品版セキュリティ、物理iPhone/Windowsは未認定。</p></details></section>
+</main><footer><a href="#top">先頭へ戻る</a><span> オフライン研究版 │ 添付を閉じると会話に戻れます。</span></footer>
+<script>/* VPL Scouter draft contract 0.1; offline; no external requests. */
+(function(root){
+'use strict';
+const deep=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.values(o).forEach(deep);Object.freeze(o)}return o};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const samples=deep({
+math:[{id:'arc',rev:1,name:'二次曲線',domain:'math',coeff:[.4,0,1],bounds:[-3,3]},{id:'arc',rev:2,name:'二次曲線',domain:'math',coeff:[.8,-.2,1],bounds:[-3,3]}],
+code:[{id:'code',rev:1,name:'固定教材の関数',domain:'code',source:'function total(x) { const offset = 3; return x + offset; }'}],
+ui:[{id:'open',rev:1,name:'図面を開く',domain:'ui',node:{type:'button',parent:'preview-toolbar',action:'preview',state:'ready',bounds:[12,18,104,40]}},{id:'open',rev:2,name:'図面を開く',domain:'ui',node:{type:'button',parent:'preview-toolbar',action:'compare',state:'ready',bounds:[12,18,104,40]}}],
+space:[{id:'box',rev:1,name:'梁と台座の教材',domain:'space',parts:[{id:'beam',origin:[0,0,1],size:[4,1,1]},{id:'base',origin:[0,0,0],size:[4,1,1]}]}]
+});
+function targets(domain){return samples[domain]||[]}
+function valid(t){
+ if(!t||typeof t.id!=='string'||!t.id.length||!Number.isSafeInteger(t.rev)||t.rev<1||!Object.hasOwn(samples,t.domain))return false;
+ const vector=(x,n)=>Array.isArray(x)&&x.length===n&&Array.from(x).every(Number.isFinite);
+ const isText=x=>typeof x==='string'&&x.length>0&&x.length<=1000;
+ if(t.domain==='math')return vector(t.coeff,3)&&vector(t.bounds,2)&&t.bounds[0]<t.bounds[1];
+ if(t.domain==='code')return isText(t.source);
+ if(t.domain==='ui')return !!t.node&&['type','parent','action','state'].every(k=>isText(t.node[k]))&&vector(t.node.bounds,4)&&t.node.bounds[2]>0&&t.node.bounds[3]>0;
+ return Array.isArray(t.parts)&&t.parts.length===2&&t.parts.every(p=>!!p&&isText(p.id)&&vector(p.origin,3)&&vector(p.size,3)&&p.size.every(v=>v>0))&&t.parts[0].id!==t.parts[1].id;
+}
+function origin(t){return t.domain+'/'+t.id+'@'+t.rev}
+function encode(t){return JSON.stringify(t)}
+function evaluate(t,x){const [a,b,c]=t.coeff;return a*x*x+b*x+c}
+function curve(t,n=41){if(!valid(t)||t.domain!=='math'||!Number.isInteger(n)||n<2||n>1000)throw Error('curve contract');const [a,b]=t.bounds;return Array.from({length:n},(_,i)=>{const x=a+(b-a)*i/(n-1);return {x,y:evaluate(t,x)}})}
+// Lexer/parser intentionally accepts exactly this demonstration grammar, never eval.
+function parseCode(s){
+ const r=/(?:[A-Za-z_]\w*|\d+|[^\s])/g; const ts=[...s.matchAll(r)];
+ const match=/^function ([A-Za-z_]\w*)\(([A-Za-z_]\w*)\) \{ const ([A-Za-z_]\w*) = (\d+); return ([A-Za-z_]\w*) \+ ([A-Za-z_]\w*); \}$/u.exec(s);
+ if(!match||match[2]!==match[5]||match[3]!==match[6]||match[2]===match[3])return null;
+ const [,fn,param,local,literal]=match;
+ return {fn,param,local,literal:Number(literal),sourceOffset:ts[1].index,dependency:[param,local]};
+}
+function inspect(t){
+ if(!valid(t))return [];
+ const src=origin(t), rows=[];
+ const f=(label,value,kind='observed')=>rows.push({label,value:String(value),kind,source:src});
+ if(t.domain==='math'){const[a,b,c]=t.coeff;f('描画式',a+'x² + ('+b+')x + '+c);f('係数',t.coeff.join(' / '));f('定義域',t.bounds.join(' ～ '));f('中点評価',curve(t,3)[1].y);f('座標系','xy・無次元');const prior=targets('math').find(x=>x.id===t.id&&x.rev===t.rev-1);if(prior)f('係数差分 Δa',t.coeff[0]-prior.coeff[0]);}
+ if(t.domain==='code'){const a=parseCode(t.source);if(!a)f('構文','教材文法の外','unavailable');else{f('関数',a.fn);f('入力 / 局所変数',a.param+' / '+a.local);f('return の参照',a.dependency.join(' → '));f('ソース位置','L1:C'+(a.sourceOffset+1));f('実行ログ','未実行','unavailable')}}
+ if(t.domain==='ui'){f('要素・階層',t.node.type+' ← '+t.node.parent);f('座標・寸法',t.node.bounds.join(', ')+' px（教材の設定値）');f('状態・操作',t.node.state+' / '+t.node.action);f('イベント配送','実DOMでは未観測','unavailable')}
+ if(t.domain==='space'){const [a,b]=t.parts;for(const p of t.parts)f(p.id,p.origin.join('/')+' m ／ '+p.size.join('×')+' m');const p=b.origin[2]+b.size[2];f('断面と接続','水平断面 z='+p+' m ／ 面の高さの差 '+(a.origin[2]-p)+' m');f('支持・強度','未検証','unknown')}
+ return rows;
+}
+const modes=Object.freeze(['nonAI','ai','hybrid','manual']);
+let sessionSequence=0;
+function createSession(){
+ let version=0,seq=0,target=null,accepted=null,pending=null,expected=null; const sessionId=++sessionSequence;
+ const status=(s)=>deep({status:s,facts:[]});
+ return Object.freeze({
+ capture(t){version++;pending=null;expected=null;accepted=null;target=valid(t)?deep(clone(t)):null;return target},
+ request(mode,manualText=''){if(!target||!modes.includes(mode)||typeof manualText!=='string'||manualText.length>1000)return null;expected=null;accepted=null;const id='s'+sessionId+'-r'+(++seq);pending=deep({id,requestId:id,version,targetId:target.id,rev:target.rev,domain:target.domain,source:origin(target),fingerprint:encode(target),mode,manualText,target});return pending;},
+ resolve(q){if(!pending||pending!==q)return status('stale');if(expected)return expected;
+ const base=q.mode==='nonAI'||q.mode==='hybrid'?inspect(q.target):[];
+ if(q.mode==='manual') base.push({label:'手動注釈',value:q.manualText||'未入力',kind:q.manualText?'manual':'unavailable',source:q.source});
+ if(q.mode==='ai'||q.mode==='hybrid')base.push({label:'模擬AI・説明候補',value:'構造の変化を示す候補。確定事実ではありません。',kind:'hypothesis',source:'offline-synthetic'});
+ expected=deep({status:'ready',id:q.id+'-result',resultId:q.id+'-result',requestId:q.id,targetId:q.targetId,rev:q.rev,source:q.source,domain:q.domain,mode:q.mode,facts:base});return expected;},
+ accept(r){if(!r||r!==expected||!pending||!target||pending.fingerprint!==encode(target)||pending.version!==version)return status('stale');accepted=r;pending=null;expected=null;return r;},
+ cancel(){pending=null;expected=null;accepted=null;return status('cancelled')},
+ current(){return {target,result:accepted,status:pending?'pending':accepted?'ready':target?'captured':'idle'}}
+ });
+}
+const adapters=Object.freeze({
+ plot(t){return {curve:curve(t),facts:inspect(t),axis:'xy/dimensionless',source:origin(t)}},
+ component(t,element){if(!valid(t)||t.domain!=='ui')throw Error('component contract');const r=element?.getBoundingClientRect?.();return {facts:inspect(t),screen:r?{x:r.x,y:r.y,width:r.width,height:r.height,unit:'CSS px',basis:'DOMRect'}:null,source:origin(t)}}
+});
+root.ScouterEngine=Object.freeze({samples,targets,inspect,curve,createSession,parseCode,adapters,modes,version:'0.1.0-research'});
+})(globalThis);
+
+(() => {
+'use strict';
+window.mountTheater = root => {
+ if (!root || root.dataset.mounted) return;
+ root.dataset.mounted = 'yes'; root.classList.add('vpt');
+ root.innerHTML = `<p>同じ情報を、別の見せ方で。実行・解析はここから開始しません。</p>
+<div class="vpt-controls"><label>窓の形式 <select data-k="placement"><option value="inline">固定パネル</option><option value="notice">通常通知</option><option value="float">フローティング</option><option value="bottom">下部パネル</option></select></label>
+<label>演出 <select data-k="preset"><option value="quiet">静かな表示</option><option value="column">縦組み・明朝</option><option value="frame">計器・引出線</option><option value="blocks">色面・反転</option></select></label>
+<label>文字 <input data-k="copy" type="text" maxlength="30" value="観測面を切り替える"></label>
+<label>配色 <select data-k="palette"><option value="ink">深緑</option><option value="paper">紙色</option><option value="plum">紫紺</option></select></label>
+<label>時間 ms <input data-k="duration" type="range" min="120" max="1600" value="680"><output data-k="durationValue">680</output></label>
+<label>動きの強さ <input data-k="strength" type="range" min="0" max="10" value="3"><output data-k="strengthValue">3</output></label>
+<label>透過度 <input data-k="opacity" type="range" min="55" max="100" value="100"></label>
+<label>窓幅 <select data-k="width"><option value="normal">標準</option><option value="small">小型</option><option value="wide">広い</option></select></label>
+<label>窓枠 <select data-k="border"><option value="round">角丸</option><option value="square">矩形</option></select></label>
+</div><div class="vpt-actions"><button type="button" data-k="play">演出を見る</button><button type="button" data-k="stop">停止</button><button type="button" data-k="fold" aria-expanded="true">折り畳む</button><button type="button" data-k="hide" aria-pressed="false">窓を隠す</button><button type="button" data-k="pin" aria-pressed="false">位置を固定</button></div>
+<p>処理の状態：<strong data-k="source">未取得（この窓から操作なし）</strong><br>演出の状態：<strong data-k="stage" role="status">待機</strong></p>
+<div class="vpt-stage"><div class="vpt-window" data-k="window"><div class="vpt-title"><button type="button" data-k="handle" aria-label="窓を移動。矢印キーでも移動">窓を移動</button><button type="button" data-k="close">閉じる</button></div><div class="vpt-screen" data-k="screen" aria-label="情報演出の標本">
+<div class="vpt-kicker">投影標本 01 / INFORMATION</div><strong data-k="headline">観測面を切り替える</strong><svg role="img" aria-label="同一データのサンプルグラフ" viewBox="0 0 292 58"><path d="M0 54H292M0 12H292" stroke="currentColor" opacity=".25"/><path d="M4 46L47 30 92 35 144 18 193 31 241 19 288 8" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+<small>表示用合成データ · 解析結果ではありません</small></div></div></div>
+<h3>光学の比較</h3><p>実用モードは歪みゼロ。魚眼と周辺圧縮はキャンバスの変形近似です。回転・傾きの厳密な光学計算ではありません。</p>
+<div class="vpt-controls">
+<label>処理 <select data-k="optic"><option value="uniform">均一拡大・歪みゼロ</option><option value="compress">周辺圧縮</option><option value="fish">魚眼近似</option><option value="outline">輪郭強調</option></select></label>
+<label>倍率 <input data-k="zoom" type="range" min="100" max="300" value="175"></label>
+<label>歪み <input data-k="warp" type="range" min="0" max="70" value="30"></label>
+<label>透明度 <input data-k="alpha" type="range" min="15" max="100" value="92"></label>
+<label>形 <select data-k="shape"><option value="circle">円</option><option value="rect">矩形</option><option value="path">自由形状標本</option></select></label>
+<label>サイズ <input data-k="size" type="range" min="45" max="140" value="92"></label>
+<label><input data-k="tracking" type="checkbox"> ポインター追従（未選択＝固定）</label>
+</div><p><button type="button" data-k="left">左にずらす</button> <button type="button" data-k="right">右にずらす</button> <button type="button" data-k="center">中央に戻す</button></p>
+<canvas data-k="canvas" width="600" height="276" role="img" aria-label="拡大と歪みを比較するグリッドと文字列">標本：斜行する観測線、格子、文字列「観測面」</canvas>
+<p data-k="lensStatus">固定 / 歪みゼロ</p>`;
+ const q = key => root.querySelector('[data-k="'+key+'"]');
+ const win=q('window'), screen=q('screen'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let pinned=false, folded=false, visible=true, offset=[0,0], animation=null, serial=0;
+ const stage=text=>{q('stage').textContent=text};
+ function stop(message='停止'){ serial++; animation?.cancel(); animation=null; stage(message); }
+ function position(dX=0,dY=0) {
+  if (!pinned && q('placement').value==='float') {
+   const a=win.getBoundingClientRect();
+   const x = Math.max(4-a.left,Math.min(innerWidth-4-a.right,dX));
+   const y = Math.max(10-a.top,Math.min(innerHeight-10-a.bottom,dY));
+   offset[0]+=x;offset[1]+=y;
+  }
+  win.style.translate=q('placement').value==='float'?offset[0]+'px '+offset[1]+'px':'none';
+ }
+ function apply() {
+  win.dataset.placement=q('placement').value; win.dataset.palette=q('palette').value;
+  win.dataset.width=q('width').value; win.dataset.border=q('border').value; screen.dataset.preset=q('preset').value;
+  win.style.opacity=+q('opacity').value/100;
+  q('headline').textContent=q('copy').value||'（無題）';
+  q('durationValue').value=q('duration').value; q('strengthValue').value=q('strength').value;
+  q('handle').disabled=pinned||q('placement').value!=='float'; position();
+ }
+ for(const name of ['placement','preset','palette','width','border','opacity','copy','duration','strength']) q(name).addEventListener('input',()=>{if(name==='placement') offset=[0,0]; apply()});
+ function visibility(v,ret=false) {visible=v; win.hidden=!v; q('hide').setAttribute('aria-pressed',String(!v)); q('hide').textContent=v?'窓を隠す':'窓を表示';if(!v)stop('非表示');if(ret)q('hide').focus();}
+ root.addEventListener('scouter:state', e => {
+  const d=e.detail;
+  if(d && typeof d.state==='string'){q('source').textContent=d.state.slice(0,100)+(typeof d.label==='string'?' / '+d.label.slice(0,60):'');}
+ });
+ q('hide').onclick=()=>visibility(!visible); q('close').onclick=()=>visibility(false,true);
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&win.contains(document.activeElement))visibility(false,true);});
+ q('pin').onclick=()=>{pinned=!pinned;q('pin').textContent=pinned?'固定を解除':'位置を固定';q('pin').setAttribute('aria-pressed',String(pinned));apply()};
+ q('fold').onclick=()=>{folded=!folded;screen.hidden=folded;q('fold').textContent=folded?'開く':'折り畳む';q('fold').setAttribute('aria-expanded',String(!folded));if(folded)stop('折り畳み')};
+ q('stop').onclick=()=>stop();
+ reduced.addEventListener?.('change',()=>{if(reduced.matches)stop('動き軽減により停止')});
+ q('play').onclick=()=>{
+  visibility(true); if(folded)q('fold').click();
+  stop('表示'); if(reduced.matches||+q('strength').value===0||!screen.animate){stage('動きなし・表示');return;}
+  const token=serial, power=+q('strength').value;
+  animation=screen.animate([{transform:'translateY('+power*2+'px)',opacity:.48},{transform:'none',opacity:1}],{duration:+q('duration').value,easing:'ease-out'});
+  stage('演出中'); animation.finished.then(()=>{if(token===serial)stage('演出終了（処理完了ではない）');}).catch(()=>{});
+ };
+ const handle=q('handle'); let drag=null;
+ handle.addEventListener('pointerdown',e=>{if(handle.disabled||e.button!==0)return;drag=[e.pointerId,e.clientX,e.clientY];handle.setPointerCapture(e.pointerId)});
+ handle.addEventListener('pointermove',e=>{if(!drag||drag[0]!==e.pointerId)return;position(e.clientX-drag[1],e.clientY-drag[2]);drag=[e.pointerId,e.clientX,e.clientY]});
+ for(const event of ['pointerup','pointercancel','lostpointercapture']) handle.addEventListener(event,()=>{drag=null});
+ handle.addEventListener('keydown',e=>{const d={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(d){e.preventDefault();position(...d)}});
+ window.addEventListener('resize',()=>{offset=[0,0];win.style.translate='none'});
+ const c=q('canvas'), ctx=c.getContext('2d'), world=document.createElement('canvas'); world.width=c.width;world.height=c.height;
+ const g=world.getContext('2d'),w=c.width,h=c.height;let x=w/2,y=h/2;
+ g.fillStyle='#ebefe2';g.fillRect(0,0,w,h);g.strokeStyle='#a4baa9';g.lineWidth=1;
+ for(let i=0;i<=w;i+=24){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();}
+ for(let i=0;i<=h;i+=24){g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke();}
+ g.fillStyle='#193b32';g.font='30px system-ui'; g.fillText('観測面 / FIELD',80,110); g.font='21px system-ui';g.fillText('12.5 m    レンズ試験文字',200,163);
+ g.strokeStyle='#765229'; g.lineWidth=4;g.beginPath();g.moveTo(24,200);g.lineTo(552,43);g.stroke();
+ const image=g.getImageData(0,0,w,h).data;
+ function draw(){
+  ctx.drawImage(world,0,0);const zoom=+q('zoom').value/100, r=+q('size').value, mode=q('optic').value, warp=+q('warp').value/100;
+  q('warp').disabled=!['compress','fish'].includes(mode);
+  ctx.save();ctx.beginPath();
+  const form=q('shape').value;
+  if(form==='circle')ctx.arc(x,y,r,0,2*Math.PI);
+  else if(form==='rect')ctx.rect(x-r,y-r*.67,r*2,r*1.34);
+  else{ctx.moveTo(x-r,y-r*.45);ctx.bezierCurveTo(x-r*.6,y-r*1.2,x+r*.6,y-r*.8,x+r,y-r*.25);ctx.bezierCurveTo(x+r*.8,y+r*.9,x-r*.6,y+r*.9,x-r,y+r*.22);ctx.closePath();}
+  ctx.lineWidth=4;ctx.strokeStyle='#135c48';ctx.stroke();ctx.clip();ctx.globalAlpha=+q('alpha').value/100;
+  if(warp>0&&q('warp').disabled===false){
+   const box=document.createElement('canvas');box.width=box.height=r*2;
+   const bc=box.getContext('2d'), tile=bc.createImageData(r*2,r*2);
+   for(let j=0;j<r*2;j++)for(let i=0;i<r*2;i++){
+    const dx=i-r,dy=j-r,dist=Math.min(1,Math.hypot(dx,dy)/r);
+    const f=mode==='fish'?1+warp*dist*dist:1+warp*dist;
+    const sx=Math.max(0,Math.min(w-1,Math.round(x+dx*f/zoom))), sy=Math.max(0,Math.min(h-1,Math.round(y+dy*f/zoom)));
+    const p=(j*r*2+i)*4,s=(sy*w+sx)*4;
+    tile.data[p]=image[s];tile.data[p+1]=image[s+1];tile.data[p+2]=image[s+2];tile.data[p+3]=255;
+   }
+   bc.putImageData(tile,0,0);ctx.drawImage(box,x-r,y-r);
+  } else {
+   if(mode==='outline')ctx.filter='contrast(1.5)';
+   ctx.translate(x,y);ctx.scale(zoom,zoom);ctx.drawImage(world,-x,-y);
+  }
+  ctx.restore();
+  q('lensStatus').textContent=(q('tracking').checked?'追従':'固定')+' / '+zoom.toFixed(2)+' 倍 / '+(q('warp').disabled||!warp?'歪みゼロ':'歪み '+q('warp').value);
+ }
+ for(const k of ['optic','zoom','warp','alpha','shape','size','tracking'])q(k).addEventListener('input',draw);
+ function shift(delta){x=Math.max(35,Math.min(w-35,x+delta));draw();}
+ q('left').onclick=()=>shift(-36);q('right').onclick=()=>shift(36);q('center').onclick=()=>{x=w/2;y=h/2;draw()};
+ c.addEventListener('pointermove',e=>{if(!q('tracking').checked||e.pointerType==='touch')return;const a=c.getBoundingClientRect();x=(e.clientX-a.left)*w/a.width;y=(e.clientY-a.top)*h/a.height;draw()});
+ apply(); draw();
+};
+})();
+
+(() => {
+'use strict';
+const E=window.ScouterEngine, s=E.createSession(), q=id=>document.getElementById(id), stage=q('stage'), visual=q('visual');
+const kinds={observed:'標本の確定属性',hypothesis:'模擬の推定',manual:'手動記録',unavailable:'未取得',unknown:'不明'};
+let selected=null, current=null, last=null, blocked=false, ticket=0, appActions=0;
+const el=(tag,content)=>{const a=document.createElement(tag);if(content!==undefined)a.textContent=content;return a};
+const N='http://www.w3.org/2000/svg';
+const svg=(view,label)=>{const a=document.createElementNS(N,'svg');a.setAttribute('viewBox',view);a.setAttribute('role','img');a.setAttribute('aria-label',label);return a};
+function shape(a,tag,attributes){const x=document.createElementNS(N,tag);for(const [k,v] of Object.entries(attributes))x.setAttribute(k,v);a.append(x);return x}
+function meter(state, text){q('status').textContent=text;q('status').dataset.status=state;q('theater').dispatchEvent(new CustomEvent('scouter:state',{detail:{state,label:text}}))}
+function clear(label){last=null;q('facts').replaceChildren(el('p',label));q('download').disabled=true;meter('idle',label)}
+function coords(){
+ const v=visual.firstElementChild, box=q('tracked');box.hidden=!(current&&v&&!blocked);
+ if (!v) return;
+ const a=v.getBoundingClientRect(), b=stage.getBoundingClientRect();
+ if(!box.hidden) Object.assign(box.style,{left:a.x-b.x+stage.scrollLeft-stage.clientLeft+'px',top:a.y-b.y+stage.scrollTop-stage.clientTop+'px',width:a.width+'px',height:a.height+'px'});
+ q('stage-meta').textContent='表示位置 '+Math.round(a.x)+', '+Math.round(a.y)+' ／ '+Math.round(a.width)+'×'+Math.round(a.height)+' CSS px';
+}
+function paintSpace(t,mode){
+ const a=svg('0 0 380 170','合成3D部材：'+mode);
+ const p=(x,y,z)=>mode==='iso'?[55+x*48+y*28,126+x*8-y*16-z*35]:mode==='section'?[52+x*62,140-z*50]:[52+x*62,135-y*65];
+ for(const [i,c] of [...t.parts].reverse().entries()){
+  const [x,y,z]=c.origin,[w,h,d]=c.size,col=i?'#94daca':'#eaad71';
+  const f=(arr,fill)=>shape(a,'polygon',{points:arr.map(v=>p(...v).join(',')).join(' '),fill,stroke:'#18292d','stroke-width':2});
+  if(mode==='iso'){f([[x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d]],col);f([[x,y,z+d],[x+w,y,z+d],[x+w,y+h,z+d],[x,y+h,z+d]],i?'#d0f6ea':'#ffe5b8');f([[x+w,y,z],[x+w,y+h,z],[x+w,y+h,z+d],[x+w,y,z+d]],col)}
+  else if(mode==='plan'){if(!i)f([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],col);else{const h0=f([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],'none');h0.setAttribute('stroke','#a2e7cb');h0.setAttribute('stroke-dasharray','7 4')}}
+  else f([[x,y+(h/2),z],[x+w,y+(h/2),z],[x+w,y+(h/2),z+d],[x,y+(h/2),z+d]],col)
+ }
+ const title=shape(a,'text',{x:15,y:20,fill:'#edf6f0','font-size':'13'});title.textContent={iso:'3D座標の等角投影',section:'縦断：y = 0.5 m',plan:'平面：2部材が重なる（点線＝上側）'}[mode];
+ return a
+}
+function space(){q('space-scene').replaceChildren(paintSpace(E.samples.space[0],q('space-view').value))}
+function paint(){
+ visual.replaceChildren();
+ const t=selected;
+ if(!t){visual.append(el('p','対象が消失しました'));q('structure').replaceChildren(el('p','対象なし'));coords();return}
+ if(t.domain==='math'){
+  const {curve}=E.adapters.plot(t);
+  const a=svg('0 0 340 155','現在の評価済み二次曲線');
+  const px=x=>25+(x+3)*48,py=y=>137-y*13;
+  shape(a,'path',{d:'M25 137 H313 M169 141 V14',stroke:'#6b7e91',fill:'none'});
+  shape(a,'polyline',{points:curve.map(p=>[px(p.x),py(p.y)].join(',')).join(' '),fill:'none',stroke:'#a2e7cb','stroke-width':3});
+  for(const item of [curve[0],curve[20],curve[40]])shape(a,'circle',{cx:px(item.x),cy:py(item.y),r:4,fill:'#ffc47a'});
+  visual.append(a)
+ }
+ if(t.domain==='code')visual.append(el('pre',t.source));
+ if(t.domain==='ui'){
+  const b=el('button',t.name);b.id='sample-action';b.type='button';b.setAttribute('aria-describedby','sample-events');
+  const x=el('p','実イベント 0件（この標本内のみ）');x.id='sample-events';
+  b.addEventListener('click',()=>{appActions++;x.textContent='実イベント '+appActions+'件（合成UIのクリックのみ）'});
+  visual.append(b,x);appActions=0
+ }
+ if(t.domain==='space')visual.append(paintSpace(t,'iso'));
+ const list=el('ul');for(const r of E.inspect(t).slice(0,5))list.append(el('li',r.label+' ｜ '+r.value));
+ q('structure').replaceChildren(el('p',t.name+'／世代 '+t.rev+'：現在選択中の標本の属性（解析要求前でも参照できます）'),list);
+ coords();
+}
+function show(r){
+ last=r;q('facts').replaceChildren();
+ const key=el('p',r.source+' ｜ '+r.requestId);key.className='mono';q('facts').append(key);
+ for(const row of r.facts){
+  const z=el('div');z.className='fact';const badge=el('span',kinds[row.kind]??row.kind);badge.className='badge';badge.dataset.kind=row.kind==='hypothesis'?'inferred':row.kind;
+  z.append(el('strong',row.label),badge,el('p',row.value),el('small','根拠：'+row.source));q('facts').append(z)
+ }
+ if(selected?.domain==='ui'&&visual.querySelector('button')&&(r.mode==='nonAI'||r.mode==='hybrid')&&!blocked){
+  const x=E.adapters.component(selected,visual.querySelector('button')).screen;
+  q('facts').append(el('p','補足観測（解析時の実DOMRect）：'+[x.x,x.y,x.width,x.height].map(n=>n.toFixed(1)).join(', ')+' CSS px'))
+ }
+ q('download').disabled=false;meter('ready','現在の対象の結果を確認')
+}
+function unfixed(){ticket++;s.capture(null);current=null;q('capture-status').textContent='対象未固定';q('run').disabled=true;clear('未実行');coords()}
+function settle(r,n){
+ const result=s.accept(r);
+ if(n!==ticket){q('fault-state').textContent='遅着結果を破棄：現在の表示は変更していません';return}
+ if(result.status==='ready')show(result);else{clear('古い結果を破棄。対象を捕捉し直してください。');meter('stale','古い結果・取消');}
+}
+function change(){blocked=false;stage.classList.remove('pan');stage.querySelector('.cover')?.remove();selected=E.targets(q('domain').value)[Number(q('target').value)]??null;unfixed();paint()}
+function domain(){
+ q('target').replaceChildren(...E.targets(q('domain').value).map((t,i)=>new Option(t.name+' ｜ 世代 '+t.rev,String(i))));change()
+}
+q('domain').onchange=domain;q('target').onchange=change;q('space-view').onchange=space;
+q('mode').onchange=()=>q('manualfield').hidden=q('mode').value!=='manual';
+q('capture').onclick=()=>{if(!selected||blocked){q('capture-status').textContent='対象なし、または被覆中。固定できません';return}
+ s.capture(selected);current=selected;ticket++;clear('固定済み・未解析');q('run').disabled=false;q('capture-status').textContent='固定 '+current.id+' @'+current.rev;coords()
+};
+q('release').onclick=unfixed;
+q('helper').onclick=()=>q('capture-status').textContent=(selected?selected.name+'の詳細を参照':'対象なし')+'｜通常操作は発行していません';
+q('run').onclick=()=>{const request=s.request(q('mode').value,q('manual').value);if(!request)return;const n=++ticket;last=null;q('download').disabled=true;q('facts').replaceChildren();meter('pending','解析要求を処理中');settle(s.resolve(request),n)};
+q('apply-fault').onclick=()=>{
+ const f=q('fault').value;
+ if(f==='pan'||f==='scroll'){
+  if(f==='pan')stage.classList.toggle('pan');else stage.scrollIntoView({block:'center'});
+  coords();q('fault-state').textContent='画面位置を再測定。対象の版や結果は変更しません。';return;
+ }
+ if(f==='overlap'){
+  const v=stage.querySelector('.cover');
+  if(v){v.remove();blocked=false;coords();q('fault-state').textContent='被覆解除。再捕捉してください。';return;}
+  const x=el('div','別の重なり要素');x.className='cover';stage.append(x);blocked=true;unfixed();q('fault-state').textContent='被覆を再現。元対象の強調と結果を取り消しました。';return
+ }
+ if(f==='vanish'){selected=null;unfixed();paint();q('fault-state').textContent='対象消失。現在の解析結果はありません。';return;}
+ if(f==='delay'){
+  if(!current){q('fault-state').textContent='先に対象を捕捉してください。';return;}
+  const first=s.request('nonAI'), old=s.resolve(first), n=++ticket, next=s.request(q('mode').value,q('manual').value);
+  settle(s.resolve(next),++ticket);
+  setTimeout(()=>settle(old,n),120);q('fault-state').textContent='旧要求・新要求の順序を入れ替える故障を注入';return
+ }
+ if(f==='revise'){
+  if(!selected){q('fault-state').textContent='初期化または再選択してください';return}
+  const arr=E.targets(selected.domain);
+  if(arr.length<2){q('fault-state').textContent='数式またはUIの標本を選ぶと世代差替えを試せます';return}
+  q('target').value=q('target').value==='0'?'1':'0';change();q('fault-state').textContent='同じIDを別世代へ差替え。旧結果を消去、再捕捉が必要です。'
+ }
+};
+q('reset').onclick=()=>{q('domain').value='math';domain();q('fault-state').textContent='標本を初期状態に戻しました'};
+q('download').onclick=()=>{if(!last)return;const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));a.download='scouter-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+window.addEventListener('resize',coords);window.addEventListener('scroll',coords,{passive:true});
+if(window.mountTheater)window.mountTheater(q('theater'));
+domain();space();q('init').textContent='JavaScript 初期化済み ｜ オフライン・外部接続なし';
+})();
+</script></body></html>

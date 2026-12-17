@@ -1,0 +1,16 @@
+const A=require('node:assert/strict');require('./scouter-engine.js');
+const E=ScouterEngine,[a,b]=E.targets('math'),[u,v]=E.targets('ui');
+let n=0;const T=(s,f)=>{f();console.log('PASS',++n,s)},open=t=>{let s=E.createSession();s.capture(t);return s},read=s=>s.resolve(s.request('nonAI'));
+T('curve numeric oracle',()=>E.targets('math').forEach(t=>E.curve(t).forEach(({x,y})=>A.equal(y,t.coeff[0]*x*x+t.coeff[1]*x+t.coeff[2]))));
+T('midpoint identity',()=>A.equal(+E.inspect(b).find(x=>x.label==='中点評価').value,E.curve(b,3)[1].y));
+T('accept and replay denial',()=>{let s=open(a),r=read(s);A.equal(s.accept(r),r);A.equal(s.accept(r).status,'stale')});
+T('generation',()=>{let s=open(u),r=read(s);s.capture(v);A.equal(s.accept(r).status,'stale')});
+T('same identity replacement',()=>{let s=open(u),r=read(s);s.capture({...u,node:{...u.node,action:'other'}});A.equal(s.accept(r).status,'stale')});
+T('forged sources and supersession',()=>{let s=open(u),r=read(s),r2=read(s);A.equal(s.accept(r).status,'stale');A.equal(s.accept({...r2,source:'other'}).status,'stale');A.equal(s.accept(r2),r2)});
+T('cancel and removal',()=>{let s=open(u),r=read(s);s.cancel();A.equal(s.accept(r).status,'stale');s.capture(null);A.equal(s.request('manual'),null)});
+T('session isolation',()=>{let s=open(u),t=open(u);read(t);A.equal(t.accept(read(s)).status,'stale')});
+T('modes and provenance',()=>{let s=open(a);for(let m of E.modes){let f=s.resolve(s.request(m,'test')).facts;A.equal(f.some(x=>x.kind==='hypothesis'),m==='ai'||m==='hybrid');A.equal(f.some(x=>x.kind==='manual'),m==='manual')}});
+T('limited code data, no pretend execution',()=>{let c=E.targets('code')[0];A.equal(E.parseCode(c.source).sourceOffset,9);A.equal(E.parseCode(c.source.replace('x + offset','z + offset')),null)});
+T('adapter render and local measurement distinct',()=>{A.equal(E.adapters.plot(a).curve.length,41);A.equal(E.adapters.component(u,{getBoundingClientRect:()=>({x:7})}).screen.unit,'CSS px')});
+T('space limitation',()=>A(E.inspect(E.targets('space')[0]).some(x=>x.kind==='unknown')));
+T('malformed payload fails closed',()=>{let s=open({...a,coeff:[1,NaN,0]});A.equal(s.request('nonAI'),null);A.deepEqual(E.inspect({...u,node:null}),[])});
