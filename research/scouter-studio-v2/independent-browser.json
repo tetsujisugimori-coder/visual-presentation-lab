@@ -1,0 +1,764 @@
+{
+  "sha256": {
+    "Scouter-Studio-V2.html": "ca03ffc921af44bb2eb6cb9f7806dd389e979c0a1d11624340b2c7898ce90ed2",
+    "Scouter-Studio-V2-Static.html": "f14c69f5c8002a5cea7fdbc988506dd780ade9ec352c5ad4e89e8c031358090d"
+  },
+  "results": [
+    [
+      "Chromium",
+      320,
+      "six placement modes in bounds",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "four style semantic parity",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "roundtrip style restored",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "reduce motion retains same facts",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "normal observation answer accepted",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "mere animation completion rejected",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "trial record stores separate fault and normal",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "Escape and focus return",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "Math deterministic reports same evaluated curve",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "no stale theater result after replacement",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "late result rejected at host",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "UI observation does not invoke target",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "ordinary target activation works",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "space emits mm and section",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "code emits location and known token",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "no JS error",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "no horizontal document spill",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      320,
+      "static without JS substantive",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "six placement modes in bounds",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "four style semantic parity",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "roundtrip style restored",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "reduce motion retains same facts",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "normal observation answer accepted",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "mere animation completion rejected",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "trial record stores separate fault and normal",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "Escape and focus return",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "Math deterministic reports same evaluated curve",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "no stale theater result after replacement",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "late result rejected at host",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "UI observation does not invoke target",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "ordinary target activation works",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "space emits mm and section",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "code emits location and known token",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "no JS error",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "no horizontal document spill",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "static without JS substantive",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "six placement modes in bounds",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "four style semantic parity",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "roundtrip style restored",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "reduce motion retains same facts",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "normal observation answer accepted",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "mere animation completion rejected",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "trial record stores separate fault and normal",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "Escape and focus return",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "Math deterministic reports same evaluated curve",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "no stale theater result after replacement",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "late result rejected at host",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "UI observation does not invoke target",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "ordinary target activation works",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "space emits mm and section",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "code emits location and known token",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "no JS error",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "no horizontal document spill",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "static without JS substantive",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "six placement modes in bounds",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "four style semantic parity",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "roundtrip style restored",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "reduce motion retains same facts",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "normal observation answer accepted",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "mere animation completion rejected",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "trial record stores separate fault and normal",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "Escape and focus return",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "Math deterministic reports same evaluated curve",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "no stale theater result after replacement",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "late result rejected at host",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "UI observation does not invoke target",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "ordinary target activation works",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "space emits mm and section",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "code emits location and known token",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "no JS error",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "no horizontal document spill",
+      "PASS"
+    ],
+    [
+      "WPE",
+      320,
+      "static without JS substantive",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "six placement modes in bounds",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "four style semantic parity",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "roundtrip style restored",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "reduce motion retains same facts",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "normal observation answer accepted",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "mere animation completion rejected",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "trial record stores separate fault and normal",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "Escape and focus return",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "Math deterministic reports same evaluated curve",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "no stale theater result after replacement",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "late result rejected at host",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "UI observation does not invoke target",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "ordinary target activation works",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "space emits mm and section",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "code emits location and known token",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "no JS error",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "no horizontal document spill",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "static without JS substantive",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "six placement modes in bounds",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "four style semantic parity",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "roundtrip style restored",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "invalid JSON refused and state retained",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "reduce motion retains same facts",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "normal observation answer accepted",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "mere animation completion rejected",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "trial record stores separate fault and normal",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "Escape and focus return",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "Math deterministic reports same evaluated curve",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "no stale theater result after replacement",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "late result rejected at host",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "UI observation does not invoke target",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "ordinary target activation works",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "space emits mm and section",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "code emits location and known token",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "no JS error",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "no horizontal document spill",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "static without JS substantive",
+      "PASS"
+    ]
+  ]
+}

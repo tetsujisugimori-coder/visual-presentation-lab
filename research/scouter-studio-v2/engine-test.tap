@@ -1,0 +1,22 @@
+✔ deterministic math boundaries and sample agreement (1.260374ms)
+✔ constant, linear and descending quadratic ranges (1.214175ms)
+✔ invalid math domains (0.528449ms)
+✔ code lexical-only grammar; constrained references and ranges (1.340224ms)
+✔ 3D contact versus overlap, axis slice (0.393144ms)
+✔ positive data is snapshotted and frozen (0.554798ms)
+✔ stale on replacement and explicit reselection of same identity (0.131469ms)
+✔ wrong result target version/generation/domain/unit/coordinate all rejected (0.330719ms)
+✔ late, future, and pre-request evidence rejected (0.255245ms)
+✔ duplicate request and duplicate result ID rejected (0.250688ms)
+✔ cancel, fail, and unknown evidence remain distinct (0.559054ms)
+✔ mock and manual labels cannot be replaced by observed (0.17212ms)
+✔ malformed evidence shape and precision rejected (0.100542ms)
+✔ same target: newer request supersedes old, even before new result commits (0.084758ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.732234
