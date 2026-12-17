@@ -18,7 +18,7 @@ function create(scope,limits={}) {
   const deny=reason=>({ok:false,reason});
   if(stop)return deny(stop);
   if(!scopeOk(e)||e.target!==scope.target||e.process!==scope.process||e.generation!==scope.generation)return deny("foreign-scope");
-  if(!STR(e.id)||!STR(e.warningId)||!STR(e.evidence)||!INT(e.seq))return deny("event-shape");
+  if(!STR(e.id)||!STR(e.warningId)||!STR(e.evidence)||!INT(e.seq)||typeof e.action!=="string")return deny("event-shape");
   if(ids.has(e.id))return deny("duplicate");
   if(e.seq!==journal.length+1)return deny("sequence");
   const old=warnings.get(e.warningId);
@@ -50,7 +50,8 @@ function create(scope,limits={}) {
 }
 function restore(scope,text){
  try{
-  if(typeof text!=="string"||text.length>900000)throw Error();
+  // A full journal can contain 512 events, each with five escaped 200-character fields.
+  if(typeof text!=="string"||text.length>4_000_000)throw Error();
   const {body,checksum}=JSON.parse(text);
   if(typeof body!=="string"||hash(body)!==checksum)throw Error();
   const r=JSON.parse(body);

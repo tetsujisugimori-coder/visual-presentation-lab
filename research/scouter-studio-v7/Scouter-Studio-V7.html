@@ -6,7 +6,7 @@
 <section><h2>試す：警告と幕間</h2><p>上映→①→②→重大の順に押します。最優先を確認→対処→解決候補→別役割で確認→解除。①が戻り②も残ります。幕間は明示的な再生だけで再開します。</p>
 <button id="fresh">新規合成試験を開始</button><button id="play">幕間を再生・再開</button><button id="rewind">演出だけ巻戻す</button><button id="a">警告①</button><button id="b">警告②</button><button id="c">重大警告</button>
 <button id="ack">確認</button><button id="work">対処中</button><button id="propose">解決候補</button><button id="verify">解決確認</button><button id="clear">解除</button><button id="reload">保存を読み直す</button>
-<output id="feedback" aria-live="polite"></output><p id="motion" aria-live="off">幕間：停止</p><p>保存は同じブラウザー・同じファイル等に依存。欠損や破損からは正常再開しません。</p>
+<output id="feedback" aria-live="polite"></output><p id="motion" aria-live="off">幕間：停止</p><p>保存は同じブラウザー・同じファイル等に依存。保存に失敗すると、このページでは警告を保持して安全停止します。ページを開き直すと以前の保存内容が読み込まれることがあります。</p>
 <label>テーマ<select id="theme"><option value="light">明</option><option value="dark">暗</option><option value="contrast">高コントラスト</option></select></label><label><input id="large" type="checkbox">文字200%</label></section>
 <section id="layout"><h2>配置比較（合成）</h2><label>用途 <select id="use"><option>業務警告</option><option>数式・Math-Art</option><option>コード・デバッグ</option><option>3D・CAD</option><option>鑑賞型</option><option>スマートフォン</option></select></label><label>方式 <select id="mode"><option>固定式</option><option>自由移動式</option><option>対象追従式</option><option>下部ドッキング式</option><option>自動回避式</option><option>複合式</option></select></label><label><input id="target" type="checkbox" checked>対象を表示</label><label><input id="lock" type="checkbox">位置固定</label><output id="metric"></output></section>
 <section><h2>演出テンプレート（合成）</h2><p>トラックの複数キーフレームと時間を読み込む実験です。警告・解析・世代は変化しません。</p><label>テンプレートJSON <textarea id="tpl" rows="5">{"version":2,"tracks":[{"name":"幕間","keys":[0,3,5],"easing":"linear"}]}</textarea></label><button id="load">検査・読込み</button><label>シーク <input id="seek" type="range" min="0" max="20"></label><output id="tplres"></output></section>
@@ -32,7 +32,7 @@ function create(scope,limits={}) {
   const deny=reason=>({ok:false,reason});
   if(stop)return deny(stop);
   if(!scopeOk(e)||e.target!==scope.target||e.process!==scope.process||e.generation!==scope.generation)return deny("foreign-scope");
-  if(!STR(e.id)||!STR(e.warningId)||!STR(e.evidence)||!INT(e.seq))return deny("event-shape");
+  if(!STR(e.id)||!STR(e.warningId)||!STR(e.evidence)||!INT(e.seq)||typeof e.action!=="string")return deny("event-shape");
   if(ids.has(e.id))return deny("duplicate");
   if(e.seq!==journal.length+1)return deny("sequence");
   const old=warnings.get(e.warningId);
@@ -64,7 +64,8 @@ function create(scope,limits={}) {
 }
 function restore(scope,text){
  try{
-  if(typeof text!=="string"||text.length>900000)throw Error();
+  // A full journal can contain 512 events, each with five escaped 200-character fields.
+  if(typeof text!=="string"||text.length>4_000_000)throw Error();
   const {body,checksum}=JSON.parse(text);
   if(typeof body!=="string"||hash(body)!==checksum)throw Error();
   const r=JSON.parse(body);
@@ -85,14 +86,38 @@ return {create,restore};
 if(typeof module==="object"&&module.exports)module.exports=ScouterWarningV7;
 </script><script>
 'use strict';
-const $=s=>document.getElementById(s),scope={target:'scouter-lab',process:'owner-demo',generation:7},key='scouter-v7-warning-lab',names={a:'警告①',b:'警告②',c:'重大警告'},states={unacknowledged:'未確認',acknowledged:'確認済み（未解決）',responding:'対処中',candidate:'解決候補',verified:'解決確認済み（未解除）'},roles={ack:'observer',work:'operator',propose:'operator',verify:'verifier',clear:'supervisor'};let motion=false,engine,announced='';
+const $=s=>document.getElementById(s),scope={target:'scouter-lab',process:'owner-demo',generation:7},key='scouter-v7-warning-lab',names={a:'警告①',b:'警告②',c:'重大警告'},states={unacknowledged:'未確認',acknowledged:'確認済み（未解決）',responding:'対処中',candidate:'解決候補',verified:'解決確認済み（未解除）'},roles={ack:'observer',work:'operator',propose:'operator',verify:'verifier',clear:'supervisor'};let motion=false,engine,announced='',saveFailed=false;
 function restore(){let value=null;try{value=localStorage.getItem(key)}catch{}engine=ScouterWarningV7.restore(scope,value);motion=false;}
-function save(){try{localStorage.setItem(key,engine.dump());return true}catch{engine.lock('persistence-uncertain');return false}}
+function save(candidate=engine){
+  try{localStorage.setItem(key,candidate.dump())}
+  catch{saveFailed=true;engine.lock('persistence-uncertain');return false}
+  saveFailed=false;
+  return true;
+}
 function render(){const v=engine.view();if(v.stop||v.active.some(x=>x.severity==='critical'))motion=false; const critical=v.stop?'安全停止：保存状態または警告枠を確認してください。':v.top?.severity==='critical'?names[v.top.warningId]+'：対応が必要です。':'';if(critical!==announced){$('alarm').textContent=critical;announced=critical}
 $('rail').dataset.critical=Boolean(critical);$('info').textContent=v.top?'最優先：'+names[v.top.warningId]+'、'+states[v.top.state]:'未解除警告なし（安全停止時は状態未確定）';$('list').replaceChildren(...v.active.map(x=>{const n=document.createElement('li');n.textContent=names[x.warningId]+'：'+states[x.state];return n}));$('history').textContent='解除履歴：'+v.history.map(x=>names[x.warningId]).join('、');$('motion').textContent=motion?'幕間：静かな曲線（動き軽減では静止）':'幕間：停止';$('motion').dataset.playing=motion;}
-function emit(action,id,severity){const v=engine.view();if(!id){$('feedback').textContent='対象がありません';return}const r=engine.apply({...scope,id:'e'+v.next,seq:v.next,warningId:id,role:roles[action]||'source',evidence:'synthetic:'+action,action,severity});const persisted=save();$('feedback').textContent=!persisted?'保存できません。安全停止。':r.ok?'合成操作を記録しました':'拒否：'+r.reason;render()}
-$('fresh').onclick=()=>{if(!engine.view().stop&&engine.view().active.length){$('feedback').textContent='未解除警告があるため、新規開始できません。';return}if(engine.view().stop&&!confirm('旧データを回復する操作ではありません。新規の合成試験を開始しますか？'))return;engine=ScouterWarningV7.create(scope);motion=false;save();render()};
-$('reload').onclick=()=>{restore();render()};$('play').onclick=()=>{const v=engine.view();if(v.stop||v.active.length){$('feedback').textContent='未解除警告または安全停止のため再開しません。';return}motion=true;render()};$('rewind').onclick=()=>{motion=false;render()};['a','b','c'].forEach(k=>$(k).onclick=()=>emit('raise',k,k==='c'?'critical':'normal'));Object.keys(roles).forEach(k=>$(k).onclick=()=>emit(k,engine.view().top?.warningId));
+function emit(action,id,severity){if(saveFailed){$('feedback').textContent='保存失敗のため安全停止中です。';return}const v=engine.view();if(!id){$('feedback').textContent='対象がありません';return}const r=engine.apply({...scope,id:'e'+v.next,seq:v.next,warningId:id,role:roles[action]||'source',evidence:'synthetic:'+action,action,severity});const persisted=save();$('feedback').textContent=!persisted?'保存できません。安全停止。':r.ok?'合成操作を記録しました':'拒否：'+r.reason;render()}
+$('fresh').onclick=()=>{
+  const v=engine.view();
+  if(!v.stop&&v.active.length){$('feedback').textContent='未解除警告があるため、新規開始できません。';return}
+  if(v.stop&&!confirm('新規の合成試験を開始しますか？ 現在の警告は試験の初期化により消去されます。'))return;
+  const candidate=ScouterWarningV7.create(scope);
+  if(save(candidate)){
+    engine=candidate;
+    $('feedback').textContent='新規の合成試験を開始しました。';
+  }else{
+    $('feedback').textContent='保存できません。安全停止。';
+  }
+  motion=false;
+  render();
+};
+$('reload').onclick=()=>{
+  if(saveFailed){
+    $('feedback').textContent='保存失敗のため、保存済みの状態を読み直せません。';
+    return;
+  }
+  restore();render();
+};$('play').onclick=()=>{const v=engine.view();if(v.stop||v.active.length){$('feedback').textContent='未解除警告または安全停止のため再開しません。';return}motion=true;render()};$('rewind').onclick=()=>{motion=false;render()};['a','b','c'].forEach(k=>$(k).onclick=()=>emit('raise',k,k==='c'?'critical':'normal'));Object.keys(roles).forEach(k=>$(k).onclick=()=>emit(k,engine.view().top?.warningId));
 $('theme').onchange=e=>document.documentElement.dataset.theme=e.target.value;$('large').onchange=e=>document.documentElement.dataset.large=e.target.checked;
 let locationIndex=0, moves=0;function layout(){const i=$('mode').selectedIndex,dock=i===3||(!$('target').checked&&[2,4,5].includes(i)),next=dock?3:$('lock').checked?locationIndex:i;if(next!==locationIndex)moves++;locationIndex=next;$('metric').textContent='合成矩形の例：配置 '+next+' ／'+(dock?'下部に退避':'選択基準を使用')+' ／遮蔽・負担は実機で未測定 ／位置変更 '+moves+'回';}['use','mode','target','lock'].forEach(k=>$(k).onchange=layout);
 $('load').onclick=()=>{const before=engine.dump();try{const s=JSON.parse($('tpl').value);if(!s||!Array.isArray(s.tracks)||![1,2].includes(s.version)||s.tracks.length>8)throw Error();const x=s.tracks.map(t=>{const keys=s.version===1?t.times:t.keys;if(typeof t.name!=='string'||!Array.isArray(keys)||!keys.length||keys.length>30||!keys.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=20&&(!i||keys[i-1]<n)))throw Error();return {name:t.name.slice(0,60),keys,easing:['linear','ease-in','ease-out'].includes(t.easing)?t.easing:'linear'}});$('tpl').value=JSON.stringify({version:2,tracks:x},null,2);$('tplres').textContent='読込み済：'+x.length+'トラック／警告原票不変 '+(before===engine.dump())}catch{$('tplres').textContent='不正なテンプレート。読込みなし。'}};$('seek').oninput=e=>$('tplres').textContent='演出時間のみ：'+e.target.value+'秒';

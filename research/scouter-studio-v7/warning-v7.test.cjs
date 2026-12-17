@@ -11,3 +11,30 @@ test('persistence replays accepted journal without erasing acknowledged warning'
 test('bad input, foreign scope, missing or altered snapshot fail closed',()=>{const [w,f]=fixtures();f('raise','a','source',{severity:'critical'});for(const s of [null,'{',w.dump().replace('critical','normal'),w.dump().slice(0,-3)])a.equal(restore(scope,s).view().stop,'persistence-uncertain');a.equal(restore({...scope,generation:8},w.dump()).view().stop,'persistence-uncertain');});
 test('fresh process actually reconstructs state',()=>{const [w,f]=fixtures();f('raise','a','source',{severity:'critical'});const {stdout,status}=require('node:child_process').spawnSync(process.execPath,['-e','process.stdout.write(JSON.stringify(require("./warning-v7.cjs").restore(JSON.parse(process.argv[1]),process.argv[2]).view()))',JSON.stringify(scope),w.dump()],{encoding:'utf8'});a.equal(status,0);a.deepEqual(JSON.parse(stdout),w.view());});
 test('journal exhaustion cannot silently resume',()=>{const [w,f]=fixtures({journal:1});f('raise','a','source',{severity:'normal'});a.equal(f('ack','a','observer').reason,'journal-capacity');a.equal(restore(scope,w.dump()).view().stop,'journal-capacity');});
+
+test('a full journal with maximum-length escaped fields can be restored', () => {
+  const fill = '\u0000'.repeat(200);
+  const scope = { target: fill, process: fill, generation: 7 };
+  const w = create(scope);
+  const steps = [['raise', 'source'], ['ack', 'observer'], ['work', 'operator'], ['propose', 'operator']];
+  for (let warning = 0; warning < 128; warning++) {
+    for (const [action, role] of steps) {
+      const seq = w.view().next;
+      const id = String(seq).padStart(200, '\u0000');
+      const warningId = String(warning).padStart(200, '\u0000');
+      const result = w.apply({ ...scope, seq, id, warningId, action, role, evidence: fill, severity: 'normal' });
+      a.equal(result.ok, true, result.reason);
+    }
+  }
+  a.equal(w.view().next, 513);
+  a.deepEqual(restore(scope, w.dump()).view(), w.view());
+});
+
+test('an object that coerces to a known action cannot enter the journal', () => {
+  const [w, emit] = fixtures();
+  emit('raise', 'a', 'source', { severity: 'critical' });
+  const before = w.dump();
+  const result = emit({ toString: () => 'ack' }, 'a', 'observer');
+  a.equal(result.reason, 'event-shape');
+  a.equal(w.dump(), before);
+});
