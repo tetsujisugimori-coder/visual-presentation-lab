@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "style": "静かな表示",
+  "place": "固定",
+  "color": "#1a5360",
+  "pad": 16,
+  "alpha": 1,
+  "speed": 1,
+  "reduce": false,
+  "cues": [
+    {
+      "kind": "対象捕捉",
+      "start": 0,
+      "end": 2
+    },
+    {
+      "kind": "走査",
+      "start": 1,
+      "end": 3
+    },
+    {
+      "kind": "文字・数値",
+      "start": 2,
+      "end": 4
+    },
+    {
+      "kind": "拡大・縮小",
+      "start": 3,
+      "end": 5
+    },
+    {
+      "kind": "色変化",
+      "start": 4,
+      "end": 6
+    },
+    {
+      "kind": "フェード",
+      "start": 5,
+      "end": 7
+    },
+    {
+      "kind": "図形・HUD",
+      "start": 6,
+      "end": 8
+    },
+    {
+      "kind": "強調表示",
+      "start": 7,
+      "end": 9
+    },
+    {
+      "kind": "場面転換",
+      "start": 8,
+      "end": 10
+    },
+    {
+      "kind": "表示終了",
+      "start": 9,
+      "end": 11
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scouter Studio V3</title><style>*{box-sizing:border-box}#v2-theater :is(input,select,textarea){max-width:100%;min-width:0}html{scroll-padding-top:1rem}body{background:#101925;color:#edf3f6;font:16px/1.65 system-ui,sans-serif;margin:0}main{max-width:1040px;margin:auto;padding:20px}header,section{background:#172435;border:1px solid #435671;border-radius:16px;margin:0 0 18px;padding:clamp(14px,3vw,28px);min-width:0}h1,h2,h3{line-height:1.25}h1{font-size:clamp(30px,6vw,50px);margin:.3em 0}a{color:#94f0de}nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}nav a,.tag{border:1px solid #4e6784;padding:5px 10px;border-radius:999px;text-decoration:none}button,input,select,textarea{font:inherit;max-width:100%;padding:6px;border-radius:7px}button{cursor:pointer}label{display:inline-block;margin:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffbf63;outline-offset:2px}code,pre{white-space:pre-wrap;overflow-wrap:anywhere}svg,canvas{display:block;max-width:100%;height:auto;background:#0b1520;border-radius:12px}ul{padding-left:1.3em}.actions{display:flex;gap:.4em;flex-wrap:wrap}.muted{color:#b2c4d4}.score{font-size:1.5rem}textarea{width:100%}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #536881;padding:7px;text-align:left;vertical-align:top}</style><main><header><span class="tag">研究用 / オフライン</span><h1>Scouter Studio <sup>V3</sup></h1><p>同じ情報を違う演出で読む。演出が終わっても、証拠や解析の状態は変わりません。</p><p id="boot" role="status">初期化前。操作できない場合は静的版へ。</p><noscript>JavaScript無効：静的版をお使いください。</noscript><a href="Scouter-Studio-V3-Static.html">静的版を開く（同梱時）</a></header><nav aria-label="9工房"><a href="#r1">1 対象捕捉</a><a href="#r2">2 走査演出</a><a href="#r3">3 光学レンズ</a><a href="#r4">4 HUD</a><a href="#r5">5 解析エンジン</a><a href="#r6">6 構造可視化</a><a href="#r7">7 空間スカウター</a><a href="#r8">8 共通技術</a><a href="#r9">9 評価・検証</a></nav><section id="r1"><h2>1｜対象捕捉工房</h2><p>標本の世代を固定して解析します。差替え後の旧応答は失敗対照です。</p><div class="actions"><button id="capture">標本を捕捉</button><button id="swap">同じIDの新世代に差替え</button><button id="lose">対象を消失</button><button id="late">旧応答を受信</button></div><p id="capture-status" role="status">未選択</p></section><section id="r2"><h2>2｜走査演出工房</h2><p>共通演出窓の独立部品。ここだけでも操作できます。内容は合成標本で、演出の再生と解析結果は別です。</p><section id="v2-theater"><h2>共通情報演出窓</h2><p>解析なしで使う表示部品。標本は合成です。「演出終了」は証拠の確認を意味しません。</p>
+<label>表示形式 <select id="tw-place"><option value="panel">固定パネル</option><option value="notice">通常通知</option><option value="float">浮動窓</option><option value="bottom">下部パネル</option><option value="hud">HUD</option><option value="lens">レンズ型</option></select></label>
+<button id="tw-open">開く</button>
+<div id="tw-shell" class="tw-panel" tabindex="-1">
+<button id="tw-fold" aria-expanded="true" aria-controls="tw-card">折り畳む</button> <button id="tw-stop">演出停止</button> <button id="tw-close">閉じる</button>
+<div id="tw-card"><strong id="tw-head">観測値</strong><p id="tw-facts"></p><p id="tw-playstate" role="status">演出停止中</p></div></div>
+<h3>方式比較・テンプレート</h3>
+<label>方式 <select id="tw-style"><option value="A">A：静かな表示</option><option value="B">B：縦組み・明朝</option><option value="C">C：HUD</option><option value="D">D：色面・反転</option></select></label>
+<label>文字サイズ <input id="tw-size" type="range" min="16" max="32" value="20"></label>
+<label>余白 <input id="tw-pad" type="range" min="8" max="28" value="16"></label>
+<label>窓幅 <input id="tw-width" type="range" min="240" max="720" value="480"></label>
+<label>透過度 <input id="tw-alpha" type="range" min="65" max="100" value="100"></label>
+<label>演出時間ms <input id="tw-ms" type="number" min="0" max="1800" value="0"></label>
+<label>浮動位置 <select id="tw-side"><option value="end">右</option><option value="start">左</option></select></label>
+<button id="tw-play">演出を再生</button><button id="tw-export">設定を書き出す</button><button id="tw-import">設定を読み戻す</button><button id="tw-reset">初期設定</button>
+<label>設定JSON <textarea id="tw-json" rows="4" cols="24"></textarea></label><output id="tw-template-status" role="status"></output>
+<div hidden aria-hidden="true"><h3>読み取り比較（参加者用）</h3>
+<p>時間は標本表示後から最初の回答まで。参加者試験の結果は未取得です。端末・順序・拡大率を揃えて比較してください。</p>
+<label>順序 <select id="tw-order"><option value="0">A-25 → B-52</option><option value="1">B-25 → A-52</option><option value="2">A-52 → B-25</option><option value="3">B-52 → A-25</option></select></label>
+<button id="tw-start">次の課題</button><button id="tw-fault">故障対照：演出終了</button>
+<form id="tw-form"><label>値と単位 <input id="tw-answer"></label><label>根拠の図 <input id="tw-figure"></label>
+<label>状態 <select id="tw-kind"><option value="">選択</option><option>観測</option><option>推定</option><option>合成</option></select></label>
+<label>読みやすさ・没入・印象・適合性（任意） <input id="tw-opinion" maxlength="200"></label>
+<button>採点</button></form>
+<p id="tw-score" role="status"></p><button id="tw-save-results">試験JSON出力</button><label>試験JSON <textarea id="tw-results" readonly rows="4" cols="24"></textarea></label>
+</div></section>
+<style>
+#v2-theater label{display:inline-flex;flex-wrap:wrap;gap:.3rem;margin:.25rem;max-width:100%;align-items:center}
+#tw-shell{box-sizing:border-box;width:min(100%,var(--tw-width,480px));max-height:42vh;overflow:auto;background:#fff;color:#15283b;border:2px solid #36546a;border-radius:.65rem;padding:8px;z-index:3}
+#tw-shell[hidden],#tw-card[hidden]{display:none}
+#tw-shell.tw-float,#tw-shell.tw-bottom,#tw-shell.tw-hud,#tw-shell.tw-lens{position:fixed;bottom:1rem;right:1rem;width:min(calc(100vw - 2rem),var(--tw-width,480px))}
+#tw-shell.tw-float.tw-start{left:1rem;right:auto}#tw-shell.tw-bottom{left:50%;right:auto;transform:translateX(-50%)}
+#tw-shell.tw-notice{border-inline-start-width:10px}#tw-shell.tw-hud{border-style:dashed}#tw-shell.tw-lens{border-radius:1.8rem}
+#tw-card{padding:var(--tw-pad,16px);font-size:var(--tw-size,20px);background:rgb(233 242 248 / var(--tw-alpha,1));border-radius:.4rem}
+#tw-card[data-style=B]{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;display:flex;gap:1rem;align-items:start;flex-wrap:wrap}
+#tw-card[data-style=B] strong{writing-mode:vertical-rl;min-height:4em}#tw-card[data-style=C]{background:#102e36;color:#acfafa;border:2px dashed currentColor}#tw-card[data-style=D]{background:#701735;color:white}
+#tw-facts{white-space:pre-line}#tw-playstate{font-size:.85rem;margin-block:.2rem}
+</style>
+</section><section id="timeline-v3"><h3>演出タイムライン</h3><p>時刻は秒。重なった演出は同時に表示します。実処理欄は再生から独立した合成標本です。</p><label>配置 <select id="tl-place"><option>固定</option><option>通知</option><option>浮動</option><option>下部</option><option>HUD</option><option>レンズ</option></select></label><label>様式 <select id="tl-style"><option>静かな表示</option><option>縦組み・明朝</option><option>HUD</option><option>色面</option></select></label><label>色 <input id="tl-color" type="color"></label><label>余白 <input id="tl-pad" type="number" min="4" max="36"></label><label>透明度 <input id="tl-alpha" type="number" min=".5" max="1" step=".1"></label><label>速度 <input id="tl-speed" type="number" min=".25" max="3" step=".25"></label><label><input type="checkbox" id="tl-reduce">動き軽減</label><div class="cue-scale" aria-hidden="true"><span>0秒</span><span>3秒</span><span>6秒</span><span>9秒</span><span>12秒</span></div><div id="tl-rows"></div><div tabindex="0" id="tl-stage" aria-label="演出プレビュー"></div><p id="tl-time"></p><label>再生位置 <input type="range" id="tl-seek" min="0" max="12" value="0" step=".05"></label><div class="actions"><button id="tl-play">再生</button><button id="tl-pause">一時停止</button><button id="tl-back">巻戻し</button><button id="tl-reset">演出初期化</button><button id="tl-hide">演出を折り畳む／表示</button></div><p id="tl-truth" role="status"></p><label>故障対照 <select id="tl-case"><option value="finish">解析未完のまま演出終了</option><option value="stale">差替え後の旧結果</option><option value="fail">演出中に解析失敗</option><option value="absent">演出中に対象消失</option><option value="pause">停止中に処理完了</option><option value="reduce">動き軽減でも根拠表示</option><option value="back">巻戻しで処理を戻さない</option></select></label><button id="tl-fault">故障対照を実行</button><p id="tl-log" role="status"></p><label for="tl-json">演出テンプレート JSON（手元に保存・貼付）</label><textarea id="tl-json" rows="5"></textarea><div class="actions"><button id="tl-export">JSONを書き出す</button><button id="tl-import">JSONを読み込む</button></div><p id="tl-status" role="status"></p></section>
+
+<style>
+#timeline-v3{border-color:#52777d}
+#tl-rows{display:grid;gap:.35em}
+#tl-rows>div{padding:.4em .55em;border-bottom:1px solid #496072}
+#tl-rows strong{display:inline-block;min-width:8em}
+#tl-rows input{width:5em}
+.cue-scale{display:flex;justify-content:space-between;color:#acf0e5}
+.cue-strip{display:block;height:.45rem;margin:.2em 0 .4em;border-radius:6px;position:relative;background:repeating-linear-gradient(90deg,#233f54 0,#233f54 calc(25% - 1px),#719bac calc(25% - 1px),#719bac 25%)}
+.cue-strip i{position:absolute;height:100%;border-radius:6px;background:#89e7ce}
+#tl-stage[data-capture=true]{outline:2px solid #e8bd7f;outline-offset:-6px}
+#tl-stage[data-cut=true]{box-shadow:inset 0 -.45em #f0ca8a!important}
+#tl-stage[data-hud=true]{background-image:repeating-linear-gradient(90deg,transparent 0 28px,#90bfd744 29px 30px)!important;font-variant-numeric:tabular-nums}
+#tl-stage[data-exit=true]{border-radius:0;font-style:italic}
+</style>
+<section id="r3"><h2>3｜光学レンズ工房</h2><p>零歪みが初期値。倍率・歪みは独立。光学の実物再現ではなく、格子のサンプル変換です。</p><label>倍率 <input id="lens-zoom" type="range" min="1" max="3" value="1.5" step=".1"></label><label>歪み <input id="lens-warp" type="range" min="-1" max="1" value="0" step=".1"></label><label><input id="lens-edge" type="checkbox">輪郭強調</label><label><input id="lens-lock" type="checkbox">座標固定</label><canvas id="lens" width="420" height="230" tabindex="0" aria-label="比較用の格子。矢印キーで中心を移動"></canvas><p id="lens-data"></p></section><section id="r4"><h2>4｜HUD工房</h2><p>別ホスト：状態を直接演出窓へ渡します。解析エンジンは使いません。</p><button id="notify">取得待ちの通知を出す</button><p>通知元：合成ホスト。緊急時の平文代替はこの欄にも出ます。</p><p id="urgent" role="status"></p></section><section id="r5"><h2>5｜解析エンジン工房</h2><p>観測・算出・推定・手動を区別します。モードごとの人工知能の実性能は未計測です。</p><label>専門アダプター <select id="domain"><option value="math">数式</option><option value="code">コード</option><option value="ui">UI</option><option value="space">3D</option></select></label><label>方式 <select id="mode"><option value="deterministic">非AI</option><option value="mock">模擬AI</option><option value="mixed">混合</option><option value="manual">手動</option></select></label><label>手動注記 <input id="annotation" maxlength="120"></label><button id="run">解析だけ実行</button><button id="expose">根拠の概要を窓に送る</button><p id="analysis-status" role="status">未解析</p><details open><summary>根拠とデータ</summary><pre id="result"></pre></details></section><section id="r6"><h2>6｜構造可視化工房</h2><h3>二次式と教材コード</h3><label>係数 a <input id="coef" type="range" min="-3" max="3" step=".5" value="1"></label><svg id="graph" viewBox="0 0 420 170" role="img" aria-label="解析点列によるグラフ"></svg><p>表示と解析は同じ点列。教材コードは解析のみで実行しません。</p><pre id="sample-code"></pre><h3>UI標本</h3><button id="real-action">この標本だけで通常操作</button> <output id="counter">0</output><p>「解析だけ実行」はこのボタンを押しません。</p></section><section id="r7"><h2>7｜空間スカウター工房</h2><p>支柱と横材の合成標本。断面と接触は形状情報であり、支持・耐力を保証しません。</p><label>断面高さ mm <input id="section-z" type="range" min="0" max="85" value="60"></label><label>部材 <select id="part"><option value="pillar">柱</option><option value="beam">梁</option></select></label><svg id="space" viewBox="0 0 420 210" role="img" aria-label="合成部材の投影と断面"></svg><p id="section-data"></p></section><section id="r8"><h2>8｜共通技術工房</h2><p>ホスト → 捕捉 → 解析 → 根拠記録 → 窓 → テーマ。表示部品は根拠を変更せず、解析部品はDOM描画を要求しません。UIアダプターだけがホストの要素を観測します。</p><pre>契約 0.2：ID／版／世代／座標系／単位 → 要求 → 結果・鮮度・根拠 → 表示または記録</pre></section><section id="r9"><h2>9｜評価・検証工房</h2><p>読み取り課題と用途別の試行票はこちらです。人による理解速度・記憶・没入は未測定です。単発の本人試験は形成的評価であり、優劣や一般化の根拠にはなりません。</p><div id="v3eval">
+<h3>同じ情報をどう読み取るか</h3>
+<p>合成カード。静かな表示と明朝縦組みを比較します。得点と回答時間は別記録です。</p>
+<label>提示順 <select id="ev-order"><option>順序1</option><option>順序2</option><option>順序3</option><option>順序4</option></select></label>
+<label>比較条件 <select id="ev-mode"><option>複合様式 A/B</option><option>単一要因：見出し方向</option></select></label>
+<button id="ev-start">次の課題</button><button id="ev-skip" disabled>中断して記録</button>
+<article id="ev-card" tabindex="-1" style="display:grid;grid-template-columns:4em 1fr;min-height:9em;gap:1em"><strong id="ev-title">準備</strong><p id="ev-facts">開始後に表示されます</p></article>
+<form id="ev-form" hidden>
+<label>値と単位 <input id="ev-value" required autocomplete="off"></label>
+<label>出典 <input id="ev-source" required autocomplete="off"></label>
+<label>状態 <select id="ev-state" required><option value="">選択</option><option>観測</option><option>推定</option></select></label>
+<button>回答を記録</button></form>
+<p role="status" id="ev-status">未開始</p>
+<label>美的魅力 <select id="ev-beauty"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>没入感 <select id="ev-imm"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>認知負荷 <select id="ev-load"><option value="">未回答</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button id="ev-feel" disabled>回答後の感想を記録</button><button id="ev-export">試行JSONを出力</button>
+<textarea id="ev-out" rows="4" readonly aria-label="試行JSON"></textarea>
+<h3>用途別の重要度</h3><p>優先度は仮説です。重大な正確性・安全性の問題は他項目で相殺しません。</p>
+<label>用途 <select id="ev-use"></select></label><label><input type="checkbox" id="ev-defect">重大な欠陥を仮定</label>
+<div id="ev-axes"></div><output id="ev-prior"></output>
+</div>
+</section></main><script>(function(root){
+"use strict";
+const freeze=v=>{if(v&&typeof v==="object"){for(const x of Object.values(v))freeze(x);Object.freeze(v)}return v};
+const json=v=>JSON.parse(JSON.stringify(v));
+const domains=["math","code","ui","space"], modes=["deterministic","mock","mixed","manual"], provenance=["observed","computed","inferred","manual","unknown"];
+const str=v=>typeof v==="string"&&v.trim().length>0&&v.length<1000;
+const safe=(v,depth=0)=>depth<9&&(v===null||typeof v==="boolean"||typeof v==="string"&&v.length<50000||Number.isFinite(v)||Array.isArray(v)&&v.length<=500&&v.every(x=>safe(x,depth+1))||(Object.getPrototypeOf(v??false)===Object.prototype&&Object.keys(v).every(k=>!["__proto__","prototype","constructor"].includes(k)&&safe(v[k],depth+1))));
+const target=v=>{if(!v||![v.id,v.version,v.units,v.coordinateSystem].every(str)||!Number.isSafeInteger(v.generation)||v.generation<0||!domains.includes(v.domain))throw Error("TARGET_INVALID");return freeze({id:v.id,version:v.version,generation:v.generation,domain:v.domain,units:v.units,coordinateSystem:v.coordinateSystem})};
+function create({clock=Date.now,maxAgeMs=30000}={}){
+ if(!(Number.isFinite(maxAgeMs)&&maxAgeMs>0))throw Error("OPTIONS_INVALID");
+ let selected=null,epoch=0,seq=0,last=null;
+ const active=new Map(),used=new Set();
+ function select(t){selected=target(t);epoch++;active.clear();used.clear();last=null;return selected}
+ function request(mode){if(!selected)throw Error("NO_SELECTION");if(!modes.includes(mode))throw Error("MODE_INVALID");const r=freeze({api:"0.2",id:"request-"+ ++seq,selected,epoch,mode,sequence:seq,issuedAt:clock()});active.clear();last=null;active.set(r.id,r);return r}
+ function check(r){return r?.epoch!==epoch?"STALE_TARGET":used.has(r.id)?"DUPLICATE_REQUEST":r.sequence<seq?"SUPERSEDED_REQUEST":active.get(r.id)!==r?"REQUEST_UNKNOWN":null}
+ function reject(reason){return {ok:false,reason}}
+ function finish(r,status,body){active.delete(r.id);used.add(r.id);last=freeze({ok:true,status,requestId:r.id,selected:r.selected,mode:r.mode,...body});return last}
+ function deliver(r,d){const error=check(r);if(error)return reject(error);if(!d||!str(d.id)||!provenance.includes(d.provenance)||!str(d.evidence)||!Number.isFinite(d.acquiredAt)||!safe(d.data))return reject("RESULT_INVALID");if(used.has("result:"+d.id))return reject("DUPLICATE_RESULT");const now=clock();if(d.acquiredAt<r.issuedAt||d.acquiredAt>now||now-d.acquiredAt>maxAgeMs||now-r.issuedAt>maxAgeMs)return reject("EXPIRED");if(!d.target||Object.keys(r.selected).some(k=>d.target[k]!==r.selected[k]))return reject("RESULT_TARGET_MISMATCH");if(r.mode==="mock"&&d.provenance!=="inferred"||r.mode==="manual"&&d.provenance!=="manual")return reject("PROVENANCE_MISMATCH");if(d.error!=null&&(!Number.isFinite(d.error)||d.error<0))return reject("ERROR_INVALID");used.add("result:"+d.id);return finish(r,"complete",{resultId:d.id,provenance:d.provenance,evidence:d.evidence,acquiredAt:d.acquiredAt,ageMs:now-d.acquiredAt,error:d.error??null,data:json(d.data)})}
+ return {select,request,deliver,cancel(r){const e=check(r);return e?reject(e):finish(r,"cancelled",{})},fail(r,reason){const e=check(r);return e?reject(e):str(reason)?finish(r,"failed",{reason}):reject("ERROR_INVALID")},state:()=>({selected,epoch,last,pending:active.size})};
+}
+function sampleMath({a=1,b=0,c=0,min=-2,max=2,x=1,previousA=a}={}){
+ if(![a,b,c,min,max,x,previousA].every(Number.isFinite)||min>=max||x<min||x>max)throw Error("MATH_DOMAIN");
+ const f=u=>a*u*u+b*u+c;
+ const vertex=a!==0?-b/(2*a):null;
+ const points=Array.from({length:101},(_,i)=>{const u=min+(max-min)*i/100;return [u,f(u)]});
+ const bounds=[min,max,...(vertex!==null&&vertex>min&&vertex<max?[vertex]:[])].map(u=>[u,f(u)]).sort((p,q)=>p[1]-q[1]);
+ const d={equation:"a·x²+b·x+c",a,b,c,min,max,x,y:f(x),slope:2*a*x+b,delta:f(x)-(previousA*x*x+b*x+c),range:{min:bounds[0],max:bounds.at(-1)},points};
+ if(!safe(d))throw Error("MATH_OVERFLOW");return d;
+}
+function code(source){
+ if(typeof source!=="string"||source.length>4000)throw Error("CODE_INPUT");
+ const lines=source.split(/\r?\n/);
+ const out={facts:[],links:[],warnings:[]};
+ const tok="[A-Za-z_][A-Za-z_0-9]*";
+ for(let i=0;i<lines.length;i++){
+ const l=lines[i];if(!l.trim())continue;
+ const m=l.match(new RegExp("^\\s*(?:(const) ("+tok+") = ([0-9]+);|(function) ("+tok+")\\(("+tok+")\\) \\{ return ("+tok+")(?: \\+ ("+tok+"|[0-9]+))?; \\}|("+tok+")\\(("+tok+")\\);)\\s*$"));
+ const line=i+1;
+ if(!m){out.warnings.push({line,reason:"教材文法の範囲外"});continue}
+ const fact=m[1]?{kind:"constant",name:m[2],literal:m[3]}:m[4]?{kind:"function",name:m[5],parameter:m[6],refs:[m[7],m[8]].filter(x=>x&&new RegExp("^"+tok+"$").test(x)&&x!==m[6])}:{kind:"call",name:m[9],refs:[m[9],m[10]]};
+ out.facts.push({...fact,line,column:l.indexOf(fact.name,m[1]?l.indexOf("const")+5:m[4]?l.indexOf("function")+8:0)+1});for(const ref of fact.refs??[])out.links.push({fromLine:line,ref,kind:"lexical candidate"});
+ }
+ return out;
+}
+function ui(el){
+ if(!el?.getBoundingClientRect||!el.ownerDocument)throw Error("UI_ELEMENT");
+ const d=el.ownerDocument,view=d.defaultView,r=el.getBoundingClientRect(),s=view.getComputedStyle(el),x=r.left+r.width/2,y=r.top+r.height/2,hit=d.elementFromPoint(x,y);
+ return {declared:{tag:el.tagName,role:el.getAttribute("role"),disabled:el.hasAttribute("disabled"),ariaDisabled:el.getAttribute("aria-disabled"),hierarchy:Array.from((function*(n){while(n){yield n.tagName;n=n.parentElement}})(el))},observed:{x:r.left,y:r.top,width:r.width,height:r.height,display:s.display,opacity:Number(s.opacity),visibility:s.visibility,pointerEvents:s.pointerEvents,centerHit:el.contains(hit),disabled:el.matches(":disabled"),withinViewport:x>=0&&x<view.innerWidth&&y>=0&&y<view.innerHeight},limitation:"中心のヒット検査。視認や全入力経路の保証ではない"};
+}
+function space(parts,plane=0){
+ if(!Array.isArray(parts)||parts.length>40||!Number.isFinite(plane))throw Error("SPACE_INPUT");
+ const ids=new Set();const boxes=parts.map(p=>{if(!p||!str(p.id)||ids.has(p.id)||![p.origin,p.size].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite))||p.size.some(n=>n<=0))throw Error("SPACE_PART");ids.add(p.id);const end=p.origin.map((x,i)=>x+p.size[i]);if(!end.every(Number.isFinite))throw Error("SPACE_OVERFLOW");return {...p,end}});
+ const links=[];for(const [i,a] of boxes.entries())for(const b of boxes.slice(i+1)){const shared=a.origin.map((n,k)=>Math.min(a.end[k],b.end[k])-Math.max(n,b.origin[k]));if(shared.every(x=>x>=0))links.push({a:a.id,b:b.id,type:shared.includes(0)?"contact":"overlap",extent:shared})}
+ return {boxes,links,section:boxes.filter(p=>p.origin[2]<=plane&&plane<=p.end[2]).map(p=>({id:p.id,origin:p.origin.slice(0,2),size:p.size.slice(0,2)})),plane,limitation:"軸平行の合成部材。接触は接合・耐力の保証ではない"};
+}
+const api={target,create,adapters:{math:sampleMath,code,ui,space},sampleMath};
+if(typeof module==="object"&&module.exports)module.exports=api;else root.VPLAnalyze=api;
+})(globalThis);
+
+function setupWindow(root=document) {
+  const by=k=>root.querySelector('#tw-'+k), one=(k,f)=>by(k).addEventListener('click',f);
+  if(!by('shell') || by('shell').dataset.ready)return;
+  by('shell').dataset.ready='1';
+  const shell=by('shell'),card=by('card'),fields=['place','style','size','pad','width','alpha','ms','side'];
+  const initial=Object.freeze({version:1,place:'panel',style:'A',size:20,pad:16,width:480,alpha:100,ms:0,side:'end'});
+  const enums={place:['panel','notice','float','bottom','hud','lens'],style:['A','B','C','D'],side:['start','end']};
+  const bounds={size:[16,32],pad:[8,28],width:[240,720],alpha:[65,100],ms:[0,1800]};
+  const allowed=x=>x&&Object.getPrototypeOf(x)===Object.prototype&&x.version===1&&Object.keys(x).length===9&&fields.every(k=>enums[k]?enums[k].includes(x[k]):Number.isInteger(x[k])&&x[k]>=bounds[k][0]&&x[k]<=bounds[k][1]);
+  const get=()=>Object.fromEntries([['version',1],...fields.map(k=>[k,enums[k]?by(k).value:Number(by(k).value)])]);
+  let config=initial,anim=null, trial=null,step=0,opener=null; const records=[];
+  function draw(){shell.className='tw-'+config.place+(config.side==='start'?' tw-start':'');card.dataset.style=config.style;['size','pad','width','alpha'].forEach(k=>shell.style.setProperty('--tw-'+k,config[k]/(k==='alpha'?100:1)+(k==='alpha'?'':'px')));}
+  function load(x){config=Object.freeze({...x});fields.forEach(k=>by(k).value=x[k]);draw();}
+  function stop(label='演出停止中'){if(anim){anim.cancel();anim=null;} by('playstate').textContent=label;}
+  function show(trigger){if(trigger)opener=trigger; shell.hidden=false;card.hidden=false;by('fold').setAttribute('aria-expanded','true');}
+  function stamp(packet){by('head').textContent=packet.title;by('facts').textContent=packet.text;}
+  function cancelTrial(){if(trial){trial=null;by('score').textContent='表示条件が変わったので課題を取り消しました。';}}
+  const sample=(v,fault=false)=>({title:fault?'参考値':'観測値',text:`${v} mm\n状態：${fault?'合成':'観測'}\n根拠：図${v===25?'A':'B'}-2\n処理状態：${fault?'確認前':'表示済み'}（架空の標本）`});
+  one('open',()=>{show(by('open'));shell.focus();});
+  function close(){cancelTrial();stop();shell.hidden=true;(opener||by('open')).focus();}
+  one('close',close);shell.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
+  one('fold',()=>{cancelTrial();card.hidden=!card.hidden;by('fold').setAttribute('aria-expanded',String(!card.hidden));});
+  one('stop',()=>stop());
+  one('play',()=>{cancelTrial();show(by('play'));stop(); if(!config.ms||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!card.animate){stop('演出省略（情報は表示済み）');return;}
+    by('playstate').textContent='演出再生中';const a=card.animate([{transform:'translateY(4px)'},{transform:'translateY(0px)'}],config.ms);anim=a;
+    a.onfinish=()=>{if(anim===a){anim=null;by('playstate').textContent='演出終了（証拠判定とは別）';}};});
+  for(const k of fields)by(k).addEventListener('change',()=>{cancelTrial();const x=get();if(allowed(x)){stop();load(x);by('template-status').textContent='編集案を反映';}else{load(config);by('template-status').textContent='設定範囲を確認してください';}});
+  one('reset',()=>{cancelTrial();stop();load(initial);});one('export',()=>{by('json').value=JSON.stringify(config,null,2);});
+  one('import',()=>{try{const raw=by('json').value;if(raw.length>2048)throw Error();const x=JSON.parse(raw);if(!allowed(x))throw Error();cancelTrial();stop();load(x);by('template-status').textContent='復元済み。固定テンプレートは変更していません。';}catch{by('template-status').textContent='不正な設定を拒否。現在の表示を維持しました。';}});
+  by('order').addEventListener('change',()=>{step=0;cancelTrial();});
+  function ready(fault){
+    const order=Number(by('order').value), pairing=[['A','B'],['B','A'],['A','B'],['B','A']][order], idx=step%2;
+    const v=fault?25:((order<2)===(idx===0)?25:52);
+    const style=fault?'D':pairing[idx]; if(!fault)step++;
+    stop(fault?'演出終了（証拠判定とは別）':'演出なし（強度0）');load({...initial,style});show();stamp(sample(v,fault));
+    by('form').reset();const state={v,style,fault,order,index:idx+1,start:null,clicks:0};trial=state;
+    by('score').textContent='表示された値・単位、根拠、状態を入力してください。';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(trial===state)state.start=performance.now();}));
+  }
+  one('start',()=>ready(false));one('fault',()=>ready(true));
+  by('form').addEventListener('click',()=>{if(trial)trial.clicks++;});
+  by('form').addEventListener('submit',e=>{e.preventDefault();if(!trial||trial.start===null){by('score').textContent='先に課題を表示してください。';return;}
+    const {v,style,fault,order,index,start,clicks}=trial;trial=null;
+    const input=by('answer').value.normalize('NFKC').trim().replace(/\s/g,'').toLowerCase();
+    const checks={valueAndUnit:input===v+'mm',figure:by('figure').value.normalize('NFKC').trim().toUpperCase().replace(/^図/,'')===(v===25?'A-2':'B-2'),state:by('kind').value===(fault?'合成':'観測')};
+    const correct=Object.values(checks).every(Boolean);const elapsedMs=Math.round(performance.now()-start);
+    records.push({style,fault,order,index,checks,correct,elapsedMs,formClicks:clicks,opinion:by('opinion').value,viewport:[innerWidth,innerHeight],template:config});
+    by('score').textContent=`${correct?'正答':'誤答'}：値と単位 ${checks.valueAndUnit?'○':'×'}／根拠 ${checks.figure?'○':'×'}／状態 ${checks.state?'○':'×'}、${elapsedMs} ms`;
+  });
+  one('save-results',()=>{by('results').value=JSON.stringify({version:1,timeBasis:'double-rAF; approximate visible opportunity',participants:'local self-report; not authenticated',records},null,2);});
+  load(initial);stamp({title:'演出見本（採点対象外）',text:'41 mm｜根拠：合成図 C-3｜標本'});return Object.freeze({show,close,present(packet){cancelTrial();if(!packet||typeof packet.title!=='string'||typeof packet.text!=='string')throw new TypeError('display packet');stamp(packet);}});
+}
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), A=VPLAnalyze, E=A.create(), W=setupWindow();
+let generation=0,serial=0,previous,previousA=1,projection=false;
+const sample='const offset = 2;\nfunction shift(x) { return x + offset; }\nshift(offset);';
+$('sample-code').textContent=sample;
+const parts=[{id:'pillar',origin:[0,0,0],size:[30,30,65]},{id:'beam',origin:[0,0,65],size:[120,30,19]}];
+const top=document.createElementNS('http://www.w3.org/2000/svg','svg');
+function shape(tag,att){const n=document.createElementNS(top.namespaceURI,tag);for(const [k,v] of Object.entries(att))n.setAttribute(k,v);return n}
+function math(draw=true){const a=Number($('coef').value), d=A.adapters.math({a,b:1,c:0,x:1,previousA});if(draw)$('graph').replaceChildren(shape('path',{d:'M0 85H420 M210 0V170',stroke:'#466079'}),shape('polyline',{points:d.points.map(([x,y])=>[210+95*x,85-5*y].join(',')).join(' '),fill:'none',stroke:'#7cebdc','stroke-width':3}));return d}
+function space(draw=true){const d=A.adapters.space(parts,Number($('section-z').value));if(!draw)return d;const f=([x,y,z])=>[54+x*1.6+y*.82,169+y*.35-z*1.4], poly=(pts,fill)=>shape('polygon',{points:pts.map(f).map(x=>x.join(',')).join(' '),fill,stroke:'#99bdcd'});const svg=$('space');svg.replaceChildren();for(const b of d.boxes){const [x,y,z]=b.origin,[X,Y,Z]=b.end;const hi=b.id===$('part').value;svg.append(poly([[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],hi?'#008b86':'#314f6c'),poly([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],hi?'#04736a':'#223c53'),poly([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],hi?'#2ba797':'#456680'))}for(const b of d.section){const [x,y]=b.origin,[w,h]=b.size,z=d.plane;svg.append(poly([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],'#fdb86590'))}$('section-data').textContent='断面 '+d.plane+' mm｜'+(d.section.map(x=>x.id).join('、')||'なし')+'｜部材間接触 '+d.links.length;return d}
+function spec(){const d=$('domain').value;return {id:'sample-'+d,version:'V3',generation,domain:d,units:d==='space'?'mm':d==='ui'?'CSS px':'unitless',coordinateSystem:d==='space'?'XYZ':d==='ui'?'viewport':'sample'}}
+function reset(msg){if(projection){W.present({title:'解析結果は無効',text:'対象・条件が変わりました。再捕捉して解析してください。'});projection=false;}$('result').textContent='';$('analysis-status').textContent=msg}
+function capture(){const t=E.select(spec());$('capture-status').textContent=t.id+'／世代 '+t.generation;reset('新規捕捉：結果なし');return t}
+function packet(r,data,provenance,evidence){return {id:'result-'+ ++serial,target:r.selected,provenance,evidence,acquiredAt:Date.now(),data,error:null}}
+$('capture').onclick=capture;
+$('swap').onclick=()=>{generation++;capture();$('capture-status').textContent+='（差替え済み）'};
+$('lose').onclick=()=>{generation++;E.select({...spec(),id:'absent'});$('capture-status').textContent='対象消失';reset('対象を再捕捉してください')};
+$('late').onclick=()=>{if(!previous){$('capture-status').textContent='先に解析してください';return}const r=E.deliver(previous,packet(previous,{},'unknown','遅着の合成故障対照'));$('capture-status').textContent='旧応答：'+(r.ok?'受領':r.reason)};
+$('domain').onchange=()=>{generation++;capture()};
+$('run').onclick=()=>{try{
+ let t=E.state().selected;if(!t)t=capture();if(t.id==='absent'){reset('対象消失：再捕捉が必要');return}
+ const mode=$('mode').value,r=E.request(mode);previous=r;const d=r.selected.domain;
+ const data=d==='math'?math():d==='code'?A.adapters.code(sample):d==='ui'?A.adapters.ui($('real-action')):space();
+ const base=d==='ui'?'observed':'computed';
+ const out=E.deliver(r,packet(r,mode==='mock'?{note:'模擬の見立て。実AI未接続'}:mode==='manual'?{note:$('annotation').value||'未記入'}:mode==='mixed'?{measured:data,interpretation:'模擬解説（推定・確認未了）'}:data,mode==='manual'?'manual':mode==='mock'?'inferred':base,mode==='mock'?'固定の模擬応答':mode==='manual'?'利用者の合成注記':'この画面の隔離標本'));
+ $('analysis-status').textContent=out.ok?'解析完了（'+out.provenance+'）':out.reason;$('result').textContent=JSON.stringify(out,(_,v)=>Array.isArray(v)&&v.length===101?'101点（図に使用）':v,2);
+ }catch(e){$('analysis-status').textContent=e.message}};
+$('expose').onclick=()=>{const r=E.state().last;if(!r||r.status!=='complete'){$('analysis-status').textContent='完了した解析結果がありません';return}projection=true;W.present({title:'解析結果の根拠',text:r.selected.id+' 世代 '+r.selected.generation+' ／ '+r.provenance+' ／ '+r.evidence});};
+$('notify').onclick=()=>{projection=false;const t='合成ホスト：取得待ち。結果は未取得です。';$('urgent').textContent=t;W.present({title:'処理状態',text:t})};
+let clicks=0;$('real-action').onclick=()=>{$('counter').textContent=String(++clicks)};
+$('coef').oninput=()=>{math();previousA=Number($('coef').value);generation++;E.select({...spec(),id:'absent'});reset('標本変更：再捕捉が必要')};$('section-z').oninput=()=>{space();generation++;E.select({...spec(),id:'absent'});reset('断面変更：再捕捉が必要')};$('part').onchange=()=>space();
+const c=$('lens'),ctx=c.getContext('2d');let center=[210,115];
+function lens(){const z=+$('lens-zoom').value,w=+$('lens-warp').value,[a,b]=center,S=80;ctx.clearRect(0,0,420,230);const transform=(x,y)=>{const dx=x-a,dy=y-b,F=z*(1+w*.65*Math.min(1,(dx*dx+dy*dy)/(S*S)));return[a+dx*F,b+dy*F]};function grid(step,fn){ctx.beginPath();for(let x=-20;x<=440;x+=step){for(let y=-20;y<=250;y+=3){const [P,Q]=fn(x,y);(y===-20?ctx.moveTo:ctx.lineTo).call(ctx,P,Q)}}for(let y=-20;y<=250;y+=step){for(let x=-20;x<=440;x+=3){const [P,Q]=fn(x,y);(x===-20?ctx.moveTo:ctx.lineTo).call(ctx,P,Q)}}ctx.stroke()}ctx.strokeStyle='#43566d';grid(20,(x,y)=>[x,y]);ctx.save();ctx.beginPath();ctx.arc(a,b,S,0,Math.PI*2);ctx.clip();ctx.fillStyle='#121f33';ctx.fillRect(0,0,420,230);ctx.strokeStyle='#83e0d7';grid(20,transform);ctx.restore();ctx.beginPath();ctx.arc(a,b,S,0,Math.PI*2);ctx.lineWidth=$('lens-edge').checked?4:1;ctx.stroke();ctx.lineWidth=1;$('lens-data').textContent='標本座標 '+a.toFixed(0)+', '+b.toFixed(0)+'｜倍率 '+z+'｜歪み '+w}
+function move(x,y){if($('lens-lock').checked)return;center=[Math.max(0,Math.min(420,x)),Math.max(0,Math.min(230,y))];lens()}
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();move((e.clientX-r.left)*420/r.width,(e.clientY-r.top)*230/r.height)});
+c.onkeydown=e=>{const v={ArrowUp:[0,-10],ArrowDown:[0,10],ArrowLeft:[-10,0],ArrowRight:[10,0]}[e.key];if(v){e.preventDefault();move(center[0]+v[0],center[1]+v[1])}};
+for(const id of ['lens-zoom','lens-warp','lens-edge','lens-lock'])$(id).oninput=lens;
+math();space();lens();$('boot').textContent='操作可能｜第3次・オフライン標本・実AI未接続';
+})();
+
+function setupTimeline(){
+'use strict';
+const $=id=>document.getElementById('tl-'+id);
+if(!$('stage'))return;
+const kinds=['対象捕捉','走査','文字・数値','拡大・縮小','色変化','フェード','図形・HUD','強調表示','場面転換','表示終了'], styles=['静かな表示','縦組み・明朝','HUD','色面'], places=['固定','通知','浮動','下部','HUD','レンズ'];
+const clone=structuredClone, initial=()=>({version:1,style:styles[0],place:places[0],color:'#1a5360',pad:16,alpha:1,speed:1,reduce:false,cues:kinds.map((kind,i)=>({kind,start:i,end:i+2}))});
+function keys(o,k){return o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join()===k.split(',').sort().join()}
+const range=(n,a,b)=>Number.isFinite(n)&&a<=n&&n<=b;
+function valid(x){return keys(x,'version,style,place,color,pad,alpha,speed,reduce,cues')&&x.version===1&&styles.includes(x.style)&&places.includes(x.place)&&typeof x.color==='string'&&/^#[a-f0-9]{6}$/i.test(x.color)&&range(x.pad,4,36)&&range(x.alpha,.5,1)&&range(x.speed,.25,3)&&typeof x.reduce==='boolean'&&Array.isArray(x.cues)&&x.cues.length===kinds.length&&new Set(x.cues.map(c=>c?.kind)).size===kinds.length&&x.cues.every(c=>keys(c,'kind,start,end')&&kinds.includes(c.kind)&&range(c.start,0,12)&&range(c.end,0,12)&&c.start<c.end)}
+let tpl=initial(), t=0, playing=false, raf=0, last=0, folded=false, serial=0;
+const fact=Object.freeze({value:41,unit:'mm',source:'合成図 C-3'});let truth={generation:1,state:'解析中',exists:true,packet:null};
+function job(){return Object.freeze({generation:truth.generation,request:++serial})}
+function receive(r){if(!truth.exists||r.generation!==truth.generation||r.request!==serial||truth.state!=='解析中')return false;truth={...truth,state:'解析終了',packet:fact};return true}
+function truthView(){const p=truth.packet;$('truth').textContent='合成実処理｜世代 '+truth.generation+'｜'+truth.state+'｜'+(p?p.value+' '+p.unit+'｜根拠 '+p.source:'値・単位・根拠は未取得')+'｜検証済みではない・正式受入なし'}
+function paint(){const s=$('stage'),reduced=tpl.reduce||matchMedia('(prefers-reduced-motion: reduce)').matches, active=tpl.cues.filter(c=>c.start<=t&&t<c.end).map(c=>c.kind);s.style.cssText='margin:8px auto;max-width:100%;overflow-wrap:anywhere;border:1px solid #8294ad;min-height:3em';s.style.backgroundColor=tpl.color;s.style.padding=tpl.pad+'px';s.style.opacity=tpl.alpha;s.style.borderRadius=tpl.place==='レンズ'?'45%':'8px';s.style.width=tpl.place==='通知'?'min(100%,20rem)':tpl.place==='浮動'?'min(100%,26rem)':'100%';s.style.marginRight=tpl.place==='浮動'?'0':'auto';s.style.color='#fff';s.style.fontFamily=tpl.style===styles[1]?'serif':'inherit';s.style.letterSpacing=tpl.style===styles[2]?'.14em':'normal';s.style.boxShadow=tpl.style===styles[3]?'inset 5px 0 #fdb865':'none';s.hidden=folded;for(const [key,cue] of Object.entries({capture:'対象捕捉',cut:'場面転換',hud:'図形・HUD',exit:'表示終了'}))s.dataset[key]=String(!reduced&&active.includes(cue));s.textContent=reduced?'演出省略（実処理欄は常に表示）':active.length?active.join(' ／ '):'現在の演出なし';if(!reduced){if(active.includes('走査'))s.style.borderStyle='dashed';if(active.includes('色変化'))s.style.filter='hue-rotate(30deg)';if(active.includes('フェード'))s.style.opacity=Math.max(.5,tpl.alpha*.75);if(active.includes('拡大・縮小'))s.style.fontSize='1.15em';if(active.includes('強調表示'))s.style.fontWeight='bold';if(active.includes('文字・数値')&&truth.packet)s.textContent+=' ｜ '+fact.value+' '+fact.unit} $('seek').value=t;$('time').textContent='演出のみ｜'+t.toFixed(2)+' 秒｜'+(playing?'再生中':t===12?'演出終了':'停止');truthView()}
+function pause(){playing=false;cancelAnimationFrame(raf);paint()}
+function play(){if(playing)return;if(t>=12)t=0;playing=true;last=performance.now();function tick(now){t=Math.min(12,t+(now-last)/1000*tpl.speed);last=now;if(t>=12)playing=false;paint();if(playing)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick);paint()}
+function drawBars(){tpl.cues.forEach((c,i)=>{const q=$('rows').children[i]?.querySelector('.cue-strip i');if(q){q.style.left=c.start/12*100+'%';q.style.width=(c.end-c.start)/12*100+'%'}})}
+function edit(patch){const next={...tpl,...patch};if(!valid(next)){$('status').textContent='拒否：範囲または順序が無効です';return false}tpl=next;drawBars();$('status').textContent='演出設定のみ更新';paint();return true}
+function form(){for(const k of ['style','place','color','pad','alpha','speed','reduce']){const e=$(k);if(k==='reduce')e.checked=tpl[k];else e.value=tpl[k];e.onchange=()=>{const v=k==='reduce'?e.checked:['pad','alpha','speed'].includes(k)?e.valueAsNumber:e.value;if(!edit({[k]:v})){if(k==='reduce')e.checked=tpl[k];else e.value=tpl[k]}}}
+$('rows').replaceChildren(...tpl.cues.map((c,i)=>{const line=document.createElement('div');const title=document.createElement('strong');title.textContent=c.kind+' ';line.append(title);for(const key of ['start','end']){const label=document.createElement('label');label.textContent=key==='start'?'開始 ':'終了 ';const e=document.createElement('input');e.type='number';e.min='0';e.max='12';e.step='.1';e.value=c[key];e.onchange=()=>{const cues=clone(tpl.cues);cues[i][key]=e.valueAsNumber;if(!edit({cues}))e.value=tpl.cues[i][key]};label.append(e);line.append(label)}if(i>0){const b=document.createElement('button');b.textContent='一つ上';b.setAttribute('aria-label',c.kind+'を一つ上に');b.onclick=()=>{const cues=clone(tpl.cues);[cues[i-1],cues[i]]=[cues[i],cues[i-1]];if(edit({cues}))form()};line.append(b)}const strip=document.createElement('span');strip.className='cue-strip';strip.setAttribute('aria-hidden','true');strip.append(document.createElement('i'));line.append(strip);return line}));drawBars()}
+$('play').onclick=play;$('pause').onclick=pause;$('back').onclick=()=>{t=0;pause()};$('seek').oninput=()=>{t=Number($('seek').value);pause()};$('hide').onclick=()=>{folded=!folded;paint()};$('reset').onclick=()=>{tpl=initial();folded=false;t=0;pause();form()};$('export').onclick=()=>{$('json').value=JSON.stringify(tpl,null,2);$('status').textContent='現在の設定の複製を出力'};$('import').onclick=()=>{try{const raw=$('json').value;if(raw.length>12000)throw Error();const x=JSON.parse(raw);if(!valid(x))throw Error();tpl=clone(x);form();paint();$('status').textContent='読み込み成功｜処理状態は不変'}catch{$('status').textContent='拒否｜従来設定を保持'}};
+$('fault').onclick=()=>{const c=$('case').value;pause();truth={generation:truth.generation+1,state:'解析中',exists:true,packet:null};const token=job();let pass=false;if(c==='finish'){t=12;pass=truth.state==='解析中'}else if(c==='stale'){truth={...truth,generation:truth.generation+1};pass=!receive(token)&&truth.packet===null}else if(c==='fail'){t=4;truth={...truth,state:'失敗'};pass=!receive(token)}else if(c==='absent'){t=4;truth={...truth,exists:false,state:'対象消失'};pass=!receive(token)}else if(c==='pause'){t=3;pass=receive(token)&&!playing&&t===3}else if(c==='reduce'){receive(token);edit({reduce:true});form();pass=truth.packet===fact}else if(c==='back'){receive(token);t=0;pass=truth.state==='解析終了'&&truth.packet===fact}$('log').textContent='合成対照 '+c+'：'+(pass?'PASS':'FAIL');paint()};
+form();paint();return {template:()=>clone(tpl),snapshot:()=>clone({truth,t,playing}),valid};
+}
+
+function setupEvaluation(root=document){
+const $=k=>root.querySelector('#ev-'+k);if(!$('start'))return;
+const axes=['視認性','理解速度','理解精度','記憶定着','注意誘導','没入感','印象形成','操作負担','信頼性','表現適合性'];
+const weights={'業務アプリ':[5,4,5,2,4,1,1,5,5,4],'教材・学習':[5,3,5,5,4,3,3,3,5,5],'映画的・物語的演出':[3,1,3,3,4,5,5,2,4,5],'ゲーム':[4,4,4,3,5,5,4,4,4,5],'デバッグ':[5,5,5,2,4,1,1,5,5,4],'建築・3D構造解析':[5,3,5,3,4,2,2,4,5,5],'状態通知・警告':[5,5,5,2,5,1,2,4,5,5]};
+const c=[{id:'A',value:'27',source:'図D-4',state:'観測'},{id:'B',value:'54',source:'図E-5',state:'推定'}];
+const orders=[[[0,false],[1,true]],[[0,true],[1,false]],[[1,false],[0,true]],[[1,true],[0,false]]];
+let active=null, rows=[], index=0, session=null;
+const card=$('card'), visible=()=>{const r=card.getBoundingClientRect();return document.visibilityState==='visible'&&r.top>=-1&&r.left>=-1&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1};
+const blank=()=>{$('facts').textContent='開始後に表示されます';$('title').textContent='準備';$('title').style.writingMode='horizontal-tb';$('form').hidden=true;};
+function finish(outcome,score=null){
+if(!active)return;const a=active;active=null;
+rows.push({item:a.fact.id,style:a.vertical?'B':'A',outcome,accuracy:score,elapsedMs:outcome==='submitted'&&a.start!==null?Math.round(performance.now()-a.start):null,clicks:a.clicks});
+$('status').textContent=outcome==='submitted'?'正答 '+Object.values(score).filter(Boolean).length+'/3':outcome==='skipped'?'中断を記録しました':'提示条件を失ったため無効として記録しました';
+blank();$('skip').disabled=true;$('start').disabled=index>=2;$('feel').disabled=outcome!=='submitted';
+}
+$('start').onclick=()=>{
+if(active||index>=2)return;
+if(!session){session={order:$('order').selectedIndex+1,mode:$('mode').value};$('order').disabled=true;$('mode').disabled=true}
+const [n,v]=orders[session.order-1][index++],fact=c[n];
+active={fact,vertical:v,start:null,clicks:0};const current=active;
+$('start').disabled=true;$('skip').disabled=false;$('feel').disabled=true;
+$('title').textContent='測定カード';$('title').style.writingMode=v?'vertical-rl':'horizontal-tb';
+card.style.fontFamily=$('mode').selectedIndex===0&&v?'serif':'inherit';
+card.style.background=$('mode').selectedIndex===0&&v?'#50313c':'transparent';
+$('facts').textContent=fact.value+' mm ／ '+fact.source+' ／ '+fact.state;
+$('form').reset();$('form').hidden=false;
+card.scrollIntoView({block:'start',behavior:'instant'});card.focus({preventScroll:true});
+const deadline=performance.now()+1250;let frames=0;
+function waitForCard(now){if(active!==current)return;if(document.visibilityState!=='visible'||now>deadline){finish('interrupted');return}frames=visible()?frames+1:0;if(frames>=2){active.start=performance.now();$('status').textContent='回答受付中'}else requestAnimationFrame(waitForCard)}
+requestAnimationFrame(waitForCard);
+};
+$('skip').onclick=()=>finish('skipped');
+$('form').addEventListener('click',()=>{if(active)active.clicks++});
+$('form').onsubmit=e=>{e.preventDefault();if(active?.start==null)return;
+const a=active.fact;
+finish('submitted',{valueUnit:$('value').value.normalize('NFKC').trim().toLowerCase().replace(/\s/g,'')===a.value+'mm',source:$('source').value.normalize('NFKC').trim()===a.source,state:$('state').value===a.state});
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')finish('interrupted')});
+$('feel').onclick=()=>{const row=rows.at(-1);if(row?.outcome==='submitted')row.subjective=Object.fromEntries(['beauty','imm','load'].map(k=>[k,$(k).value?Number($(k).value):null]));};
+$('export').onclick=()=>{$('out').value=JSON.stringify({version:3,session,viewport:[innerWidth,innerHeight],source:'合成カードへの入力。人・自動入力の判別なし',pairSubmitted:rows.filter(r=>r.outcome==='submitted').length===2,records:rows},null,2)};
+for(const name of Object.keys(weights))$('use').add(new Option(name,name));
+function rank(){const vals=[...$('axes').querySelectorAll('input')].map((x,i)=>[axes[i],Number(x.value)]).sort((a,b)=>b[1]-a[1]);$('prior').textContent=($('defect').checked?'HOLD：重大欠陥。相殺不可。':'仮の優先順：')+vals.map(([x,y])=>x+' '+y).join('／')}
+function preset(){$('axes').replaceChildren();weights[$('use').value].forEach((w,i)=>{const l=document.createElement('label'),n=document.createElement('input');n.type='range';n.min=0;n.max=5;n.value=w;n.oninput=rank;l.append(axes[i]+' ',n);$('axes').append(l)});rank()}
+$('use').onchange=preset;$('defect').onchange=rank;preset();
+}
+
+setupTimeline();setupEvaluation();</script></html>

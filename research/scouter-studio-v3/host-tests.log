@@ -1,0 +1,6 @@
+PASS Node host accepts current request
+PASS Node host rejects older same-epoch request
+PASS math single function produces result and plotted point
+PASS non-executable code limits grammar
+PASS 3D plane only shows intersected box and dimensions
+5 assertions; Node v24.24.0
