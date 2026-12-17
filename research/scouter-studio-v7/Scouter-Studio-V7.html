@@ -1,0 +1,101 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'"><title>Scouter Studio V7</title>
+<style>
+:root{color-scheme:light dark;font:100%/1.65 system-ui;color:#152738;background:#edf3f8}html[data-theme=dark]{color:#f3f7fa;background:#12202c}html[data-theme=contrast]{color:white;background:#000}html[data-large=true]{font-size:200%}*{box-sizing:border-box}body{margin:0;padding:1rem max(1rem,env(safe-area-inset-right)) max(2rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));overflow-wrap:anywhere}header,main{max-width:62rem;margin:auto}section,details,aside{border:2px solid currentColor;border-radius:.7rem;margin:1rem 0;padding:1rem}#rail{border-width:4px}#rail[data-critical=true]{outline:3px double currentColor}button,select,input,textarea{font:inherit;min-height:44px;max-width:100%;margin:.2em;overflow-wrap:anywhere}textarea{width:100%}button{white-space:normal}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}output{display:block;white-space:pre-wrap}#motion{font-size:1.3em}#motion[data-playing=true]{animation:breathe 2s ease-in-out infinite alternate}@keyframes breathe{to{letter-spacing:.14em}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><header><h1>Scouter Studio V7</h1><p>隔離研究。警告の確認と原因の解消は別です。役割は合成で、実権限は発行しません。</p><nav><a href="Scouter-Studio-V6.html">既存9工房（固定V6）</a> / <a href="#layout">配置比較</a> / <a href="#eval">評価票</a></nav></header><main>
+<aside id="rail" aria-labelledby="rail-title"><h2 id="rail-title">独立警告欄</h2><p id="alarm" role="alert" aria-atomic="true"></p><p id="info" role="status" aria-atomic="true"></p><ol id="list"></ol><p id="history"></p></aside>
+<section><h2>試す：警告と幕間</h2><p>上映→①→②→重大の順に押します。最優先を確認→対処→解決候補→別役割で確認→解除。①が戻り②も残ります。幕間は明示的な再生だけで再開します。</p>
+<button id="fresh">新規合成試験を開始</button><button id="play">幕間を再生・再開</button><button id="rewind">演出だけ巻戻す</button><button id="a">警告①</button><button id="b">警告②</button><button id="c">重大警告</button>
+<button id="ack">確認</button><button id="work">対処中</button><button id="propose">解決候補</button><button id="verify">解決確認</button><button id="clear">解除</button><button id="reload">保存を読み直す</button>
+<output id="feedback" aria-live="polite"></output><p id="motion" aria-live="off">幕間：停止</p><p>保存は同じブラウザー・同じファイル等に依存。欠損や破損からは正常再開しません。</p>
+<label>テーマ<select id="theme"><option value="light">明</option><option value="dark">暗</option><option value="contrast">高コントラスト</option></select></label><label><input id="large" type="checkbox">文字200%</label></section>
+<section id="layout"><h2>配置比較（合成）</h2><label>用途 <select id="use"><option>業務警告</option><option>数式・Math-Art</option><option>コード・デバッグ</option><option>3D・CAD</option><option>鑑賞型</option><option>スマートフォン</option></select></label><label>方式 <select id="mode"><option>固定式</option><option>自由移動式</option><option>対象追従式</option><option>下部ドッキング式</option><option>自動回避式</option><option>複合式</option></select></label><label><input id="target" type="checkbox" checked>対象を表示</label><label><input id="lock" type="checkbox">位置固定</label><output id="metric"></output></section>
+<section><h2>演出テンプレート（合成）</h2><p>トラックの複数キーフレームと時間を読み込む実験です。警告・解析・世代は変化しません。</p><label>テンプレートJSON <textarea id="tpl" rows="5">{"version":2,"tracks":[{"name":"幕間","keys":[0,3,5],"easing":"linear"}]}</textarea></label><button id="load">検査・読込み</button><label>シーク <input id="seek" type="range" min="0" max="20"></label><output id="tplres"></output></section>
+<section id="eval"><h2>10軸の評価票（入力のみ）</h2><p>参加者の記録なし。警告見落としは独立評価で、点数と相殺しません。同一情報・同一課題を順序違いで比較します。</p><label>提示順 <select id="order"><option>AB</option><option>BA</option></select></label><label>状況 <select id="completion"><option>未評価</option><option>中断</option><option>記録</option></select></label><label>重大警告 <select id="detection"><option>未評価</option><option>発見</option><option>見落とし</option></select></label><div id="ratings"></div><button id="summarize">記録表示</button><output id="ratingout"></output></section>
+</main>
+<script>const ScouterWarningV7=(()=>{
+const STR=x=>typeof x==="string"&&x.length>0&&x.length<=200;
+const INT=x=>Number.isSafeInteger(x)&&x>=0;
+const scopeOk=x=>x&&STR(x.target)&&STR(x.process)&&INT(x.generation);
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(16).padStart(8,"0")};
+const steps={ack:["observer","unacknowledged","acknowledged"],work:["operator","acknowledged","responding"],propose:["operator","responding","candidate"],verify:["verifier","candidate","verified"],clear:["supervisor","verified","cleared"]};
+function create(scope,limits={}) {
+ if(!scopeOk(scope)) throw Error("invalid scope");
+ scope={target:scope.target,process:scope.process,generation:scope.generation};
+ limits={normal:limits.normal??128,critical:limits.critical??16,journal:limits.journal??512};
+ if(Object.values(limits).some(n=>!INT(n)||n<1||n>512))throw Error("invalid limits");
+ const warnings=new Map(),ids=new Set(),journal=[];
+ let stop=null;
+ const ranked=()=>[...warnings.values()].filter(w=>w.state!=="cleared").sort((a,b)=>Number(b.severity==="critical")-Number(a.severity==="critical")||a.seq-b.seq);
+ const view=()=>({scope:{...scope},stop,top:ranked()[0]?{...ranked()[0]}:null,active:ranked().map(w=>({...w})),history:[...warnings.values()].filter(w=>w.state==="cleared").map(w=>({...w})),next:journal.length+1});
+ const lock=(why)=>{stop??=why;return{ok:false,reason:why};};
+ function apply(e){
+  const deny=reason=>({ok:false,reason});
+  if(stop)return deny(stop);
+  if(!scopeOk(e)||e.target!==scope.target||e.process!==scope.process||e.generation!==scope.generation)return deny("foreign-scope");
+  if(!STR(e.id)||!STR(e.warningId)||!STR(e.evidence)||!INT(e.seq))return deny("event-shape");
+  if(ids.has(e.id))return deny("duplicate");
+  if(e.seq!==journal.length+1)return deny("sequence");
+  const old=warnings.get(e.warningId);
+  let w;
+  if(e.action==="raise"){
+   if(e.role!=="source"||!["normal","critical"].includes(e.severity)||old)return deny("invalid-raise");
+   if(ranked().filter(w=>w.severity===e.severity).length>=limits[e.severity]){
+    if(e.severity==="critical")return lock("critical-capacity");
+    return deny("normal-capacity");
+   }
+   w={warningId:e.warningId,seq:e.seq,severity:e.severity,state:"unacknowledged",origin:e.evidence};
+  }else{
+   const step=Object.hasOwn(steps,e.action)?steps[e.action]:null;
+   if(!old||!step||e.role!==step[0]||old.state!==step[1])return deny("invalid-transition");
+   if(e.action==="clear"&&ranked()[0]?.warningId!==e.warningId)return deny("not-top");
+   w={...old,state:step[2]};
+  }
+  if(journal.length>=limits.journal)return lock("journal-capacity");
+  const rec={...scope,id:e.id,seq:e.seq,action:e.action,warningId:e.warningId,role:e.role,evidence:e.evidence};
+  if(e.action==="raise")rec.severity=e.severity;
+  warnings.set(e.warningId,w);ids.add(e.id);journal.push(rec);
+  return{ok:true,state:w.state};
+ }
+ function dump(){
+  const body=JSON.stringify({version:1,scope,limits,journal,stop});
+  return JSON.stringify({body,checksum:hash(body)});
+ }
+ return{apply,view,dump,lock};
+}
+function restore(scope,text){
+ try{
+  if(typeof text!=="string"||text.length>900000)throw Error();
+  const {body,checksum}=JSON.parse(text);
+  if(typeof body!=="string"||hash(body)!==checksum)throw Error();
+  const r=JSON.parse(body);
+  if(r.version!==1||!Array.isArray(r.journal)||r.journal.length>512)throw Error();
+  if(!scopeOk(r.scope)||["target","process","generation"].some(k=>r.scope[k]!==scope[k]))throw Error();
+  const api=create(scope,r.limits);
+  for(const e of r.journal)if(!api.apply(e).ok)throw Error();
+  if(r.stop!==null){
+   if(!["critical-capacity","journal-capacity","persistence-uncertain"].includes(r.stop))throw Error();
+   api.lock(r.stop);
+  }
+  if(JSON.parse(api.dump()).body!==body)throw Error();
+  return api;
+ }catch{const api=create(scope);api.lock("persistence-uncertain");return api;}
+}
+return {create,restore};
+})();
+if(typeof module==="object"&&module.exports)module.exports=ScouterWarningV7;
+</script><script>
+'use strict';
+const $=s=>document.getElementById(s),scope={target:'scouter-lab',process:'owner-demo',generation:7},key='scouter-v7-warning-lab',names={a:'警告①',b:'警告②',c:'重大警告'},states={unacknowledged:'未確認',acknowledged:'確認済み（未解決）',responding:'対処中',candidate:'解決候補',verified:'解決確認済み（未解除）'},roles={ack:'observer',work:'operator',propose:'operator',verify:'verifier',clear:'supervisor'};let motion=false,engine,announced='';
+function restore(){let value=null;try{value=localStorage.getItem(key)}catch{}engine=ScouterWarningV7.restore(scope,value);motion=false;}
+function save(){try{localStorage.setItem(key,engine.dump());return true}catch{engine.lock('persistence-uncertain');return false}}
+function render(){const v=engine.view();if(v.stop||v.active.some(x=>x.severity==='critical'))motion=false; const critical=v.stop?'安全停止：保存状態または警告枠を確認してください。':v.top?.severity==='critical'?names[v.top.warningId]+'：対応が必要です。':'';if(critical!==announced){$('alarm').textContent=critical;announced=critical}
+$('rail').dataset.critical=Boolean(critical);$('info').textContent=v.top?'最優先：'+names[v.top.warningId]+'、'+states[v.top.state]:'未解除警告なし（安全停止時は状態未確定）';$('list').replaceChildren(...v.active.map(x=>{const n=document.createElement('li');n.textContent=names[x.warningId]+'：'+states[x.state];return n}));$('history').textContent='解除履歴：'+v.history.map(x=>names[x.warningId]).join('、');$('motion').textContent=motion?'幕間：静かな曲線（動き軽減では静止）':'幕間：停止';$('motion').dataset.playing=motion;}
+function emit(action,id,severity){const v=engine.view();if(!id){$('feedback').textContent='対象がありません';return}const r=engine.apply({...scope,id:'e'+v.next,seq:v.next,warningId:id,role:roles[action]||'source',evidence:'synthetic:'+action,action,severity});const persisted=save();$('feedback').textContent=!persisted?'保存できません。安全停止。':r.ok?'合成操作を記録しました':'拒否：'+r.reason;render()}
+$('fresh').onclick=()=>{if(!engine.view().stop&&engine.view().active.length){$('feedback').textContent='未解除警告があるため、新規開始できません。';return}if(engine.view().stop&&!confirm('旧データを回復する操作ではありません。新規の合成試験を開始しますか？'))return;engine=ScouterWarningV7.create(scope);motion=false;save();render()};
+$('reload').onclick=()=>{restore();render()};$('play').onclick=()=>{const v=engine.view();if(v.stop||v.active.length){$('feedback').textContent='未解除警告または安全停止のため再開しません。';return}motion=true;render()};$('rewind').onclick=()=>{motion=false;render()};['a','b','c'].forEach(k=>$(k).onclick=()=>emit('raise',k,k==='c'?'critical':'normal'));Object.keys(roles).forEach(k=>$(k).onclick=()=>emit(k,engine.view().top?.warningId));
+$('theme').onchange=e=>document.documentElement.dataset.theme=e.target.value;$('large').onchange=e=>document.documentElement.dataset.large=e.target.checked;
+let locationIndex=0, moves=0;function layout(){const i=$('mode').selectedIndex,dock=i===3||(!$('target').checked&&[2,4,5].includes(i)),next=dock?3:$('lock').checked?locationIndex:i;if(next!==locationIndex)moves++;locationIndex=next;$('metric').textContent='合成矩形の例：配置 '+next+' ／'+(dock?'下部に退避':'選択基準を使用')+' ／遮蔽・負担は実機で未測定 ／位置変更 '+moves+'回';}['use','mode','target','lock'].forEach(k=>$(k).onchange=layout);
+$('load').onclick=()=>{const before=engine.dump();try{const s=JSON.parse($('tpl').value);if(!s||!Array.isArray(s.tracks)||![1,2].includes(s.version)||s.tracks.length>8)throw Error();const x=s.tracks.map(t=>{const keys=s.version===1?t.times:t.keys;if(typeof t.name!=='string'||!Array.isArray(keys)||!keys.length||keys.length>30||!keys.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=20&&(!i||keys[i-1]<n)))throw Error();return {name:t.name.slice(0,60),keys,easing:['linear','ease-in','ease-out'].includes(t.easing)?t.easing:'linear'}});$('tpl').value=JSON.stringify({version:2,tracks:x},null,2);$('tplres').textContent='読込み済：'+x.length+'トラック／警告原票不変 '+(before===engine.dump())}catch{$('tplres').textContent='不正なテンプレート。読込みなし。'}};$('seek').oninput=e=>$('tplres').textContent='演出時間のみ：'+e.target.value+'秒';
+const axes=['視認性','理解速度','操作性','信頼性','美的魅力','没入感','情報密度','注意誘導','快適性','アクセシビリティ'];for(const [i,t] of axes.entries()){const l=document.createElement('label'),s=document.createElement('select');l.textContent=t+' ';s.id='axis'+i;for(const v of ['未評価',1,2,3,4,5])s.add(new Option(v,v));l.append(s);$('ratings').append(l)}$('summarize').onclick=()=>$('ratingout').textContent=JSON.stringify({order:$('order').value,status:$('completion').value,critical:$('detection').value,axes:Object.fromEntries(axes.map((k,i)=>[k,$('axis'+i).value]))},null,2);
+restore();render();layout();
+</script></html>
