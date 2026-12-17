@@ -1,8 +1,0 @@
-# Q/R 第1次の読戻し（別担当、Cloud・GitHub連携・Library）
-- 所有者11/11＝VPL #23 comment 7724090816、共有記録 7724107232、#24正式レビューは COMMENTED（APPROVEではない）。#7は共通Design Library正本、#11は非モーダルの情報演出窓、状態イベントと演出定義は分離。
-- #24はOpen/Draft。Library配布ZIP 287780 bytes、SHA-256 ef5ffed5bea0cde9e625d671dea2fb7a8d643a87dad41cf957c6b8d7b1759764、ZIP CRC異常なし。ZIP内bundleを別のローカルcloneへ展開してHEAD bbc56327279ea66c6a1a840aa09edddb1801e70e / tree 59a0eed80a334bd0723a6f4aface169b0be17655 / 親 bc1ab74a67cd4b0080b6a09b3c585da17bb3c41f。親はGitHub連携で確認した現mainと一致。
-- 納品HTMLのSHAは同梱レビュー票一致。Static: 74477d02b55e5b15c70d3d15d8844e1298eca1a4f6417e00bfd102502616da03、操作: d5ce40f615a56329514693011bdc2808ef94d98b9120ded016c2f45cd410357d。
-- 独立審査票の192は portal-final 102 + theater-portal 78 + evidence 12。差30は host-detail-final.jsonl の6セッション各5（Chromium/WPE × 320/390/1280、UI操作誤発火/DOM座標/通常操作、数式描画と評価、3D断面）。222は補足を併せた延べアサーションであって独立した一意条件222ではない。別枠エンジン15。host-detail.jsonlは初回6 FAIL（確定属性に変更済みのラベルを旧「観測」想定で検査）；削除や再分類をしない。隔離、初版等を最終合計に足さない。配布原票を確認したもので今回のV1ブラウザー再実行ではない。
-- bundleのHEADと親は .github/workflows 配下なし。現mainの .github/workflows のGitHub連携読取404。PR #24の記録も正式CI未起動。第1次受入・正式CI・長期保全・実機・実AI・正式SDK・実ユーザー理解は個別に未成立。既存Draftは変更不要。
-- 中央 git-preservation-gate PR #74 は 2026-12-14 18:48:14 JSTマージ。GPG-CI-LOG-ACQUISITION v1.0.0、15項目、非機密一般CIを中心に認定先と案件条件を確認。Driveの一般CI枠をLibrary配布ZIPや原動画へ適用しない（Gate #77）。実効費用上限・新規CIの独立取得経路・新鮮な容量・認定保持条件はこの確認では成立しない。既存の配布確認は中央正式保全ではない。
-- 成果共有候補（既存の承認共有実績）：Loading-museum #125、Math-Art-Lab #85、intelligence-ui-museum #140、execution-trust-lab #23、vscode-power-lab #1、historical-experience-museum #4、castle-3d-parts #47、webkit-compatibility-lab #28、git-preservation-gate #77。VPL #7に事例、#11に独立窓の記録。
