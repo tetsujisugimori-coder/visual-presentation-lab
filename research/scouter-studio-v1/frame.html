@@ -1,0 +1,36 @@
+<header id="top"><div class="eyebrow">VISUAL PRESENTATION LAB <span>RESEARCH 01</span></div><h1>Scouter<br>Studio<span class="dot">.</span></h1><p class="intro">目の前のかたちから、背後の構造へ。</p><p class="deck">対象の世代と根拠を追う解析工房。文字・走査・光学レンズは、解析を助ける表示であり、判定を変えません。</p><p class="signal" id="init"><i></i> JavaScript 初期化待ち。操作できない場合は静的版を開いてください。</p></header>
+<nav id="rooms" aria-label="9工房">
+<a href="#room1">01 捕捉</a><a href="#room2">02 走査</a><a href="#room3">03 レンズ</a><a href="#room4">04 HUD</a><a href="#room5">05 解析</a><a href="#room6">06 構造</a><a href="#room7">07 空間</a><a href="#room8">08 共通契約</a><a href="#room9">09 検証</a></nav>
+<main>
+<div class="dual">
+<section id="room1"><div class="heading"><small>01 / ACQUISITION</small><h2>対象を捕まえる</h2></div>
+<p>4分野の自作標本です。対象を変えたままでは旧結果を使いません。通常の操作は対象を捕まえただけでは発火しません。</p>
+<div class="fields"><label>分野<select id="domain" aria-label="分野"><option value="math">数式</option><option value="code">コード</option><option value="ui">UI</option><option value="space">3D・空間</option></select></label><label>対象<select id="target" aria-label="対象"></select></label></div>
+<div class="buttons"><button id="capture" class="primary">捕捉・固定</button><button id="release">解除</button><button id="helper">調べるだけ</button></div>
+<p id="capture-status" class="mono" aria-live="polite">対象未固定</p>
+<div id="stage" class="stage" aria-label="合成の対象表示"><div class="stage-target" id="visual"></div><div class="tracked" id="tracked" hidden aria-hidden="true"></div></div><p id="stage-meta" class="mono"></p></section>
+
+<section id="room5"><div class="heading"><small>05 / ANALYSIS</small><h2>4つの解析方式</h2></div>
+<p>実AIなし、外部送信なし。同じ対象で「取得できた情報」と「解釈」を見比べます。</p>
+<label>方式<select id="mode"><option value="nonAI">非AI｜確定情報を取得</option><option value="ai">模擬AI｜合成の解説</option><option value="hybrid">混合｜確定情報＋模擬AI</option><option value="manual">手動｜記録・注釈</option></select></label>
+<label id="manualfield" hidden>手動メモ<textarea id="manual" maxlength="240" placeholder="標本を見て気づいたこと"></textarea></label>
+<div class="buttons"><button class="primary" id="run" disabled>解析する</button></div>
+<p id="status" class="signal" aria-live="polite">未実行</p><div id="facts"><p class="muted">固定してから解析してください。結果に根拠と種類が付きます。</p></div></section>
+</div>
+<section id="room2"><div class="heading"><small>02 / SCAN</small><h2>走査演出工房</h2></div><p>走査線・視覚状態のサンプルを下の共通演出窓で操作します。実際の解析状態は解析欄。見せ方用のカウントや動きで「処理済み」にはしません。</p><a href="#room4">演出窓へ</a></section>
+<section id="room3"><div class="heading"><small>03 / OPTICS</small><h2>光学レンズ工房</h2></div><p>レンズの倍率と歪みを個別に比較します。読む目的なら、まず歪みゼロで文字と形を追ってみてください。表示標本の調整で原データは変わりません。</p><a href="#room4">レンズ設定を開く</a></section>
+<section id="room4"><div class="heading"><small>04 / THEATER &amp; HUD</small><h2>共通情報演出窓</h2></div><p>通知、固定、フローティング、下部パネルを切り替えます。演出と操作結果は別の状態です。</p><div id="theater"></div></section>
+<div class="dual">
+<section id="room6"><div class="heading"><small>06 / STRUCTURE</small><h2>構造をたどる</h2></div><div id="structure"></div><p>数式の線は解析と同じ評価関数。コードは合成標本の構文・行位置のみを取得し、実行経路の推定と混ぜません。</p><a href="#room1">対象一覧へ</a></section>
+<section id="room7"><div class="heading"><small>07 / SPACE</small><h2>空間を読む</h2></div><label>空間のビュー <select id="space-view"><option value="iso">等角投影</option><option value="plan">平面</option><option value="section">断面</option></select></label><div id="space-scene"></div><p>同一の3D座標を投影して、位置と部材を比べます。概念標本であり、構造の安全性・CAD採用は未検証。</p></section>
+</div>
+<section id="room8"><div class="heading"><small>08 / COMMON ENGINE</small><h2>共通技術工房</h2></div>
+<p>捕捉と演出を分離した試行版。少なくとも異なる2分野で、同じ要求・応答の仕組みを使います。正式SDKではありません。</p>
+<dl class="contract"><dt>対象の同一性</dt><dd>ID・世代・要求ID、座標系と単位を保持。</dd><dt>結果</dt><dd>観測、推定、手動、未取得・不明を混ぜない。根拠を表示。</dd><dt>取消と遅着</dt><dd>特定の要求と現在の対象に結びつかない結果は現在表示に採用しない。</dd></dl>
+<div class="buttons"><button id="download" disabled>現在の結果をJSONで保存</button></div></section>
+<section id="room9"><div class="heading"><small>09 / VERIFICATION</small><h2>故障を起こして調べる</h2></div>
+<p>対象や結果を入れ替えても、古い表示が現在の解析結果にならないかを確認する合成試験です。</p>
+<div class="fields"><label>故障対照<select id="fault"><option value="revise">同じIDのまま世代交換</option><option value="vanish">対象消失</option><option value="delay">古い要求の結果が遅着</option><option value="pan">対象の画面位置を移動</option><option value="scroll">スクロール後の再測定</option><option value="overlap">別要素が上に重なる</option></select></label></div>
+<div class="buttons"><button id="apply-fault">対照を実行</button><button id="reset">標本を元に戻す</button></div>
+<p id="fault-state" role="status">未実行</p><details><summary>評価方法を表示</summary><p>同一性、解析整合、再現性は自動検査と故障対照。可読性、理解、認知負荷は観察指標で、実ユーザー比較は未実施。模擬AIの性能、実AI費用、製品版セキュリティ、物理iPhone/Windowsは未認定。</p></details></section>
+</main><footer><a href="#top">先頭へ戻る</a><span> オフライン研究版 │ 添付を閉じると会話に戻れます。</span></footer>
