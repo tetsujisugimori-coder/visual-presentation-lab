@@ -1,0 +1,515 @@
+{
+  "utc": "2026-12-15T08:39:53.087431+00:00",
+  "files": {
+    "Scouter-Studio-V3.html": "d7c148ea275c656cc363064fb7744f7c1fb5e01ad49cacb2c0d7d8709245cd55",
+    "Scouter-Studio-V3-Static.html": "7bb683eff20e52acc0c0c06ef8141f614bf360dc47156cdf0431f9dd3f26aa6d"
+  },
+  "results": [
+    [
+      "Chromium",
+      390,
+      "nine workshop routes",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "no viewport overflow",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "neutral idle and sequence labels",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "clock starts with card entirely visible",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "double Next preserves item A",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "explicit skip terminal row, no fictitious time",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "second item starts independently",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "separate accuracy fields; partial pair not promoted",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "simulated background interruption recorded with no time",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "critical defect is noncompensatory",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "timeline case finish",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "timeline case stale",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "timeline case fail",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "timeline case absent",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "timeline case pause",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "timeline case reduce",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "timeline case back",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "unknown JSON key rejected without modifying prior settings",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "no global browser error",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "substantial static text, no script tags",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      390,
+      "no viewport overflow on static",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "nine workshop routes",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "no viewport overflow",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "neutral idle and sequence labels",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "clock starts with card entirely visible",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "double Next preserves item A",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "explicit skip terminal row, no fictitious time",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "second item starts independently",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "separate accuracy fields; partial pair not promoted",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "simulated background interruption recorded with no time",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical defect is noncompensatory",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "timeline case finish",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "timeline case stale",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "timeline case fail",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "timeline case absent",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "timeline case pause",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "timeline case reduce",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "timeline case back",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "unknown JSON key rejected without modifying prior settings",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "no global browser error",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "substantial static text, no script tags",
+      "PASS"
+    ],
+    [
+      "Chromium",
+      1280,
+      "no viewport overflow on static",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "nine workshop routes",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "no viewport overflow",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "neutral idle and sequence labels",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "clock starts with card entirely visible",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "double Next preserves item A",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "explicit skip terminal row, no fictitious time",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "second item starts independently",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "separate accuracy fields; partial pair not promoted",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "simulated background interruption recorded with no time",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "critical defect is noncompensatory",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "timeline case finish",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "timeline case stale",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "timeline case fail",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "timeline case absent",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "timeline case pause",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "timeline case reduce",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "timeline case back",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "unknown JSON key rejected without modifying prior settings",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "no global browser error",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "substantial static text, no script tags",
+      "PASS"
+    ],
+    [
+      "WPE",
+      390,
+      "no viewport overflow on static",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "nine workshop routes",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "no viewport overflow",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "neutral idle and sequence labels",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "clock starts with card entirely visible",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "double Next preserves item A",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "explicit skip terminal row, no fictitious time",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "second item starts independently",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "separate accuracy fields; partial pair not promoted",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "simulated background interruption recorded with no time",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "critical defect is noncompensatory",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "timeline case finish",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "timeline case stale",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "timeline case fail",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "timeline case absent",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "timeline case pause",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "timeline case reduce",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "timeline case back",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "unknown JSON key rejected without modifying prior settings",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "no global browser error",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "substantial static text, no script tags",
+      "PASS"
+    ],
+    [
+      "WPE",
+      1280,
+      "no viewport overflow on static",
+      "PASS"
+    ]
+  ],
+  "Chromium": "141.0.7390.0",
+  "WPE": "26.5"
+}

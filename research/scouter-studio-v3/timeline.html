@@ -1,0 +1,16 @@
+<section id="timeline-v3"><h3>演出タイムライン</h3><p>時刻は秒。重なった演出は同時に表示します。実処理欄は再生から独立した合成標本です。</p><label>配置 <select id="tl-place"><option>固定</option><option>通知</option><option>浮動</option><option>下部</option><option>HUD</option><option>レンズ</option></select></label><label>様式 <select id="tl-style"><option>静かな表示</option><option>縦組み・明朝</option><option>HUD</option><option>色面</option></select></label><label>色 <input id="tl-color" type="color"></label><label>余白 <input id="tl-pad" type="number" min="4" max="36"></label><label>透明度 <input id="tl-alpha" type="number" min=".5" max="1" step=".1"></label><label>速度 <input id="tl-speed" type="number" min=".25" max="3" step=".25"></label><label><input type="checkbox" id="tl-reduce">動き軽減</label><div class="cue-scale" aria-hidden="true"><span>0秒</span><span>3秒</span><span>6秒</span><span>9秒</span><span>12秒</span></div><div id="tl-rows"></div><div tabindex="0" id="tl-stage" aria-label="演出プレビュー"></div><p id="tl-time"></p><label>再生位置 <input type="range" id="tl-seek" min="0" max="12" value="0" step=".05"></label><div class="actions"><button id="tl-play">再生</button><button id="tl-pause">一時停止</button><button id="tl-back">巻戻し</button><button id="tl-reset">演出初期化</button><button id="tl-hide">演出を折り畳む／表示</button></div><p id="tl-truth" role="status"></p><label>故障対照 <select id="tl-case"><option value="finish">解析未完のまま演出終了</option><option value="stale">差替え後の旧結果</option><option value="fail">演出中に解析失敗</option><option value="absent">演出中に対象消失</option><option value="pause">停止中に処理完了</option><option value="reduce">動き軽減でも根拠表示</option><option value="back">巻戻しで処理を戻さない</option></select></label><button id="tl-fault">故障対照を実行</button><p id="tl-log" role="status"></p><label for="tl-json">演出テンプレート JSON（手元に保存・貼付）</label><textarea id="tl-json" rows="5"></textarea><div class="actions"><button id="tl-export">JSONを書き出す</button><button id="tl-import">JSONを読み込む</button></div><p id="tl-status" role="status"></p></section>
+
+<style>
+#timeline-v3{border-color:#52777d}
+#tl-rows{display:grid;gap:.35em}
+#tl-rows>div{padding:.4em .55em;border-bottom:1px solid #496072}
+#tl-rows strong{display:inline-block;min-width:8em}
+#tl-rows input{width:5em}
+.cue-scale{display:flex;justify-content:space-between;color:#acf0e5}
+.cue-strip{display:block;height:.45rem;margin:.2em 0 .4em;border-radius:6px;position:relative;background:repeating-linear-gradient(90deg,#233f54 0,#233f54 calc(25% - 1px),#719bac calc(25% - 1px),#719bac 25%)}
+.cue-strip i{position:absolute;height:100%;border-radius:6px;background:#89e7ce}
+#tl-stage[data-capture=true]{outline:2px solid #e8bd7f;outline-offset:-6px}
+#tl-stage[data-cut=true]{box-shadow:inset 0 -.45em #f0ca8a!important}
+#tl-stage[data-hud=true]{background-image:repeating-linear-gradient(90deg,transparent 0 28px,#90bfd744 29px 30px)!important;font-variant-numeric:tabular-nums}
+#tl-stage[data-exit=true]{border-radius:0;font-style:italic}
+</style>
