@@ -1,0 +1,61 @@
+{
+  "sha256": "5669dbdfe13cdb1fb3d5375105043d21c00782c929d60ff73bc0dc653c949223",
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.0",
+      "width": 320,
+      "test": "touch primary operation",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.0",
+      "width": 320,
+      "test": "skipped is unscored",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.0",
+      "width": 320,
+      "test": "next answer no rating carried",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.0",
+      "width": 320,
+      "test": "invalid saved playlist retains current",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "width": 320,
+      "test": "touch primary operation",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "width": 320,
+      "test": "skipped is unscored",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "width": 320,
+      "test": "next answer no rating carried",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "width": 320,
+      "test": "invalid saved playlist retains current",
+      "pass": true
+    }
+  ]
+}

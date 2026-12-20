@@ -1,0 +1,8 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scouter Studio V5 静的版</title>
+<style>html{color-scheme:dark}body{margin:auto;max-width:52rem;padding:1rem;background:#102031;color:#f2f7ff;font:1rem/1.6 system-ui}section{padding:.9rem 1rem;background:#1d344c;border-radius:.8rem;margin:1rem 0}a{color:#a0efdb}dt{font-weight:bold}dd{margin:0 0 .6rem}h1,h2{line-height:1.2}aside{border-left:4px solid #ffc07d;padding:.5rem}.badge{color:#a0efdb}</style>
+<header><p class="badge">JavaScript不要 | 研究用・第5次</p><h1>Scouter Studio V5</h1><p>メイン画面で体験し、小窓で理解する。</p></header>
+<section><h2>同じ情報、6つの位置</h2><p>固定比較見本：標本A、41 mm、根拠：合成図C-3。</p><dl><dt>A 固定</dt><dd>場所を覚えやすい。対象や主操作と重なる可能性。</dd><dt>B 自由移動</dt><dd>見比べる場所を自分で選ぶ。移動の負担を要検証。</dd><dt>C 対象追従</dt><dd>対象近くに表示。対象が消えたら下部へ。</dd><dt>D ドッキング</dt><dd>主領域と分離。狭い画面の先行候補だが、視線移動は未測定。</dd><dt>E 自動回避</dt><dd>対象と主操作を避け、置き場がなければ下部へ。</dd><dt>F 複合</dt><dd>固定、移動、追従、下部、回避を明示的に選ぶ。常に最適とは限らない。</dd></dl></section>
+<section><h2>警告を消さず、処理結果を巻き戻さない</h2><aside>警告① → 同順位の② → 重大警告。重大警告を解除すると①へ。①の解除後に②へ。解除されていないものは残ります。</aside><p>処理で受信した結果と演出タイムラインは別です。旧世代・他対象・重複・順不同の処理結果を拒否します。受付は検証済みや正式受入を意味しません。</p></section>
+<section><h2>幕間と評価</h2><p>花形曲線とリサージュ曲線の合成標本を並べ替えて上映できます。警告または処理の開始で止まり、解除後に勝手に再開しません。第4次の固定Math-Art作品「弧を描く猫」は従来の幕間で比較用に保持。人による比較は未実測です。</p></section>
+<section><h2>確認の順番</h2><ol><li>操作版の「配置と警告」で A〜F を選ぶ。</li><li>Cを選び「対象を隠す・戻す」、Eで「回避不能を再現」。</li><li>幕間を上映して警告①・②・重大警告を順番に追加し、最優先から解除。</li></ol><p>Windowsは新しいフォルダーでZIPを展開し START-SCOUTER.cmd。添付プレビューで操作できなければ、この静的版をご利用ください。</p><p>正式CI・EAM受領・認定長期保全・正式受入はHOLD。物理iPhone・Windows・VoiceOverは未試験。</p></section>
+</html>
