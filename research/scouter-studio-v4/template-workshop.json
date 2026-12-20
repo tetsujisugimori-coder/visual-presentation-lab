@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "name": "標準タイムライン",
+  "group": "実験",
+  "style": "静かな表示",
+  "place": "固定",
+  "color": "#173e58",
+  "pad": 16,
+  "alpha": 1,
+  "speed": 1,
+  "reduce": false,
+  "clips": [
+    {
+      "id": "c0",
+      "track": "capture",
+      "layer": 0,
+      "start": 0,
+      "end": 2
+    },
+    {
+      "id": "c1",
+      "track": "scan",
+      "layer": 1,
+      "start": 1,
+      "end": 3
+    },
+    {
+      "id": "c2",
+      "track": "text",
+      "layer": 2,
+      "start": 2,
+      "end": 4
+    },
+    {
+      "id": "c3",
+      "track": "zoom",
+      "layer": 3,
+      "start": 3,
+      "end": 5
+    },
+    {
+      "id": "c4",
+      "track": "color",
+      "layer": 4,
+      "start": 4,
+      "end": 6
+    },
+    {
+      "id": "c5",
+      "track": "fade",
+      "layer": 5,
+      "start": 5,
+      "end": 7
+    },
+    {
+      "id": "c6",
+      "track": "hud",
+      "layer": 6,
+      "start": 6,
+      "end": 8
+    },
+    {
+      "id": "c7",
+      "track": "emphasis",
+      "layer": 7,
+      "start": 7,
+      "end": 9
+    },
+    {
+      "id": "c8",
+      "track": "cut",
+      "layer": 8,
+      "start": 8,
+      "end": 10
+    },
+    {
+      "id": "c9",
+      "track": "exit",
+      "layer": 9,
+      "start": 9,
+      "end": 11
+    }
+  ],
+  "keys": [
+    {
+      "property": "scale",
+      "at": 0,
+      "value": 1,
+      "ease": "linear"
+    },
+    {
+      "property": "scale",
+      "at": 5,
+      "value": 1.2,
+      "ease": "inout"
+    },
+    {
+      "property": "scale",
+      "at": 12,
+      "value": 1,
+      "ease": "out"
+    }
+  ],
+  "rules": [
+    {
+      "state": "running",
+      "track": "scan",
+      "priority": 1
+    },
+    {
+      "state": "complete",
+      "track": "text",
+      "priority": 10
+    },
+    {
+      "state": "warning",
+      "track": "emphasis",
+      "priority": 10
+    }
+  ]
+}

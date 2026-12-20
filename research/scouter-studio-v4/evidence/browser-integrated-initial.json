@@ -1,0 +1,739 @@
+{
+  "at": "2026-12-15T09:55:26.984933+00:00",
+  "file": "Scouter-Studio-V4.html",
+  "sha256": "682aed2802fd57055ab0a396c3f6de5b65a555f4f3efac7206ad73b602ea8d6a",
+  "results": [
+    [
+      "Chromium",
+      390,
+      "nine workshop routes",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "operation viewport does not overflow",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "neutral before task; no answer in text or form",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "rating belongs to completed item only; incorrect unit is recorded separately",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "skip is not submitted; no made-up accuracy or timing",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "injected document hiding invalidates and clears task",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "unusable whitespace answer cannot enter denominator",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "ten non-aggregating weights roundtrip; invalid settings preserve edited copy; HOLD",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "end does not imply process completion; rewind cannot rewrite actual result",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "unchanged live region has zero mutations, state change exactly one",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "old generation and superseded same-generation late reports stay out",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice is not overwritten by a later normal notice",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "competing template priorities rejected transactionally",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "clip edit is independently undone and redone",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "copy shelf preserves a separately restorable revision",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "OS reduced motion suppresses playback but keeps critical notice",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice independent of folded display: maintain",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice independent of folded display: pause",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice independent of folded display: interrupt",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "critical notice independent of folded display: rail",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "actual pinned Cat work is rendered; static equivalent and formula agree",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "art retrieval failure substitutes a clearly labelled non-original",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "scheduled synthetic warning interrupts art, keeps focus, blocks restart until cleared",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "processing event interrupts or inhibits intermission without changing job",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      390,
+      "static includes V4 results without executable scripts or width overflow",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "nine workshop routes",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "operation viewport does not overflow",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "neutral before task; no answer in text or form",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "rating belongs to completed item only; incorrect unit is recorded separately",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "skip is not submitted; no made-up accuracy or timing",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "injected document hiding invalidates and clears task",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "unusable whitespace answer cannot enter denominator",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "ten non-aggregating weights roundtrip; invalid settings preserve edited copy; HOLD",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "end does not imply process completion; rewind cannot rewrite actual result",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "unchanged live region has zero mutations, state change exactly one",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "old generation and superseded same-generation late reports stay out",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice is not overwritten by a later normal notice",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "competing template priorities rejected transactionally",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "clip edit is independently undone and redone",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "copy shelf preserves a separately restorable revision",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "OS reduced motion suppresses playback but keeps critical notice",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice independent of folded display: maintain",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice independent of folded display: pause",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice independent of folded display: interrupt",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "critical notice independent of folded display: rail",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "actual pinned Cat work is rendered; static equivalent and formula agree",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "art retrieval failure substitutes a clearly labelled non-original",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "scheduled synthetic warning interrupts art, keeps focus, blocks restart until cleared",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "processing event interrupts or inhibits intermission without changing job",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "Chromium",
+      1280,
+      "static includes V4 results without executable scripts or width overflow",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "nine workshop routes",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "operation viewport does not overflow",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "neutral before task; no answer in text or form",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "rating belongs to completed item only; incorrect unit is recorded separately",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "skip is not submitted; no made-up accuracy or timing",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "injected document hiding invalidates and clears task",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "unusable whitespace answer cannot enter denominator",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "ten non-aggregating weights roundtrip; invalid settings preserve edited copy; HOLD",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "end does not imply process completion; rewind cannot rewrite actual result",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "unchanged live region has zero mutations, state change exactly one",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "old generation and superseded same-generation late reports stay out",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice is not overwritten by a later normal notice",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "competing template priorities rejected transactionally",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "clip edit is independently undone and redone",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "copy shelf preserves a separately restorable revision",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "OS reduced motion suppresses playback but keeps critical notice",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice independent of folded display: maintain",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice independent of folded display: pause",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice independent of folded display: interrupt",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "critical notice independent of folded display: rail",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "actual pinned Cat work is rendered; static equivalent and formula agree",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "art retrieval failure substitutes a clearly labelled non-original",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "scheduled synthetic warning interrupts art, keeps focus, blocks restart until cleared",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "processing event interrupts or inhibits intermission without changing job",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      390,
+      "static includes V4 results without executable scripts or width overflow",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "nine workshop routes",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "operation viewport does not overflow",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "neutral before task; no answer in text or form",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "rating belongs to completed item only; incorrect unit is recorded separately",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "skip is not submitted; no made-up accuracy or timing",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "injected document hiding invalidates and clears task",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "unusable whitespace answer cannot enter denominator",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "ten non-aggregating weights roundtrip; invalid settings preserve edited copy; HOLD",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "end does not imply process completion; rewind cannot rewrite actual result",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "unchanged live region has zero mutations, state change exactly one",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "old generation and superseded same-generation late reports stay out",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice is not overwritten by a later normal notice",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "competing template priorities rejected transactionally",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "clip edit is independently undone and redone",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "copy shelf preserves a separately restorable revision",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "OS reduced motion suppresses playback but keeps critical notice",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice independent of folded display: maintain",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice independent of folded display: pause",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice independent of folded display: interrupt",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "critical notice independent of folded display: rail",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "actual pinned Cat work is rendered; static equivalent and formula agree",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "art retrieval failure substitutes a clearly labelled non-original",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "scheduled synthetic warning interrupts art, keeps focus, blocks restart until cleared",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "processing event interrupts or inhibits intermission without changing job",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "no uncaught JavaScript errors",
+      "PASS",
+      null
+    ],
+    [
+      "WPE",
+      1280,
+      "static includes V4 results without executable scripts or width overflow",
+      "PASS",
+      null
+    ]
+  ],
+  "browsers": {
+    "Chromium": "141.0.7390.0",
+    "WPE": "26.5"
+  }
+}
