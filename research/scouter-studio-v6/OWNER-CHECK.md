@@ -1,0 +1,8 @@
+# Owners: CC〜CR restart and device sheet
+Open the static file first; extract the ZIP into an empty folder on Windows. Open the interactive file only in a browser; no tool installation required for its UI (Node is only for the SDK tests/API).
+1. Rotate iPhone portrait→landscape→portrait, inspect the bottom safe area and pinch zoom. Select dock, lock, resize, confirm panel stays outside the stage. Try follow→hide target and keyboard focus while switching.
+2. Enable OS Reduce Motion. With VoiceOver on, play intermission, add warning ① and ② then critical. Check focus position and that the critical text is announced; see whether old warnings return in order. Do not record PASS if there was only a visual indicator. Resume manually.
+3. In Edge try mouse and keyboard, both at 100% and enlarged. Check movement handle, main control, and settings import. On Safari test touch and rear keyboard display separately. ChatGPT preview is a separate attempt.
+4. Math-Art: B 5 seconds gives ~222.006 artwork units. Compare A at 0 seconds. No actual measurement is expected.
+5. Human study: voluntary, no personal data, do not reuse learned cards as independent participants. Record env, input, scale/orientation, outcome, timestamp independently. Physical devices and participants: NOT_TESTED unless documented separately.
+6. Restart approved research, not production: verify SHA256SUMS; use the included source and fixed repo refs in REPORT. `node --test math-test.cjs evidence/contract.cjs`; verify fixed V5 baseline SHA before using compile.py with baseline files. Analysis and display fixtures are distinct. Escalate only after qualification; no release/merge implied.

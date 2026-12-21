@@ -1,0 +1,25 @@
+<style>
+#v5 #v5stage{height:290px;position:relative;overflow:hidden;border:1px solid #53738b;border-radius:12px;background:#101b27}
+#v5 #v5target{position:absolute;width:75px;height:52px;border:2px dashed #96ebd5;display:grid;place-items:center;pointer-events:none}
+#v5 #v5control{position:absolute;bottom:10px;left:10px;max-width:50%}
+#v5 #v5panel{padding:8px;border:2px solid #96ebd5;border-radius:8px;background:#20394d;color:white;z-index:2;font-size:.9rem;overflow:auto}
+#v5 #v5panel[hidden]{display:none} #v5 #v5handle{touch-action:none;cursor:grab} 
+#v5 #v5dock:empty{display:none} #v5 #v5dock{display:flex;justify-content:center;padding:6px 0}
+#v5warn{padding:9px 12px;border-left:4px solid #f7bd77;background:#292533}
+#v5warn ol{margin:0} #v5dock{padding-bottom:env(safe-area-inset-bottom)} #v5event{overflow-wrap:anywhere} #v5 label{display:inline-block} #v5extra textarea{width:100%}
+#v5 :is(button,input,select):focus-visible{outline:3px solid #ffbf63;outline-offset:2px}
+#v5 button,#v5extras button{min-height:37px}
+</style>
+<section id="v5" aria-labelledby="v5-title">
+<h2 id="v5-title">配置・警告の比較｜第6次</h2>
+<p>どの配置でも同じ対象と結果を読みます。小窓が操作を覆う場合はドッキングを比較してください。以下の処理・警告はすべて合成。</p>
+<div class="actions"><label>配置 <select id="v5mode"><option value="fixed">A 固定</option><option value="free">B 自由移動</option><option value="follow">C 対象追従</option><option value="dock">D ドッキング</option><option value="avoid">E 自動回避</option><option value="hybrid">F 複合</option></select></label><label>複合の内部方式 <select id="v5hybrid"><option value="fixed">固定</option><option value="free">手動移動</option><option value="follow">追従</option><option value="dock">ドッキング</option><option value="avoid">回避</option></select></label><label><input id="v5lock" type="checkbox">位置を固定</label><label><input id="v5hide" type="checkbox">小窓を隠す</label><label>幅 <input id="v5size" type="range" min="150" max="340" value="255"></label><label>透明度 <input id="v5alpha" type="range" min="75" max="100" value="100"></label><button id="v5reset">配置を初期化</button></div>
+<div class="actions"><button id="v5move">対象を移動</button><button id="v5zoom">対象を拡大・縮小</button><button id="v5lost">対象を隠す・戻す</button><button id="v5fill">回避不能を再現</button></div>
+<div id="v5stage" aria-label="模擬主画面"><span id="v5target">標本 A</span><button id="v5control">主操作：目印を確認</button><aside id="v5panel"><button id="v5handle" aria-label="小窓を移動、矢印キー対応">小窓を移動 ↔</button><p id="v5reading">固定の比較見本：標本 A｜41 mm｜合成図 C-3</p></aside></div><div id="v5dock"></div>
+<p id="v5occlude"></p><p id="v5task" role="status">主操作 0 回</p>
+<details><summary>同条件の配置比較表と設定保存</summary><p>二つの指定領域に対する重なりを別々に測定。人による負担や理解速度は未測定。</p><div id="v5compare"></div><label>配置方式・座標・固定だけの設定JSON <textarea id="v5settings" rows="3"></textarea></label><div class="actions"><button id="v5export">JSONに書き出す</button><button id="v5import">JSONを読み込む</button></div><p id="v5configstatus" role="status"></p></details>
+<h3>処理結果と、幕間を止める警告</h3>
+<div class="actions"><button id="v5start">処理開始</button><button id="v5result">結果受信</button><button id="v5cancel">処理取消</button><button id="v5old">旧世代の結果</button><button id="v5repeat">直前イベントを再送</button><button id="v5outorder">順不同の結果</button><button id="v5new">新しい試行</button></div>
+<p id="v5truth" role="status">処理：未開始</p><button id="v5audit">警告来歴を表示</button><p id="v5event" role="status"></p>
+<div id="v5warn"><div id="v5active" role="status" aria-atomic="true">警告なし</div><ol id="v5queue"></ol><div class="actions"><button id="v5w1">警告①</button><button id="v5w2">同順位の警告②</button><button id="v5critical">重大警告</button><button id="v5dismiss">最優先を解除</button></div></div>
+</section>

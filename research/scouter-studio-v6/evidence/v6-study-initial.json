@@ -1,0 +1,122 @@
+{
+  "pass": 9,
+  "total": 10,
+  "result": [
+    {
+      "name": "AB actual identity",
+      "expected": "AB",
+      "actual": "BA",
+      "pass": false
+    },
+    {
+      "name": "AB blank and interruption",
+      "expected": [
+        [
+          "unanswered",
+          null,
+          null
+        ],
+        [
+          "interrupted",
+          null,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "unanswered",
+          null,
+          null
+        ],
+        [
+          "interrupted",
+          null,
+          null
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "AB interruption metadata",
+      "expected": [
+        "participant",
+        null
+      ],
+      "actual": [
+        "participant",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "AB clear",
+      "expected": "",
+      "actual": "",
+      "pass": true
+    },
+    {
+      "name": "BA actual identity",
+      "expected": "BA",
+      "actual": "BA",
+      "pass": true
+    },
+    {
+      "name": "BA blank and interruption",
+      "expected": [
+        [
+          "unanswered",
+          null,
+          null
+        ],
+        [
+          "interrupted",
+          null,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "unanswered",
+          null,
+          null
+        ],
+        [
+          "interrupted",
+          null,
+          null
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "BA interruption metadata",
+      "expected": [
+        "participant",
+        null
+      ],
+      "actual": [
+        "participant",
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "BA clear",
+      "expected": "",
+      "actual": "",
+      "pass": true
+    },
+    {
+      "name": "static 320px JS-off visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "static no scripts",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ]
+}

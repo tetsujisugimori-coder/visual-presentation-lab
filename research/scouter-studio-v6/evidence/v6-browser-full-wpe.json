@@ -1,0 +1,338 @@
+{
+  "which": "wpe",
+  "version": "26.5",
+  "variant": "6",
+  "file": "Scouter-Studio-V6.html",
+  "pass": 30,
+  "total": 36,
+  "result": [
+    {
+      "width": 390,
+      "name": "select dock parent",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "locked dock parent",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "rotated dock parent",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "absent target docks",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "absent locked target docks",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "critical first",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "new scope refused under critical",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "ordinary warning restored",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "equal warning retained",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "all explicitly removed",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "V5 timeline migrate",
+      "expected": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "invalid template retains V6 state",
+      "expected": {
+        "version": "vpl6-track-1",
+        "tracks": [
+          {
+            "name": "V5 audit",
+            "start": 0,
+            "end": 9,
+            "kind": 3,
+            "from": 0,
+            "to": 100,
+            "ease": 0,
+            "condition": 0
+          }
+        ]
+      },
+      "actual": {
+        "version": "vpl6-track-1",
+        "tracks": [
+          {
+            "name": "V5 audit",
+            "start": 0,
+            "end": 9,
+            "kind": 3,
+            "from": 0,
+            "to": 100,
+            "ease": 0,
+            "condition": 0
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "playlist disabled round trip",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "playlist opens",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "critical interrupts",
+      "expected": 0,
+      "actual": 1,
+      "pass": false
+    },
+    {
+      "width": 390,
+      "name": "dismiss never auto-resumes",
+      "expected": 0,
+      "actual": 1,
+      "pass": false
+    },
+    {
+      "width": 390,
+      "name": "fixed Math A/B data point",
+      "expected": true,
+      "actual": false,
+      "pass": false
+    },
+    {
+      "width": 390,
+      "name": "page errors",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "select dock parent",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "locked dock parent",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "rotated dock parent",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "absent target docks",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "absent locked target docks",
+      "expected": "v5dock",
+      "actual": "v5dock",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "critical first",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "new scope refused under critical",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "ordinary warning restored",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "equal warning retained",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "all explicitly removed",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "V5 timeline migrate",
+      "expected": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "invalid template retains V6 state",
+      "expected": {
+        "version": "vpl6-track-1",
+        "tracks": [
+          {
+            "name": "V5 audit",
+            "start": 0,
+            "end": 9,
+            "kind": 3,
+            "from": 0,
+            "to": 100,
+            "ease": 0,
+            "condition": 0
+          }
+        ]
+      },
+      "actual": {
+        "version": "vpl6-track-1",
+        "tracks": [
+          {
+            "name": "V5 audit",
+            "start": 0,
+            "end": 9,
+            "kind": 3,
+            "from": 0,
+            "to": 100,
+            "ease": 0,
+            "condition": 0
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "playlist disabled round trip",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "playlist opens",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "critical interrupts",
+      "expected": 0,
+      "actual": 1,
+      "pass": false
+    },
+    {
+      "width": 1280,
+      "name": "dismiss never auto-resumes",
+      "expected": 0,
+      "actual": 1,
+      "pass": false
+    },
+    {
+      "width": 1280,
+      "name": "fixed Math A/B data point",
+      "expected": true,
+      "actual": false,
+      "pass": false
+    },
+    {
+      "width": 1280,
+      "name": "page errors",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    }
+  ]
+}

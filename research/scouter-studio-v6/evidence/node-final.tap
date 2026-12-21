@@ -1,0 +1,16 @@
+✔ saturation preserves urgent reserve, then explicitly stops and keeps queue (11.796275ms)
+✔ result, rendering and returned copies cannot erase warnings (0.285791ms)
+✔ read-only API success, stale scope, target, duplicate and disconnected (44.409892ms)
+✔ fixed source A/B at exact central coordinate (1.009365ms)
+✔ both ends anchored across model times (0.302918ms)
+✔ refuse bad inputs without mutation (0.259262ms)
+✔ objects are immutable, no write API (1.026531ms)
+✔ browser global loads in isolated JS realm (2.047633ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.095468
