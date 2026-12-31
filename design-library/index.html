@@ -98,6 +98,16 @@
         "status": "独自比較標本"
       }
     ]
+  },
+  {
+    "id": "DS-0007",
+    "title": "Omarchy btop：TUI監視画面の配色とグラフ",
+    "category": "情報設計",
+    "source": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/36",
+    "observation": "所有者のOmarchy実機画像：暗い背景に淡い色の罫線、CPU・GPU・メモリ・ディスク・ネットワーク・プロセスの区分、棒や点のグラフと数値を表示。所有者は配色とグラフを評価。ChatGPTは色調の統一と情報の区切りを評価。文字・線の可読性、操作性、読み上げは未検証。",
+    "status": "台帳登録案・実機操作と独立審査は未検証",
+    "license": "製品画面の転載許諾未確認・原画像非公開",
+    "evidence": "所有者提供の静止画像を観察。独立照合・正式長期保全は未実施。"
   }
 ]
 </script><script>const data=JSON.parse(document.getElementById('data').textContent),q=document.getElementById('q'),c=document.getElementById('c'),list=document.getElementById('list');for(const cat of new Set(data.map(x=>x.category))){c.add(new Option(cat,cat))}function render(){list.replaceChildren();const rows=data.filter(x=>(!c.value||x.category===c.value)&&JSON.stringify(x).toLowerCase().includes(q.value.trim().toLowerCase()));document.getElementById('count').textContent=rows.length+'件';for(const x of rows){const a=document.createElement('article');a.id=x.id;for(const [tag,value] of [['small',x.id+' / '+x.category],['h2',x.title],['p',x.observation],['p',x.status+' / '+x.license+' / '+x.evidence]]){const e=document.createElement(tag);e.textContent=value;a.append(e)}const link=document.createElement('a');link.href=x.source;link.textContent='出典・研究記録';a.append(link);if(x.specimens){const ul=document.createElement('ul');for(const m of x.specimens){const li=document.createElement('li');const names={text:'文章',image:'静止画',video:'動画',interactive:'操作標本'};li.textContent=names[m.kind]+(m.status?'：'+m.status:'');if(m.visibility==='public'&&m.href&&m.kind==='interactive'){const s=document.createElement('a');s.href=m.href;s.textContent=' — 開く';li.append(s)}ul.append(li)}a.append(ul)}list.append(a)}}q.addEventListener('input',render);c.addEventListener('change',render);render();</script></html>
